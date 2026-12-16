@@ -67,9 +67,7 @@ def test_contested_reviews():
 
 
 def test_watched_subject_without_claims_reviews():
-    result = host_gate.evaluate_subjects(
-        [_verified("a")], now=100, subjects=["a", "ghost"]
-    )
+    result = host_gate.evaluate_subjects([_verified("a")], now=100, subjects=["a", "ghost"])
     assert result["overall"] == "review"
     assert result["subjects"]["ghost"] == "review"
     assert result["subjects"]["a"] == "clear"

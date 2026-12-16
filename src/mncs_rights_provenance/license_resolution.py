@@ -43,9 +43,21 @@ _DOCUMENT_LICENSE_REF = re.compile(
 _TERMS: dict[str, dict[str, Any]] = {
     "MIT": {
         "source": "https://spdx.org/licenses/MIT.html",
-        "permissions": ["use", "copy", "modify", "merge", "publish", "distribute", "sublicense", "sell"],
+        "permissions": [
+            "use",
+            "copy",
+            "modify",
+            "merge",
+            "publish",
+            "distribute",
+            "sublicense",
+            "sell",
+        ],
         "conditions": [
-            {"id": "retain-copyright-and-permission-notice", "when": "all copies or substantial portions"}
+            {
+                "id": "retain-copyright-and-permission-notice",
+                "when": "all copies or substantial portions",
+            }
         ],
         "patent": {"status": "no-express-patent-grant-in-identified-text"},
         "warranty": "as-is-and-liability-disclaimer",
@@ -53,18 +65,24 @@ _TERMS: dict[str, dict[str, Any]] = {
     "ISC": {
         "source": "https://spdx.org/licenses/ISC.html",
         "permissions": [
-            "use", "copy", "modify", "distribute", "any-purpose-with-or-without-fee",
+            "use",
+            "copy",
+            "modify",
+            "distribute",
+            "any-purpose-with-or-without-fee",
         ],
-        "conditions": [
-            {"id": "retain-copyright-and-permission-notice", "when": "all copies"}
-        ],
+        "conditions": [{"id": "retain-copyright-and-permission-notice", "when": "all copies"}],
         "patent": {"status": "no-express-patent-grant-in-identified-text"},
         "warranty": "as-is-and-liability-disclaimer",
     },
     "0BSD": {
         "source": "https://spdx.org/licenses/0BSD.html",
         "permissions": [
-            "use", "copy", "modify", "distribute", "any-purpose-with-or-without-fee",
+            "use",
+            "copy",
+            "modify",
+            "distribute",
+            "any-purpose-with-or-without-fee",
         ],
         "conditions": [],
         "patent": {"status": "no-express-patent-grant-in-identified-text"},
@@ -100,19 +118,32 @@ _TERMS: dict[str, dict[str, Any]] = {
         "conditions": [
             {"id": "retain-notice-conditions-and-disclaimer", "when": "source redistribution"},
             {"id": "reproduce-notice-conditions-and-disclaimer", "when": "binary redistribution"},
-            {"id": "no-endorsement-without-permission", "when": "use of contributor names to endorse or promote"},
+            {
+                "id": "no-endorsement-without-permission",
+                "when": "use of contributor names to endorse or promote",
+            },
         ],
         "patent": {"status": "no-express-patent-grant-in-identified-text"},
         "warranty": "as-is-and-liability-disclaimer",
     },
     "Apache-2.0": {
         "source": "https://www.apache.org/licenses/LICENSE-2.0.html",
-        "permissions": ["reproduce", "prepare-derivative-works", "display", "perform", "sublicense", "distribute"],
+        "permissions": [
+            "reproduce",
+            "prepare-derivative-works",
+            "display",
+            "perform",
+            "sublicense",
+            "distribute",
+        ],
         "conditions": [
             {"id": "provide-license-copy", "when": "redistribution"},
             {"id": "mark-modified-files", "when": "redistributed modified files"},
             {"id": "preserve-applicable-source-notices", "when": "source-form derivative works"},
-            {"id": "preserve-notice-attributions", "when": "the work includes a NOTICE file and the attribution applies"},
+            {
+                "id": "preserve-notice-attributions",
+                "when": "the work includes a NOTICE file and the attribution applies",
+            },
         ],
         "patent": {
             "status": "explicit-grant-in-identified-text",
@@ -187,14 +218,17 @@ def license_action_ruleset_identity() -> dict[str, str]:
         "native_contract": native_contract,
         "presentation_guidance": _ACTION_CONDITION_RULES,
     }
-    identity = "sha256:" + hashlib.sha256(
-        json.dumps(
-            payload,
-            sort_keys=True,
-            separators=(",", ":"),
-            ensure_ascii=False,
-        ).encode("utf-8")
-    ).hexdigest()
+    identity = (
+        "sha256:"
+        + hashlib.sha256(
+            json.dumps(
+                payload,
+                sort_keys=True,
+                separators=(",", ":"),
+                ensure_ascii=False,
+            ).encode("utf-8")
+        ).hexdigest()
+    )
     return {
         "version": ACTION_RULESET_VERSION,
         "module": ACTION_RULESET_MODULE,
@@ -204,9 +238,7 @@ def license_action_ruleset_identity() -> dict[str, str]:
 
 
 def _load_license_candidates() -> tuple[dict[str, dict[str, Any]], str]:
-    resource = files("mncs_rights_provenance").joinpath(
-        "resources", "license-candidates.json"
-    )
+    resource = files("mncs_rights_provenance").joinpath("resources", "license-candidates.json")
     registry_bytes = resource.read_bytes()
     value = json.loads(registry_bytes)
     if (
@@ -242,13 +274,10 @@ def _load_license_candidates() -> tuple[dict[str, dict[str, Any]], str]:
             or not isinstance(entry.get("legal_review_decisions"), list)
             or len(entry["legal_review_decisions"]) > 64
             or any(
-                not isinstance(decision, str)
-                or not decision.strip()
-                or len(decision) > 128
+                not isinstance(decision, str) or not decision.strip() or len(decision) > 128
                 for decision in entry["legal_review_decisions"]
             )
-            or len(set(entry["legal_review_decisions"]))
-            != len(entry["legal_review_decisions"])
+            or len(set(entry["legal_review_decisions"])) != len(entry["legal_review_decisions"])
         ):
             raise TypeError("packaged license candidate registry has an invalid entry")
         candidates[entry["identifier"]] = entry
@@ -259,13 +288,9 @@ def _load_license_candidates() -> tuple[dict[str, dict[str, Any]], str]:
 
 
 _CANDIDATES, _CANDIDATE_REGISTRY_DIGEST = _load_license_candidates()
-_CANDIDATE_IDENTIFIERS = {
-    identifier.casefold(): identifier for identifier in _CANDIDATES
-}
+_CANDIDATE_IDENTIFIERS = {identifier.casefold(): identifier for identifier in _CANDIDATES}
 _TERM_IDENTIFIERS = {identifier.casefold(): identifier for identifier in _TERMS}
-_CANDIDATE_INDEX = {
-    identifier: index for index, identifier in enumerate(_CANDIDATES)
-}
+_CANDIDATE_INDEX = {identifier: index for index, identifier in enumerate(_CANDIDATES)}
 
 
 def license_resolver_identity() -> str:
@@ -276,9 +301,9 @@ def license_resolver_identity() -> str:
         "terms": _TERMS,
         "candidate_registry_sha256": _CANDIDATE_REGISTRY_DIGEST,
     }
-    encoded = json.dumps(
-        value, sort_keys=True, separators=(",", ":"), ensure_ascii=False
-    ).encode("utf-8")
+    encoded = json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode(
+        "utf-8"
+    )
     return "sha256:" + hashlib.sha256(encoded).hexdigest()
 
 
@@ -320,8 +345,10 @@ def resolve_license_expression(expression: str) -> dict[str, Any]:
                     "status": "unknown-license-exception-terms",
                 }
             candidate_identifier = _CANDIDATE_IDENTIFIERS.get(identifier.casefold())
-            candidate = _CANDIDATES.get(candidate_identifier) if candidate_identifier else None
-            if candidate is not None:
+            candidate = (
+                _CANDIDATES.get(candidate_identifier) if candidate_identifier is not None else None
+            )
+            if candidate_identifier is not None and candidate is not None:
                 unresolved.append(candidate_identifier)
                 candidate_references.add(candidate_identifier)
                 return {
@@ -387,9 +414,7 @@ def resolve_license_expression(expression: str) -> dict[str, Any]:
             {
                 "license": identifier,
                 "status": _CANDIDATES[identifier]["status"],
-                "decision_count": len(
-                    _CANDIDATES[identifier]["legal_review_decisions"]
-                ),
+                "decision_count": len(_CANDIDATES[identifier]["legal_review_decisions"]),
                 "decisions_ref": (
                     f"{_CANDIDATE_REGISTRY_REF}#/candidates/"
                     f"{_CANDIDATE_INDEX[identifier]}/legal_review_decisions"
@@ -447,8 +472,11 @@ def verify_license_candidate_text(
 
     reference = candidate["text_ref"]
     relative = PurePosixPath(reference)
-    if ("\\" in reference or relative.is_absolute()
-            or any(part in {"", ".", ".."} for part in reference.split("/"))):
+    if (
+        "\\" in reference
+        or relative.is_absolute()
+        or any(part in {"", ".", ".."} for part in reference.split("/"))
+    ):
         return result("unsafe-reference")
     target = root.joinpath(*relative.parts)
     if target.is_symlink():
@@ -485,9 +513,7 @@ def license_action_guidance(expression: str, action: str) -> dict[str, Any]:
     """
     if not isinstance(expression, str) or not expression:
         raise ValueError("expression must be non-empty text")
-    if not isinstance(action, str) or action not in {
-        "redistribute-source", "redistribute-binary"
-    }:
+    if not isinstance(action, str) or action not in {"redistribute-source", "redistribute-binary"}:
         raise ValueError("action must be redistribute-source or redistribute-binary")
 
     resolved = resolve_license_expression(expression)
@@ -543,9 +569,18 @@ def license_action_guidance(expression: str, action: str) -> dict[str, Any]:
             return {
                 key: node[key]
                 for key in (
-                    "license", "exception", "status", "reason", "reference_kind",
-                    "candidate_status", "candidate_version", "effective_grant",
-                    "adoption_status", "source_ref", "registry_ref", "registry_sha256",
+                    "license",
+                    "exception",
+                    "status",
+                    "reason",
+                    "reference_kind",
+                    "candidate_status",
+                    "candidate_version",
+                    "effective_grant",
+                    "adoption_status",
+                    "source_ref",
+                    "registry_ref",
+                    "registry_sha256",
                 )
                 if key in node
             }
@@ -554,43 +589,53 @@ def license_action_guidance(expression: str, action: str) -> dict[str, Any]:
         projected_conditions: list[dict[str, Any]] = []
         if not isinstance(conditions, list):
             unresolved.add(identifier)
-            unresolved_conditions.append({
-                "license": identifier,
-                "reason": "condition index is malformed",
-            })
+            unresolved_conditions.append(
+                {
+                    "license": identifier,
+                    "reason": "condition index is malformed",
+                }
+            )
             decision_notes.append(f"Condition index for {identifier} is malformed.")
             conditions = []
         for condition in conditions:
             if not isinstance(condition, dict) or not isinstance(condition.get("id"), str):
                 unresolved.add(identifier)
-                unresolved_conditions.append({
-                    "license": identifier,
-                    "reason": "condition record is unsupported",
-                })
-                decision_notes.append(f"Condition index for {identifier} contains an unsupported record.")
+                unresolved_conditions.append(
+                    {
+                        "license": identifier,
+                        "reason": "condition record is unsupported",
+                    }
+                )
+                decision_notes.append(
+                    f"Condition index for {identifier} contains an unsupported record."
+                )
                 continue
             condition_id = condition["id"]
             rule = _ACTION_CONDITION_RULES.get(condition_id)
             if rule is None:
                 unresolved.add(identifier)
-                unresolved_conditions.append({
-                    "license": identifier,
-                    "condition": condition_id,
-                    "reason": "condition has no action rule",
-                })
+                unresolved_conditions.append(
+                    {
+                        "license": identifier,
+                        "condition": condition_id,
+                        "reason": "condition has no action rule",
+                    }
+                )
                 decision_notes.append(
                     f"The action ruleset has no interpretation for condition {condition_id} on {identifier}."
                 )
-                projected_conditions.append({
-                    "id": condition_id,
-                    "when": (
-                        condition["when"]
-                        if isinstance(condition.get("when"), str)
-                        else "trigger unavailable from the term index"
-                    ),
-                    "action_relation": "unclassified-condition",
-                    "guidance": "Review this condition in the referenced license text.",
-                })
+                projected_conditions.append(
+                    {
+                        "id": condition_id,
+                        "when": (
+                            condition["when"]
+                            if isinstance(condition.get("when"), str)
+                            else "trigger unavailable from the term index"
+                        ),
+                        "action_relation": "unclassified-condition",
+                        "guidance": "Review this condition in the referenced license text.",
+                    }
+                )
                 continue
             try:
                 action_relation = classify_action_relation(action, condition_id)
@@ -602,22 +647,26 @@ def license_action_guidance(expression: str, action: str) -> dict[str, Any]:
                         "remain unclassified for review."
                     )
                 reason = f"native action classification unavailable: {error}"
-                unresolved_conditions.append({
-                    "license": identifier,
-                    "condition": condition_id,
-                    "reason": reason,
-                })
+                unresolved_conditions.append(
+                    {
+                        "license": identifier,
+                        "condition": condition_id,
+                        "reason": reason,
+                    }
+                )
                 action_relation = "unclassified-condition"
-            projected_conditions.append({
-                "id": condition_id,
-                "when": (
-                    condition["when"]
-                    if isinstance(condition.get("when"), str)
-                    else "trigger unavailable from the term index"
-                ),
-                "action_relation": action_relation,
-                "guidance": rule["guidance"],
-            })
+            projected_conditions.append(
+                {
+                    "id": condition_id,
+                    "when": (
+                        condition["when"]
+                        if isinstance(condition.get("when"), str)
+                        else "trigger unavailable from the term index"
+                    ),
+                    "action_relation": action_relation,
+                    "guidance": rule["guidance"],
+                }
+            )
         return {
             "license": identifier,
             "status": "reference-summary",

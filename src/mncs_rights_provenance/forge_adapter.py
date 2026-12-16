@@ -11,7 +11,7 @@ from __future__ import annotations
 import hashlib
 import json
 from collections.abc import Mapping, Sequence
-from typing import Any, cast
+from typing import Any
 
 from .artifact_binding import build_native_artifact_binding
 
@@ -131,7 +131,9 @@ def build_forge_provider_artifact_binding(
 
     for index, raw_dependency in enumerate(dependency_roots):
         dependency = _mapping(raw_dependency, f"dependency_roots[{index}]")
-        repository = _text(dependency.get("repository"), f"dependency_roots[{index}].repository", 160)
+        repository = _text(
+            dependency.get("repository"), f"dependency_roots[{index}].repository", 160
+        )
         path = _text(dependency.get("path"), f"dependency_roots[{index}].path", 384)
         content_identity = _hex_digest(
             dependency.get("content_identity"),
@@ -181,7 +183,7 @@ def build_forge_provider_artifact_binding(
         source_snapshot_identity=None,
         context_identity=context_identity,
     )
-    return cast(dict[str, Any], binding)
+    return binding
 
 
 __all__ = ["BUILD_RECEIPT_SCHEMA", "build_forge_provider_artifact_binding"]

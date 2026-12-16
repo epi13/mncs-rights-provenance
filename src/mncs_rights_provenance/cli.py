@@ -306,11 +306,13 @@ def cmd_license_resolve(args: argparse.Namespace) -> int:
     try:
         report = resolve_license_expression(args.expression)
     except (TypeError, ValueError) as exc:
-        _emit({
-            "ok": False,
-            "error": str(exc),
-            "legal_conclusion": "NOT_MADE",
-        })
+        _emit(
+            {
+                "ok": False,
+                "error": str(exc),
+                "legal_conclusion": "NOT_MADE",
+            }
+        )
         return 2
     _emit(report, human=args.human)
     # Unresolved terms are a useful structured result, not a command failure.
@@ -335,12 +337,14 @@ def cmd_evidence_verify(args: argparse.Namespace) -> int:
         return 2
 
     if not isinstance(document, dict):
-        _emit({
-            "ok": False,
-            "error": "evidence record must be a JSON object",
-            "record_interpretation": "uninterpreted",
-            "legal_conclusion": "NOT_MADE",
-        })
+        _emit(
+            {
+                "ok": False,
+                "error": "evidence record must be a JSON object",
+                "record_interpretation": "uninterpreted",
+                "legal_conclusion": "NOT_MADE",
+            }
+        )
         return 2
 
     schema_version = document.get("schema_version")
@@ -348,19 +352,25 @@ def cmd_evidence_verify(args: argparse.Namespace) -> int:
     kind = document.get("kind")
     producer = document.get("producer")
     if (
-        not isinstance(schema_version, str) or not schema_version
+        not isinstance(schema_version, str)
+        or not schema_version
         or len(schema_version) > 160
-        or not isinstance(evidence_id, str) or not evidence_id
+        or not isinstance(evidence_id, str)
+        or not evidence_id
         or len(evidence_id) > 512
-        or not isinstance(kind, str) or not kind or len(kind) > 128
+        or not isinstance(kind, str)
+        or not kind
+        or len(kind) > 128
         or not isinstance(producer, dict)
     ):
-        _emit({
-            "ok": False,
-            "error": "evidence record envelope is missing bounded schema, identity, kind, or producer fields",
-            "record_interpretation": "uninterpreted",
-            "legal_conclusion": "NOT_MADE",
-        })
+        _emit(
+            {
+                "ok": False,
+                "error": "evidence record envelope is missing bounded schema, identity, kind, or producer fields",
+                "record_interpretation": "uninterpreted",
+                "legal_conclusion": "NOT_MADE",
+            }
+        )
         return 2
 
     ok, expected = verify_evidence_digest(document)
@@ -388,17 +398,22 @@ def cmd_evidence_verify(args: argparse.Namespace) -> int:
             try:
                 record = evidence_record_from_dict(document)
             except (TypeError, ValueError) as exc:
-                result.update({
-                    "ok": False,
-                    "record_interpretation": "invalid-rights-evidence-record",
-                    "error": str(exc)[:256],
-                })
+                result.update(
+                    {
+                        "ok": False,
+                        "record_interpretation": "invalid-rights-evidence-record",
+                        "error": str(exc)[:256],
+                    }
+                )
                 _emit(result, human=args.human)
                 return 2
             sealed = seal_evidence_record(record)
             result["record_interpretation"] = "rights-evidence-record/0.2.0"
             result["claims"] = [
-                {"claim_type": claim.get("claim_type", "other"), "confidence": claim.get("confidence")}
+                {
+                    "claim_type": claim.get("claim_type", "other"),
+                    "confidence": claim.get("confidence"),
+                }
                 for claim in sealed.claims
             ]
         else:
@@ -541,7 +556,10 @@ def cmd_forge_build_binding(args: argparse.Namespace) -> int:
         if not isinstance(request, dict):
             raise TypeError("Forge binding request must be an object")
         if set(request) - {
-            "schema_version", "build_receipt", "contributing_manifests", "context_identity"
+            "schema_version",
+            "build_receipt",
+            "contributing_manifests",
+            "context_identity",
         }:
             raise ValueError("Forge binding request contains unsupported fields")
         if request.get("schema_version") != BUILD_BINDING_REQUEST_SCHEMA:
@@ -576,12 +594,18 @@ def cmd_compiler_build_binding(args: argparse.Namespace) -> int:
         request_schema = request.get("schema_version")
         if request_schema == LEGACY_COMPILER_BINDING_REQUEST_SCHEMA:
             allowed_fields = {
-                "schema_version", "application_build", "contributing_manifests", "context_identity"
+                "schema_version",
+                "application_build",
+                "contributing_manifests",
+                "context_identity",
             }
         elif request_schema == COMPILER_BINDING_REQUEST_SCHEMA:
             allowed_fields = {
-                "schema_version", "application_build", "contributing_manifests",
-                "context_identity", "store_ref",
+                "schema_version",
+                "application_build",
+                "contributing_manifests",
+                "context_identity",
+                "store_ref",
             }
         else:
             raise ValueError(
@@ -709,9 +733,7 @@ def build_parser() -> argparse.ArgumentParser:
         "license-resolve",
         help="resolve a bounded SPDX license-expression summary",
     )
-    license_resolve_parser.add_argument(
-        "expression", help="quoted SPDX expression to inspect"
-    )
+    license_resolve_parser.add_argument("expression", help="quoted SPDX expression to inspect")
     license_resolve_parser.add_argument("--human", action="store_true")
     license_resolve_parser.set_defaults(func=cmd_license_resolve)
 
@@ -719,9 +741,7 @@ def build_parser() -> argparse.ArgumentParser:
         "license-candidate",
         help="inspect versioned local license-candidate text",
     )
-    candidate_sub = candidate_parser.add_subparsers(
-        dest="license_candidate_command", required=True
-    )
+    candidate_sub = candidate_parser.add_subparsers(dest="license_candidate_command", required=True)
     candidate_verify = candidate_sub.add_parser(
         "verify-text",
         help="compare a candidate text file with its registry-declared SHA-256",

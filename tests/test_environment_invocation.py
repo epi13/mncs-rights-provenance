@@ -11,7 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_environment_rights_capability_has_bounded_read_only_invocation() -> None:
     manifest = json.loads((ROOT / ".mncs/project.json").read_text(encoding="utf-8"))
     rights = next(
-        item for item in manifest["contracts"]["provides"]
+        item
+        for item in manifest["contracts"]["provides"]
         if item["contract"] == "rights-provenance"
     )
 

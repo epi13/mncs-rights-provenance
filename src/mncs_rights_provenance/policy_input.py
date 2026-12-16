@@ -188,9 +188,7 @@ def count_license_contradictions(rights: Mapping[str, Any]) -> int:
 POLICY_INPUT_VERSION = "0.3.1"
 
 
-def _classify_source_license_status(
-    status: str, *, evidence_verified: bool
-) -> str:
+def _classify_source_license_status(status: str, *, evidence_verified: bool) -> str:
     """Mirror the normative MNCS source-license evidence classifier.
 
     ``evidence_verified`` must come from a trusted verifier outside the

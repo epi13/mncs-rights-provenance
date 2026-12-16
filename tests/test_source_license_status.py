@@ -79,9 +79,16 @@ def _run(backend: str) -> list[dict]:
         output = Path(temporary) / "output"
         process = subprocess.run(
             [
-                _mncs_binary(), "experiment", "run", str(PROGRAM),
-                "--backend", backend, "--corpus", str(CORPUS),
-                "--output-dir", str(output),
+                _mncs_binary(),
+                "experiment",
+                "run",
+                str(PROGRAM),
+                "--backend",
+                backend,
+                "--corpus",
+                str(CORPUS),
+                "--output-dir",
+                str(output),
             ],
             capture_output=True,
             text=True,
@@ -100,9 +107,7 @@ def test_live_native_execution_matches_all_corpus_expectations(backend: str) -> 
     assert failed == []
 
 
-@pytest.mark.parametrize(
-    "status", ["compatible", "incompatible", "unknown", "not-applicable"]
-)
+@pytest.mark.parametrize("status", ["compatible", "incompatible", "unknown", "not-applicable"])
 def test_manifest_status_and_external_metadata_remain_unverified(status: str) -> None:
     source = {
         "kind": "package",
@@ -129,37 +134,40 @@ def test_manifest_status_and_external_metadata_remain_unverified(status: str) ->
 
 
 def test_verified_statuses_have_distinct_policy_classifications() -> None:
-    assert _classify_source_license_status(
-        "incompatible", evidence_verified=True
-    ) == "verified-incompatible"
-    assert _classify_source_license_status(
-        "unknown", evidence_verified=True
-    ) == "verified-unknown"
-    assert _classify_source_license_status(
-        "compatible", evidence_verified=True
-    ) == "verified-compatible"
-    assert _classify_source_license_status(
-        "not-applicable", evidence_verified=True
-    ) == "verified-not-applicable"
+    assert (
+        _classify_source_license_status("incompatible", evidence_verified=True)
+        == "verified-incompatible"
+    )
+    assert _classify_source_license_status("unknown", evidence_verified=True) == "verified-unknown"
+    assert (
+        _classify_source_license_status("compatible", evidence_verified=True)
+        == "verified-compatible"
+    )
+    assert (
+        _classify_source_license_status("not-applicable", evidence_verified=True)
+        == "verified-not-applicable"
+    )
 
 
 def test_conflicting_statuses_require_review_without_claiming_incompatibility() -> None:
-    rights = {"sources": [
-        {
-            "reference": "external:package/1",
-            "license_status": "compatible",
-            "license": "MIT",
-        },
-        {
-            "reference": "external:package/1",
-            "license_status": "incompatible",
-            "license": "MIT",
-        },
-        {
-            "reference": "external:package/1",
-            "license_status": "unknown",
-        },
-    ]}
+    rights = {
+        "sources": [
+            {
+                "reference": "external:package/1",
+                "license_status": "compatible",
+                "license": "MIT",
+            },
+            {
+                "reference": "external:package/1",
+                "license_status": "incompatible",
+                "license": "MIT",
+            },
+            {
+                "reference": "external:package/1",
+                "license_status": "unknown",
+            },
+        ]
+    }
     document = {
         "provenance": {"origin_classification": "origin-uncertain"},
         "rights": rights,
@@ -181,25 +189,39 @@ def test_conflicting_statuses_require_review_without_claiming_incompatibility() 
 
 
 def test_unknown_status_does_not_contradict_a_single_determinate_status() -> None:
-    assert count_license_contradictions({"sources": [
-        {"reference": "external:package/1", "license_status": "compatible"},
-        {"reference": "external:package/1", "license_status": "unknown"},
-    ]}) == 0
+    assert (
+        count_license_contradictions(
+            {
+                "sources": [
+                    {"reference": "external:package/1", "license_status": "compatible"},
+                    {"reference": "external:package/1", "license_status": "unknown"},
+                ]
+            }
+        )
+        == 0
+    )
 
 
 def test_different_license_expressions_for_one_source_are_still_reviewed() -> None:
-    assert count_license_contradictions({"sources": [
-        {
-            "reference": "external:package/1",
-            "license_status": "unknown",
-            "license": "MIT",
-        },
-        {
-            "reference": "external:package/1",
-            "license_status": "unknown",
-            "license": "BSD-3-Clause",
-        },
-    ]}) == 1
+    assert (
+        count_license_contradictions(
+            {
+                "sources": [
+                    {
+                        "reference": "external:package/1",
+                        "license_status": "unknown",
+                        "license": "MIT",
+                    },
+                    {
+                        "reference": "external:package/1",
+                        "license_status": "unknown",
+                        "license": "BSD-3-Clause",
+                    },
+                ]
+            }
+        )
+        == 1
+    )
 
 
 def test_validate_cli_reviews_unverified_incompatible_metadata(
@@ -218,17 +240,21 @@ def test_validate_cli_reviews_unverified_incompatible_metadata(
             "copyright_status": "third-party-licensed",
             "rights_basis": "third-party-license",
             "third_party_material": "present",
-            "sources": [{
-                "kind": "package",
-                "reference": "external:package/1",
-                "license_status": "incompatible",
-                "license": "MIT",
-                "confidence": "heuristic",
-                "evidence": [{
-                    "kind": "external-record",
-                    "reference": "catalog:package/1",
-                }],
-            }],
+            "sources": [
+                {
+                    "kind": "package",
+                    "reference": "external:package/1",
+                    "license_status": "incompatible",
+                    "license": "MIT",
+                    "confidence": "heuristic",
+                    "evidence": [
+                        {
+                            "kind": "external-record",
+                            "reference": "catalog:package/1",
+                        }
+                    ],
+                }
+            ],
         },
         "review": {
             "technical_validation": "passed",

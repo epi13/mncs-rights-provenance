@@ -33,9 +33,6 @@ def repeated_reference_metadata_conflict(
 
 def compatibility_review_required(distinct_declaration_count: int) -> int:
     """Return 1 only when more than one distinct declaration is present."""
-    if (
-        type(distinct_declaration_count) is not int
-        or not 0 <= distinct_declaration_count < 2**64
-    ):
+    if type(distinct_declaration_count) is not int or not 0 <= distinct_declaration_count < 2**64:
         raise ValueError("distinct declaration count must be a u64 integer")
     return int(distinct_declaration_count > 1)

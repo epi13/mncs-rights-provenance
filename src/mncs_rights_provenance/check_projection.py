@@ -50,55 +50,63 @@ MAX_RIGHTS_DIAGNOSTIC_BYTES = 64 * 1024
 PASS_OUTCOMES = frozenset({"pass"})
 FAIL_OUTCOMES = frozenset({"blocked", "invalid"})
 UNKNOWN_OUTCOMES = frozenset({"pass-with-findings", "review-required", "unknown"})
-POLICY_DIAGNOSTIC_FIELDS = frozenset({
-    "schema_version",
-    "code",
-    "gate",
-    "severity",
-    "message",
-    "evidence_state",
-    "source_declarations",
-    "omitted_source_declarations",
-    "conflicts",
-    "omitted_conflicts",
-    "remedy",
-    "legal_conclusion",
-})
-_SOURCE_DECLARATION_FIELDS = frozenset({
-    "source_kind",
-    "source_reference",
-    "source_reference_truncated",
-    "declared_license_status",
-    "evidence_state",
-    "declared_license_expression",
-    "declared_confidence",
-    "text_truncated",
-    "evidence_references",
-    "omitted_evidence_reference_entries",
-})
-_CONFLICT_FIELDS = frozenset({
-    "source_reference",
-    "source_reference_truncated",
-    "declaration_count",
-    "declared_statuses",
-    "declared_license_expressions",
-    "omitted_license_expression_variants",
-    "evidence_references",
-    "omitted_evidence_reference_entries",
-    "source_kinds",
-    "omitted_source_kinds",
-})
-_EVIDENCE_REFERENCE_FIELDS = frozenset({
-    "kind", "reference", "sha256", "sha256_truncated", "text_truncated",
-})
+POLICY_DIAGNOSTIC_FIELDS = frozenset(
+    {
+        "schema_version",
+        "code",
+        "gate",
+        "severity",
+        "message",
+        "evidence_state",
+        "source_declarations",
+        "omitted_source_declarations",
+        "conflicts",
+        "omitted_conflicts",
+        "remedy",
+        "legal_conclusion",
+    }
+)
+_SOURCE_DECLARATION_FIELDS = frozenset(
+    {
+        "source_kind",
+        "source_reference",
+        "source_reference_truncated",
+        "declared_license_status",
+        "evidence_state",
+        "declared_license_expression",
+        "declared_confidence",
+        "text_truncated",
+        "evidence_references",
+        "omitted_evidence_reference_entries",
+    }
+)
+_CONFLICT_FIELDS = frozenset(
+    {
+        "source_reference",
+        "source_reference_truncated",
+        "declaration_count",
+        "declared_statuses",
+        "declared_license_expressions",
+        "omitted_license_expression_variants",
+        "evidence_references",
+        "omitted_evidence_reference_entries",
+        "source_kinds",
+        "omitted_source_kinds",
+    }
+)
+_EVIDENCE_REFERENCE_FIELDS = frozenset(
+    {
+        "kind",
+        "reference",
+        "sha256",
+        "sha256_truncated",
+        "text_truncated",
+    }
+)
 
 
 def _short_text(value: Any, *, limit: int, allow_empty: bool = False) -> bool:
-    return (
-        isinstance(value, str)
-        and len(value) <= limit
-        and (allow_empty or bool(value))
-    )
+    return isinstance(value, str) and len(value) <= limit and (allow_empty or bool(value))
 
 
 def _nonnegative_int(value: Any) -> bool:
@@ -115,9 +123,7 @@ def _valid_evidence_reference(value: Any) -> bool:
     if "sha256" in value and not _short_text(value["sha256"], limit=72, allow_empty=True):
         return False
     return all(
-        type(value[key]) is bool
-        for key in ("sha256_truncated", "text_truncated")
-        if key in value
+        type(value[key]) is bool for key in ("sha256_truncated", "text_truncated") if key in value
     )
 
 
@@ -131,8 +137,11 @@ def _valid_evidence_references(value: Any) -> bool:
 
 def _valid_source_declaration(value: Any) -> bool:
     required = {
-        "source_kind", "source_reference", "source_reference_truncated",
-        "declared_license_status", "evidence_state",
+        "source_kind",
+        "source_reference",
+        "source_reference_truncated",
+        "declared_license_status",
+        "evidence_state",
     }
     if (
         not isinstance(value, dict)
@@ -154,9 +163,8 @@ def _valid_source_declaration(value: Any) -> bool:
         value["evidence_references"]
     ):
         return False
-    return (
-        "omitted_evidence_reference_entries" not in value
-        or _nonnegative_int(value["omitted_evidence_reference_entries"])
+    return "omitted_evidence_reference_entries" not in value or _nonnegative_int(
+        value["omitted_evidence_reference_entries"]
     )
 
 
@@ -180,8 +188,7 @@ def _valid_conflict(value: Any) -> bool:
         isinstance(statuses, list)
         and len(statuses) <= 3
         and all(
-            isinstance(item, str)
-            and item in {"compatible", "incompatible", "not-applicable"}
+            isinstance(item, str) and item in {"compatible", "incompatible", "not-applicable"}
             for item in statuses
         )
         and isinstance(expressions, list)
@@ -298,8 +305,11 @@ def _project_policy_diagnostics(
         try:
             encoded_size = len(
                 json.dumps(
-                    diagnostic, ensure_ascii=False, sort_keys=True,
-                    separators=(",", ":"), allow_nan=False,
+                    diagnostic,
+                    ensure_ascii=False,
+                    sort_keys=True,
+                    separators=(",", ":"),
+                    allow_nan=False,
                 ).encode("utf-8")
             )
         except (TypeError, ValueError):
@@ -315,10 +325,7 @@ def _project_policy_diagnostics(
         projected.append(dict(diagnostic))
         code = diagnostic["code"]
         expected_gate = POLICY_DIAGNOSTIC_GATE_BY_CODE[code]
-        omitted = (
-            diagnostic["omitted_source_declarations"]
-            + diagnostic["omitted_conflicts"]
-        )
+        omitted = diagnostic["omitted_source_declarations"] + diagnostic["omitted_conflicts"]
         summary = (
             f"rights diagnostic ({code}; {expected_gate}; {diagnostic['severity']}; "
             f"{diagnostic['evidence_state']}): {diagnostic['message']} "

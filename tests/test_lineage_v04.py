@@ -68,7 +68,9 @@ def _binding(*, rights_state: str = "declared", lineage_state: str = "partial") 
                 "evidence": [] if lineage_state == "unknown" else evidence,
             }
             for index, relation in enumerate(relations)
-        ] if lineage_state != "unknown" else [],
+        ]
+        if lineage_state != "unknown"
+        else [],
         source_snapshot_identity=None if lineage_state == "unknown" else "snapshot:source-17",
     )
 
@@ -90,10 +92,14 @@ def test_v04_lineage_preserves_native_artifact_relationships_and_evidence() -> N
         edge["relation"] for edge in binding["lineage"]["relationships"]
     ]
     assert all(edge["evidence_state"] == "declared" for edge in document["artifact_relationships"])
-    assert all(edge["binding_digest"] == document["artifact_binding_refs"][0]["content_digest"]
-               for edge in document["artifact_relationships"])
+    assert all(
+        edge["binding_digest"] == document["artifact_binding_refs"][0]["content_digest"]
+        for edge in document["artifact_relationships"]
+    )
     assert document["artifact_transformations"][0]["event_ref"] == "build-record:17"
-    assert document["artifact_transformations"][0]["toolchain_identity"] == "mncs-compiler:producer-3"
+    assert (
+        document["artifact_transformations"][0]["toolchain_identity"] == "mncs-compiler:producer-3"
+    )
     assert document["artifact_lineage_state"] == {
         "state": "partial",
         "evidence_state": "inferred",
@@ -148,7 +154,8 @@ def test_recorded_compiler_handoff_projection_matches_native_binding() -> None:
     assert list(jsonschema.Draft202012Validator(schema04).iter_errors(recorded)) == []
     assert verify_lineage_digest(recorded)[0]
     assert {edge["relation"] for edge in recorded["artifact_relationships"]} == {
-        "compiled-from", "transformed-by"
+        "compiled-from",
+        "transformed-by",
     }
     assert any(
         evidence["state"] == "directly-observed"
@@ -244,15 +251,17 @@ def test_cli_converts_binding_and_verifies_the_sealed_lineage(tmp_path: Path, ca
     binding_path = tmp_path / "binding.json"
     binding_path.write_text(json.dumps(_binding()), encoding="utf-8")
     with pytest.raises(SystemExit) as converted:
-        main([
-            "lineage",
-            "from-artifact-binding",
-            str(binding_path),
-            "--lineage-id",
-            "mncs-rights://lineage/cli",
-            "--reference",
-            "store://artifact-binding/cli",
-        ])
+        main(
+            [
+                "lineage",
+                "from-artifact-binding",
+                str(binding_path),
+                "--lineage-id",
+                "mncs-rights://lineage/cli",
+                "--reference",
+                "store://artifact-binding/cli",
+            ]
+        )
     assert converted.value.code == 0
     document = json.loads(capsys.readouterr().out)
     lineage_path = tmp_path / "lineage.json"
@@ -270,7 +279,13 @@ def test_v03_cannot_smuggle_v04_artifact_relationships_into_pressure_edges() -> 
     legacy = LineageRecord(
         lineage_id="mncs-rights://lineage/v03-relation",
         subject={"artifact_refs": [{"id": "artifact:legacy"}]},
-        derivations=[{"from": "spec:1", "to": "artifact:legacy", "relation": "independently-implemented-against"}],
+        derivations=[
+            {
+                "from": "spec:1",
+                "to": "artifact:legacy",
+                "relation": "independently-implemented-against",
+            }
+        ],
         schema_version="0.3.0",
     )
     seal_lineage_record(legacy)
@@ -282,11 +297,15 @@ def test_v03_cannot_smuggle_v04_artifact_relationships_into_pressure_edges() -> 
                 **_binding(),
                 "lineage": {
                     **_binding()["lineage"],
-                    "relationships": [{
-                        "from": "spec:1", "to": "artifact:app-17",
-                        "relation": "not-a-relation", "evidence_state": "declared",
-                        "evidence": [{"reference": "note:1", "state": "declared"}],
-                    }],
+                    "relationships": [
+                        {
+                            "from": "spec:1",
+                            "to": "artifact:app-17",
+                            "relation": "not-a-relation",
+                            "evidence_state": "declared",
+                            "evidence": [{"reference": "note:1", "state": "declared"}],
+                        }
+                    ],
                 },
             },
             lineage_id="mncs-rights://lineage/invalid",

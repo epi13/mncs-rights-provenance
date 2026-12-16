@@ -60,7 +60,9 @@ def _assert_context_schema(context: dict) -> None:
 
 def test_context_is_compact_and_keeps_declaration_separate_from_verification() -> None:
     context = build_agent_context(
-        _manifest(), _governance(), binding=_binding(),
+        _manifest(),
+        _governance(),
+        binding=_binding(),
         manifest_digest="sha256:" + "a" * 64,
         governance_digest="sha256:" + "b" * 64,
     )
@@ -74,44 +76,61 @@ def test_context_is_compact_and_keeps_declaration_separate_from_verification() -
     action_guidance = context["rights"]["action_guidance"]
     assert action_guidance["schema_version"] == "mncs.rights.license-action-context/1"
     native_available = _native_runtime_configured()
-    assert action_guidance["status"] == (
-        "reference-summary" if native_available else "partial"
-    )
+    assert action_guidance["status"] == ("reference-summary" if native_available else "partial")
     assert action_guidance["expression_evidence"] == "declared-unverified"
     assert action_guidance["legal_conclusion"] == "NOT_MADE"
     conditions = action_guidance["expression_tree"]["conditions"]
     if native_available:
         assert {
-            item["id"] for item in conditions
+            item["id"]
+            for item in conditions
             if item["action_relations"]["redistribute-source"] == "operation-class-matches-trigger"
         } == {
-            "provide-license-copy", "mark-modified-files", "preserve-applicable-source-notices",
+            "provide-license-copy",
+            "mark-modified-files",
+            "preserve-applicable-source-notices",
             "preserve-notice-attributions",
         }
-        assert next(
-            item for item in conditions if item["id"] == "preserve-applicable-source-notices"
-        )["action_relations"]["redistribute-binary"] == "other-trigger-preserved-for-review"
+        assert (
+            next(item for item in conditions if item["id"] == "preserve-applicable-source-notices")[
+                "action_relations"
+            ]["redistribute-binary"]
+            == "other-trigger-preserved-for-review"
+        )
     else:
         assert all(
             relation == "unclassified-condition"
             for item in conditions
             for relation in item["action_relations"].values()
         )
-    assert context["sources"]["license_action_ruleset"]["reference"] == (
-        license_action_ruleset_identity()["module_ref"]
+    assert (
+        context["sources"]["license_action_ruleset"]["reference"]
+        == (license_action_ruleset_identity()["module_ref"])
     )
     assert context["provenance"]["evidence_state"] == "declared-unverified"
     projection = context["provenance"]["projection"]
     assert projection["schema_version"] == "mncs.rights-provenance.context-lineage/1"
     assert [item["relation"] for item in projection["relationships"]] == [
-        "generated-from", "generated-from", "referenced", "referenced", "transformed-by",
+        "generated-from",
+        "generated-from",
+        "referenced",
+        "referenced",
+        "transformed-by",
     ]
     assert context["governance"]["status"] == "authorized"
-    assert context["governance"]["rules"]["agent_governance"]["copying_external_implementations"] == "authorization-required"
+    assert (
+        context["governance"]["rules"]["agent_governance"]["copying_external_implementations"]
+        == "authorization-required"
+    )
     assert "copyright-status-unresolved" in {item["code"] for item in context["diagnostics"]}
-    assert len(json.dumps(
-        context, sort_keys=True, separators=(",", ":"), ensure_ascii=False
-    ).encode("utf-8")) < 8192
+    assert (
+        len(
+            json.dumps(context, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode(
+                "utf-8"
+            )
+        )
+        < 8192
+    )
     _assert_context_schema(context)
 
 
@@ -153,16 +172,22 @@ def test_governance_rules_compact_to_an_authoritative_reference() -> None:
     assert "rules" not in governance
     assert governance["rules_ref"] == "source:governance_profile"
     context.pop("identity")
-    context["identity"] = "sha256:" + hashlib.sha256(
-        json.dumps(context, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
-        .encode("utf-8")
-    ).hexdigest()
+    context["identity"] = (
+        "sha256:"
+        + hashlib.sha256(
+            json.dumps(context, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode(
+                "utf-8"
+            )
+        ).hexdigest()
+    )
     _assert_context_schema(context)
 
 
 def test_context_respects_a_smaller_configured_budget_with_detail_references() -> None:
     context = build_agent_context(
-        _manifest(), _governance(), binding=_binding(context_budget_bytes=4096),
+        _manifest(),
+        _governance(),
+        binding=_binding(context_budget_bytes=4096),
         manifest_digest="sha256:" + "a" * 64,
         governance_digest="sha256:" + "b" * 64,
     )
@@ -188,10 +213,12 @@ def test_long_source_references_are_kept_once_and_aliased_within_context_budget(
         {
             **source,
             "reference": f"https://example.invalid/{index}/" + "x" * 120,
-            "evidence": [{
-                "kind": "external-record",
-                "reference": f"https://example.invalid/evidence/{index}/" + "y" * 120,
-            }],
+            "evidence": [
+                {
+                    "kind": "external-record",
+                    "reference": f"https://example.invalid/evidence/{index}/" + "y" * 120,
+                }
+            ],
         }
         for index in range(4)
     ]
@@ -204,9 +231,9 @@ def test_long_source_references_are_kept_once_and_aliased_within_context_budget(
         manifest_digest="sha256:" + "a" * 64,
         governance_digest="sha256:" + "b" * 64,
     )
-    encoded = json.dumps(
-        context, sort_keys=True, separators=(",", ":"), ensure_ascii=False
-    ).encode("utf-8")
+    encoded = json.dumps(context, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode(
+        "utf-8"
+    )
 
     assert len(manifest_ref) == len(governance_ref) == 255
     assert len(encoded) <= 4096
@@ -244,9 +271,7 @@ def test_long_source_references_are_kept_once_and_aliased_within_context_budget(
 
 def test_context_action_guidance_preserves_spdx_branches_and_unknown_terms() -> None:
     manifest = _manifest()
-    manifest["rights"]["distribution_license"] = (
-        "MIT OR (BSD-2-Clause AND LicenseRef-External)"
-    )
+    manifest["rights"]["distribution_license"] = "MIT OR (BSD-2-Clause AND LicenseRef-External)"
 
     context = build_agent_context(manifest, _governance(), binding=_binding())
     guidance = context["rights"]["action_guidance"]
@@ -257,9 +282,7 @@ def test_context_action_guidance_preserves_spdx_branches_and_unknown_terms() -> 
     assert source["status"] == "partial"
     assert tree["operator"] == "OR"
     assert tree["terms"][1]["operator"] == "AND"
-    assert context["rights"]["license_terms"]["unresolved_identifiers"] == [
-        "LicenseRef-External"
-    ]
+    assert context["rights"]["license_terms"]["unresolved_identifiers"] == ["LicenseRef-External"]
     assert guidance["unresolved_action_counts"]["redistribute-source"]["identifiers"] == 1
     assert guidance["expression_ref"].endswith("#/rights/distribution_license")
     assert "cross-license compatibility" in guidance["not_assessed"]
@@ -278,9 +301,7 @@ def test_context_projects_isc_zerobsd_and_zlib_without_losing_branch_triggers() 
     tree = guidance["expression_tree"]
     source = guidance["actions"]["redistribute-source"]
     binary = guidance["actions"]["redistribute-binary"]
-    schema = json.loads(
-        (ROOT / "schemas/v0.1/agent-context.schema.json").read_text()
-    )
+    schema = json.loads((ROOT / "schemas/v0.1/agent-context.schema.json").read_text())
 
     native_available = _native_runtime_configured()
     expected_status = "reference-summary" if native_available else "partial"
@@ -288,9 +309,7 @@ def test_context_projects_isc_zerobsd_and_zlib_without_losing_branch_triggers() 
     assert tree["operator"] == "AND"
     assert tree["terms"][0]["license"] == "ISC"
     assert tree["terms"][0]["conditions"][0]["when"] == "all copies"
-    assert context["rights"]["license_terms_access"]["query_ref"] == (
-        "mncs-rp license-resolve"
-    )
+    assert context["rights"]["license_terms_access"]["query_ref"] == ("mncs-rp license-resolve")
     assert tree["terms"][1]["operator"] == "OR"
     zlib, zerobsd = tree["terms"][1]["terms"]
     assert zlib["license"] == "Zlib"
@@ -328,8 +347,9 @@ def test_action_ruleset_revision_invalidates_agent_context(monkeypatch) -> None:
     )
     revised = build_agent_context(_manifest(), _governance(), binding=_binding())
 
-    assert original["sources"]["license_action_ruleset"]["sha256"] != (
-        revised["sources"]["license_action_ruleset"]["sha256"]
+    assert (
+        original["sources"]["license_action_ruleset"]["sha256"]
+        != (revised["sources"]["license_action_ruleset"]["sha256"])
     )
     assert original["identity"] != revised["identity"]
 
@@ -343,22 +363,15 @@ def test_absent_distribution_license_keeps_action_guidance_unknown() -> None:
 
     assert guidance["status"] == "unresolved"
     assert guidance["expression_evidence"] == "no-usable-declaration"
-    assert context["rights"]["license_terms"]["expression_evidence"] == (
-        "no-usable-declaration"
-    )
+    assert context["rights"]["license_terms"]["expression_evidence"] == ("no-usable-declaration")
     assert all(item["status"] == "unresolved" for item in guidance["actions"].values())
     assert guidance["expression_tree"] is None
-    resolver_schema = json.loads(
-        (ROOT / "schemas/v0.1/license-resolution.schema.json").read_text()
+    resolver_schema = json.loads((ROOT / "schemas/v0.1/license-resolution.schema.json").read_text())
+    assert (
+        list(Draft202012Validator(resolver_schema).iter_errors(context["rights"]["license_terms"]))
+        == []
     )
-    assert list(
-        Draft202012Validator(resolver_schema).iter_errors(
-            context["rights"]["license_terms"]
-        )
-    ) == []
-    context_schema = json.loads(
-        (ROOT / "schemas/v0.1/agent-context.schema.json").read_text()
-    )
+    context_schema = json.loads((ROOT / "schemas/v0.1/agent-context.schema.json").read_text())
     assert list(Draft202012Validator(context_schema).iter_errors(context)) == []
 
 
@@ -368,9 +381,7 @@ def test_oversized_license_expression_keeps_its_authoritative_detail_reference()
 
     context = build_agent_context(manifest, _governance(), binding=_binding())
     terms = context["rights"]["license_terms"]
-    context_schema = json.loads(
-        (ROOT / "schemas/v0.1/agent-context.schema.json").read_text()
-    )
+    context_schema = json.loads((ROOT / "schemas/v0.1/agent-context.schema.json").read_text())
 
     assert terms["status"] == "unresolved"
     assert terms["expression_truncated"] is True
@@ -428,9 +439,12 @@ def test_large_action_guidance_falls_back_to_on_demand_reference() -> None:
     assert guidance["query_ref"] == "mncs-rp action-guidance"
     assert guidance["expression_ref"]
     assert guidance["status"] == "partial"
-    assert guidance.get("unresolved_action_counts", {}).get("redistribute-source", {}).get(
-        "identifiers", 0
-    ) == 10
+    assert (
+        guidance.get("unresolved_action_counts", {})
+        .get("redistribute-source", {})
+        .get("identifiers", 0)
+        == 10
+    )
     terms = context["rights"]["license_terms"]
     if "unresolved_identifiers" not in terms:
         assert "unresolved_identifiers_ref" in terms
@@ -516,7 +530,9 @@ def test_native_artifact_binding_preserves_multi_input_lineage_without_a_legal_c
                     "to": "artifact:app-17",
                     "relation": "independently-implemented-against",
                     "evidence_state": "declared",
-                    "evidence": [{"reference": "work-record:implementation-note", "state": "declared"}],
+                    "evidence": [
+                        {"reference": "work-record:implementation-note", "state": "declared"}
+                    ],
                 },
             ],
         },
@@ -553,7 +569,8 @@ def test_mit_bsd_and_patent_bsd_keep_their_own_notice_conditions() -> None:
 
     assert mit["conditions"][0]["when"] == "all copies or substantial portions"
     assert {item["when"] for item in bsd["conditions"]} == {
-        "source redistribution", "binary redistribution",
+        "source redistribution",
+        "binary redistribution",
     }
     assert patent_bsd["patent"]["status"] == "explicit-grant-in-identified-text"
     assert "necessarily infringed" in patent_bsd["patent"]["scope"]
@@ -562,18 +579,22 @@ def test_mit_bsd_and_patent_bsd_keep_their_own_notice_conditions() -> None:
 
 def test_declared_incompatible_source_stays_evidence_and_gets_actionable_review() -> None:
     manifest = _manifest()
-    manifest["rights"]["sources"] = [{
-        "kind": "package",
-        "reference": "external-package",
-        "license_status": "incompatible",
-        "license": "GPL-3.0-only",
-        "confidence": "heuristic",
-        "evidence": [{"kind": "external-record", "reference": "package metadata"}],
-    }]
+    manifest["rights"]["sources"] = [
+        {
+            "kind": "package",
+            "reference": "external-package",
+            "license_status": "incompatible",
+            "license": "GPL-3.0-only",
+            "confidence": "heuristic",
+            "evidence": [{"kind": "external-record", "reference": "package metadata"}],
+        }
+    ]
 
     context = build_agent_context(manifest, _governance(), binding=_binding())
 
-    finding = next(item for item in context["diagnostics"] if item["code"] == "source-license-incompatible")
+    finding = next(
+        item for item in context["diagnostics"] if item["code"] == "source-license-incompatible"
+    )
     assert finding["remedy"] == "investigate-external-rights"
     assert context["rights"]["sources"][0]["license_status_declared"] == "incompatible"
     assert context["rights"]["sources"][0]["verification_state"] == "unverified"
@@ -582,18 +603,22 @@ def test_declared_incompatible_source_stays_evidence_and_gets_actionable_review(
 
 def test_declared_license_with_unknown_compatibility_explains_what_remains_unresolved() -> None:
     manifest = _manifest()
-    manifest["rights"]["sources"] = [{
-        "kind": "package",
-        "reference": "external-package",
-        "license_status": "unknown",
-        "license": "BSD-3-Clause",
-        "confidence": "observed-declaration",
-        "evidence": [{"kind": "external-record", "reference": "SPDX metadata"}],
-    }]
+    manifest["rights"]["sources"] = [
+        {
+            "kind": "package",
+            "reference": "external-package",
+            "license_status": "unknown",
+            "license": "BSD-3-Clause",
+            "confidence": "observed-declaration",
+            "evidence": [{"kind": "external-record", "reference": "SPDX metadata"}],
+        }
+    ]
 
     context = build_agent_context(manifest, _governance(), binding=_binding())
 
-    finding = next(item for item in context["diagnostics"] if item["code"] == "source-license-unknown")
+    finding = next(
+        item for item in context["diagnostics"] if item["code"] == "source-license-unknown"
+    )
     source = context["rights"]["sources"][0]
     assert finding["summary"] == (
         "A license expression is recorded, but compatibility with the distribution "
@@ -608,17 +633,21 @@ def test_declared_license_with_unknown_compatibility_explains_what_remains_unres
 
 def test_heuristic_external_compatible_metadata_stays_unverified() -> None:
     manifest = _manifest()
-    manifest["rights"]["sources"] = [{
-        "kind": "package",
-        "reference": "external-package",
-        "license_status": "compatible",
-        "license": "DocumentRef-vendor:LicenseRef-Restricted-terms",
-        "confidence": "heuristic",
-        "evidence": [{
-            "kind": "external-record",
-            "reference": "package metadata claims compatibility",
-        }],
-    }]
+    manifest["rights"]["sources"] = [
+        {
+            "kind": "package",
+            "reference": "external-package",
+            "license_status": "compatible",
+            "license": "DocumentRef-vendor:LicenseRef-Restricted-terms",
+            "confidence": "heuristic",
+            "evidence": [
+                {
+                    "kind": "external-record",
+                    "reference": "package metadata claims compatibility",
+                }
+            ],
+        }
+    ]
 
     context = build_agent_context(manifest, _governance(), binding=_binding())
 
@@ -627,9 +656,7 @@ def test_heuristic_external_compatible_metadata_stays_unverified() -> None:
     assert source["verification_state"] == "unverified"
     assert source["license_terms_status"] == "partial"
     assert context["rights"]["compatibility"]["status"] == "unknown"
-    assert "source-license-incompatible" not in {
-        item["code"] for item in context["diagnostics"]
-    }
+    assert "source-license-incompatible" not in {item["code"] for item in context["diagnostics"]}
 
 
 def test_machine_generated_origin_does_not_assert_copyright_ownership() -> None:
@@ -651,7 +678,9 @@ def test_license_term_index_preserves_conditional_notices_and_patent_scope() -> 
 
     assert apache["status"] == "reference-summary"
     assert {item["id"] for item in leaf["conditions"]} == {
-        "provide-license-copy", "mark-modified-files", "preserve-applicable-source-notices",
+        "provide-license-copy",
+        "mark-modified-files",
+        "preserve-applicable-source-notices",
         "preserve-notice-attributions",
     }
     assert "necessarily infringed" in leaf["patent"]["scope"]
@@ -691,7 +720,8 @@ def test_license_candidate_v02_remains_non_effective_and_points_to_draft() -> No
         (ROOT / "src/mncs_rights_provenance/resources/license-candidates.json").read_text()
     )
     candidate = next(
-        item for item in registry["candidates"]
+        item
+        for item in registry["candidates"]
         if item["identifier"] == "LicenseRef-MNCS-Permissive-0.2"
     )
 
@@ -701,10 +731,7 @@ def test_license_candidate_v02_remains_non_effective_and_points_to_draft() -> No
     assert candidate["effective_grant"] is False
     assert candidate["retroactive_application"] is False
     assert candidate["declared_rights_prove_authority"] is False
-    assert (
-        "patent-grantor-coverage-for-initial-licensor"
-        in candidate["legal_review_decisions"]
-    )
+    assert "patent-grantor-coverage-for-initial-licensor" in candidate["legal_review_decisions"]
     assert (ROOT / candidate["text_ref"]).is_file()
 
     result = resolve_license_expression(candidate["identifier"])
@@ -716,15 +743,17 @@ def test_license_candidate_v02_remains_non_effective_and_points_to_draft() -> No
     assert leaf["status"] == "candidate-unapproved"
     assert leaf["effective_grant"] is False
     assert "permissions" not in leaf
-    assert result["candidate_review_details"] == [{
-        "license": candidate["identifier"],
-        "status": "draft-for-legal-review",
-        "decision_count": len(candidate["legal_review_decisions"]),
-        "decisions_ref": (
-            "mncs_rights_provenance/resources/license-candidates.json"
-            "#/candidates/1/legal_review_decisions"
-        ),
-    }]
+    assert result["candidate_review_details"] == [
+        {
+            "license": candidate["identifier"],
+            "status": "draft-for-legal-review",
+            "decision_count": len(candidate["legal_review_decisions"]),
+            "decisions_ref": (
+                "mncs_rights_provenance/resources/license-candidates.json"
+                "#/candidates/1/legal_review_decisions"
+            ),
+        }
+    ]
 
 
 def test_license_candidate_v03_names_initial_licensor_without_claiming_authority() -> None:
@@ -732,7 +761,8 @@ def test_license_candidate_v03_names_initial_licensor_without_claiming_authority
         (ROOT / "src/mncs_rights_provenance/resources/license-candidates.json").read_text()
     )
     candidate = next(
-        item for item in registry["candidates"]
+        item
+        for item in registry["candidates"]
         if item["identifier"] == "LicenseRef-MNCS-Permissive-0.3"
     )
     draft = (ROOT / candidate["text_ref"]).read_text()
@@ -766,9 +796,7 @@ def test_license_candidate_v03_names_initial_licensor_without_claiming_authority
     assert context["rights"]["license_terms"]["candidate_review_details"][0][
         "decisions_ref"
     ].endswith("#/candidates/2/legal_review_decisions")
-    assert "license-candidate-not-effective" in {
-        item["code"] for item in context["diagnostics"]
-    }
+    assert "license-candidate-not-effective" in {item["code"] for item in context["diagnostics"]}
 
 
 def test_license_candidate_v04_links_copyright_grant_to_notice_conditions() -> None:
@@ -776,7 +804,8 @@ def test_license_candidate_v04_links_copyright_grant_to_notice_conditions() -> N
         (ROOT / "src/mncs_rights_provenance/resources/license-candidates.json").read_text()
     )
     candidate = next(
-        item for item in registry["candidates"]
+        item
+        for item in registry["candidates"]
         if item["identifier"] == "LicenseRef-MNCS-Permissive-0.4"
     )
     draft = (ROOT / candidate["text_ref"]).read_text()
@@ -785,11 +814,13 @@ def test_license_candidate_v04_links_copyright_grant_to_notice_conditions() -> N
     redistribution_start = draft.index("Redistribution of source form")
     copyright_grant = draft[grant_start:redistribution_start]
     patent_grant = next(
-        line for line in draft.splitlines()
+        line
+        for line in draft.splitlines()
         if line.startswith("Each Contributor grants every recipient")
     )
     prior_patent_grant = next(
-        line for line in prior_draft.splitlines()
+        line
+        for line in prior_draft.splitlines()
         if line.startswith("Each Contributor grants every recipient")
     )
 
@@ -800,9 +831,7 @@ def test_license_candidate_v04_links_copyright_grant_to_notice_conditions() -> N
     assert candidate["retroactive_application"] is False
     assert candidate["adoption_authority"] is None
     assert candidate["declared_rights_prove_authority"] is False
-    assert "copyright-grant-condition-and-notice-obligations" in candidate[
-        "legal_review_decisions"
-    ]
+    assert "copyright-grant-condition-and-notice-obligations" in candidate["legal_review_decisions"]
     assert grant_start < redistribution_start
     assert "each copyright holder grants every recipient" in copyright_grant
     assert "irrevocable permission" in copyright_grant
@@ -827,9 +856,7 @@ def test_license_candidate_v04_links_copyright_grant_to_notice_conditions() -> N
     manifest["rights"]["distribution_license"] = candidate["identifier"]
     context = build_agent_context(manifest, _governance(), binding=_binding())
     assert context["rights"]["compatibility"]["status"] == "unknown"
-    assert "license-candidate-not-effective" in {
-        item["code"] for item in context["diagnostics"]
-    }
+    assert "license-candidate-not-effective" in {item["code"] for item in context["diagnostics"]}
 
 
 def test_candidate_license_reference_never_becomes_an_effective_term_summary() -> None:
@@ -880,25 +907,29 @@ def test_agent_context_explains_candidate_status_without_treating_it_as_rights()
     assert context["rights"]["compatibility"]["status"] == "unknown"
     candidate_review = context["rights"]["license_terms"]["candidate_review_details"][0]
     assert candidate_review["status"] == "draft-for-legal-review"
-    assert candidate_review["decisions_ref"].endswith(
-        "#/candidates/0/legal_review_decisions"
-    )
-    assert context["sources"]["license_candidate_registry"] == (
-        context["rights"]["license_terms"]["candidate_registry"]
+    assert candidate_review["decisions_ref"].endswith("#/candidates/0/legal_review_decisions")
+    assert (
+        context["sources"]["license_candidate_registry"]
+        == (context["rights"]["license_terms"]["candidate_registry"])
     )
     assert context["sources"]["license_resolver"]["sha256"].startswith("sha256:")
     resolver_edge = next(
-        edge for edge in context["provenance"]["projection"]["relationships"]
+        edge
+        for edge in context["provenance"]["projection"]["relationships"]
         if edge["from"] == "mncs_rights_provenance.license_resolution/4"
     )
     assert resolver_edge["relation"] == "referenced"
     assert resolver_edge["content_digest"] == context["sources"]["license_resolver"]["sha256"]
     registry_edge = next(
-        edge for edge in context["provenance"]["projection"]["relationships"]
+        edge
+        for edge in context["provenance"]["projection"]["relationships"]
         if edge["from"] == "mncs_rights_provenance/resources/license-candidates.json"
     )
     assert registry_edge["relation"] == "generated-from"
-    assert registry_edge["content_digest"] == context["sources"]["license_candidate_registry"]["sha256"]
+    assert (
+        registry_edge["content_digest"]
+        == context["sources"]["license_candidate_registry"]["sha256"]
+    )
     schema = json.loads((ROOT / "schemas/v0.1/agent-context.schema.json").read_text())
     assert list(Draft202012Validator(schema).iter_errors(context)) == []
 
@@ -942,11 +973,13 @@ def test_candidate_registry_revision_invalidates_agent_context(monkeypatch) -> N
     )
     revised = build_agent_context(manifest, _governance(), binding=_binding())
 
-    assert original["sources"]["license_candidate_registry"]["sha256"] != (
-        revised["sources"]["license_candidate_registry"]["sha256"]
+    assert (
+        original["sources"]["license_candidate_registry"]["sha256"]
+        != (revised["sources"]["license_candidate_registry"]["sha256"])
     )
-    assert original["sources"]["license_resolver"]["sha256"] != (
-        revised["sources"]["license_resolver"]["sha256"]
+    assert (
+        original["sources"]["license_resolver"]["sha256"]
+        != (revised["sources"]["license_resolver"]["sha256"])
     )
     assert original["identity"] != revised["identity"]
 
@@ -961,8 +994,9 @@ def test_license_term_index_revision_invalidates_agent_context(monkeypatch) -> N
     )
     revised = build_agent_context(_manifest(), _governance(), binding=_binding())
 
-    assert original["sources"]["license_resolver"]["sha256"] != (
-        revised["sources"]["license_resolver"]["sha256"]
+    assert (
+        original["sources"]["license_resolver"]["sha256"]
+        != (revised["sources"]["license_resolver"]["sha256"])
     )
     assert original["identity"] != revised["identity"]
 
@@ -986,8 +1020,9 @@ def test_governance_policy_revision_invalidates_agent_context() -> None:
         governance_digest="sha256:" + "c" * 64,
     )
 
-    assert original["sources"]["governance_profile"]["sha256"] != (
-        revised["sources"]["governance_profile"]["sha256"]
+    assert (
+        original["sources"]["governance_profile"]["sha256"]
+        != (revised["sources"]["governance_profile"]["sha256"])
     )
     assert original["identity"] != revised["identity"]
     assert original["governance"]["profile_version"] == 1
@@ -1045,7 +1080,9 @@ def test_declared_manifest_identity_mismatch_is_reviewable() -> None:
     context = build_agent_context(manifest, _governance(), binding=_binding())
 
     assert "rights-manifest-identity-mismatch" in {item["code"] for item in context["diagnostics"]}
-    assert context["sources"]["rights_manifest"]["identity_state"] == "computed-from-observed-content"
+    assert (
+        context["sources"]["rights_manifest"]["identity_state"] == "computed-from-observed-content"
+    )
 
 
 def test_lineage_projection_keeps_relation_names_without_copying_the_graph() -> None:
@@ -1070,7 +1107,9 @@ def test_lineage_projection_keeps_relation_names_without_copying_the_graph() -> 
 
 def test_required_lineage_without_a_reference_has_actionable_diagnostic() -> None:
     context = build_agent_context(_manifest(), _governance(), binding=_binding())
-    finding = next(item for item in context["diagnostics"] if item["code"] == "lineage-reference-missing")
+    finding = next(
+        item for item in context["diagnostics"] if item["code"] == "lineage-reference-missing"
+    )
     assert finding["remedy"] == "diagnose-and-recover-lineage"
 
 
@@ -1087,15 +1126,14 @@ def test_known_spdx_license_lookup_is_case_insensitive_and_preserves_declaration
 
     assert result["status"] == "reference-summary"
     assert result["expression_tree"]["license"] == "mit"
-    assert "retain-copyright-and-permission-notice" == (
-        result["expression_tree"]["conditions"][0]["id"]
+    assert (
+        "retain-copyright-and-permission-notice"
+        == (result["expression_tree"]["conditions"][0]["id"])
     )
 
 
 def test_external_spdx_document_reference_stays_unresolved_with_its_source_identity() -> None:
-    result = resolve_license_expression(
-        "MIT AND documentref-vendor.1:licenseref-Restricted-terms"
-    )
+    result = resolve_license_expression("MIT AND documentref-vendor.1:licenseref-Restricted-terms")
     external = result["expression_tree"]["terms"][1]
 
     assert result["status"] == "partial"

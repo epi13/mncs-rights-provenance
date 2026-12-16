@@ -12,11 +12,13 @@ import re
 from collections.abc import Mapping
 from typing import Any
 
-from .model import ARTIFACT_CLASSES
 from .implementation_lineage import (
     EXTENSION_KEY as IMPLEMENTATION_LINEAGE_EXTENSION_KEY,
+)
+from .implementation_lineage import (
     normalize_implementation_lineage,
 )
+from .model import ARTIFACT_CLASSES
 
 SCHEMA_VERSION = "0.2.0"
 LINEAGE_SCHEMA_VERSION = "0.4.0"
@@ -785,10 +787,16 @@ def validate_lineage_structure(document: Mapping[str, Any]) -> list[str]:
                     extensions[IMPLEMENTATION_LINEAGE_EXTENSION_KEY]
                 )
                 subject_value = document.get("subject")
-                refs = subject_value.get("artifact_refs", []) if isinstance(subject_value, Mapping) else []
-                subject_refs = {
-                    item.get("id") for item in refs if isinstance(item, Mapping)
-                } if isinstance(refs, list) else set()
+                refs = (
+                    subject_value.get("artifact_refs", [])
+                    if isinstance(subject_value, Mapping)
+                    else []
+                )
+                subject_refs = (
+                    {item.get("id") for item in refs if isinstance(item, Mapping)}
+                    if isinstance(refs, list)
+                    else set()
+                )
                 if implementation_lineage["artifact_ref"] not in subject_refs:
                     issues.append(
                         "implementation-lineage artifact_ref is not present in lineage subject"
@@ -803,22 +811,37 @@ def validate_lineage_structure(document: Mapping[str, Any]) -> list[str]:
                 if not {"state", "evidence_state", "binding_digest"}.issubset(artifact_state):
                     issues.append("artifact_lineage_state is missing required fields")
                 if set(artifact_state) - {
-                    "state", "evidence_state", "binding_digest", "verifier_ref"
+                    "state",
+                    "evidence_state",
+                    "binding_digest",
+                    "verifier_ref",
                 }:
                     issues.append("artifact_lineage_state contains unsupported fields")
                 state_value = artifact_state.get("state")
                 if not isinstance(state_value, str) or state_value not in {
-                    "complete", "partial", "unknown"
+                    "complete",
+                    "partial",
+                    "unknown",
                 }:
                     issues.append("artifact_lineage_state.state is invalid")
                 evidence_state = artifact_state.get("evidence_state")
-                if not isinstance(evidence_state, str) or evidence_state not in _ARTIFACT_EVIDENCE_STATES:
+                if (
+                    not isinstance(evidence_state, str)
+                    or evidence_state not in _ARTIFACT_EVIDENCE_STATES
+                ):
                     issues.append("artifact_lineage_state.evidence_state is invalid")
-                if evidence_state == "verified-attestation" and not artifact_state.get("verifier_ref"):
-                    issues.append("artifact_lineage_state.verifier_ref is required for verified evidence")
+                if evidence_state == "verified-attestation" and not artifact_state.get(
+                    "verifier_ref"
+                ):
+                    issues.append(
+                        "artifact_lineage_state.verifier_ref is required for verified evidence"
+                    )
                 digest = artifact_state.get("binding_digest")
-                if not (isinstance(digest, str) and digest.startswith("sha256:")
-                        and _SHA256_RE.fullmatch(digest[7:])):
+                if not (
+                    isinstance(digest, str)
+                    and digest.startswith("sha256:")
+                    and _SHA256_RE.fullmatch(digest[7:])
+                ):
                     issues.append("artifact_lineage_state.binding_digest must be sha256:<64 hex>")
                 verifier = artifact_state.get("verifier_ref")
                 if verifier is not None and (not isinstance(verifier, str) or not verifier):
@@ -910,8 +933,12 @@ def _validate_artifact_binding_refs(value: Any) -> list[str]:
     if not isinstance(value, list) or len(value) > 64:
         return ["artifact_binding_refs must be an array of at most 64 entries"]
     required = {
-        "reference", "content_digest", "schema_version", "artifact_identity",
-        "producer", "producer_contract",
+        "reference",
+        "content_digest",
+        "schema_version",
+        "artifact_identity",
+        "producer",
+        "producer_contract",
     }
     for index, item in enumerate(value):
         label = f"artifact_binding_refs[{index}]"
@@ -924,8 +951,11 @@ def _validate_artifact_binding_refs(value: Any) -> list[str]:
             if not isinstance(item.get(key), str) or not item[key]:
                 issues.append(f"{label}.{key} must be non-empty")
         digest = item.get("content_digest")
-        if not (isinstance(digest, str) and digest.startswith("sha256:")
-                and _SHA256_RE.fullmatch(digest[7:])):
+        if not (
+            isinstance(digest, str)
+            and digest.startswith("sha256:")
+            and _SHA256_RE.fullmatch(digest[7:])
+        ):
             issues.append(f"{label}.content_digest must be sha256:<64 hex>")
         if item.get("schema_version") != "mncs.rights-provenance.native-artifact-binding/0.1.0":
             issues.append(f"{label}.schema_version is unsupported")
@@ -962,8 +992,11 @@ def _validate_artifact_relationships(value: Any) -> list[str]:
         if state != "unavailable" and isinstance(evidence, list) and not evidence:
             issues.append(f"{label}.evidence is required unless unavailable")
         digest = item.get("binding_digest")
-        if not (isinstance(digest, str) and digest.startswith("sha256:")
-                and _SHA256_RE.fullmatch(digest[7:])):
+        if not (
+            isinstance(digest, str)
+            and digest.startswith("sha256:")
+            and _SHA256_RE.fullmatch(digest[7:])
+        ):
             issues.append(f"{label}.binding_digest must be sha256:<64 hex>")
     return issues
 
@@ -975,10 +1008,23 @@ def _validate_artifact_transformations(value: Any) -> list[str]:
     if not isinstance(value, list) or len(value) > 64:
         return ["artifact_transformations must be an array of at most 64 entries"]
     required = {
-        "artifact_identity", "kind", "toolchain_identity", "event_ref",
-        "evidence_state", "evidence", "binding_digest",
+        "artifact_identity",
+        "kind",
+        "toolchain_identity",
+        "event_ref",
+        "evidence_state",
+        "evidence",
+        "binding_digest",
     }
-    kinds = {"source-write", "generation", "transformation", "compilation", "link", "packaging", "other"}
+    kinds = {
+        "source-write",
+        "generation",
+        "transformation",
+        "compilation",
+        "link",
+        "packaging",
+        "other",
+    }
     for index, item in enumerate(value):
         label = f"artifact_transformations[{index}]"
         if not isinstance(item, Mapping):
@@ -1004,8 +1050,11 @@ def _validate_artifact_transformations(value: Any) -> list[str]:
         if state != "unavailable" and isinstance(evidence, list) and not evidence:
             issues.append(f"{label}.evidence is required unless unavailable")
         digest = item.get("binding_digest")
-        if not (isinstance(digest, str) and digest.startswith("sha256:")
-                and _SHA256_RE.fullmatch(digest[7:])):
+        if not (
+            isinstance(digest, str)
+            and digest.startswith("sha256:")
+            and _SHA256_RE.fullmatch(digest[7:])
+        ):
             issues.append(f"{label}.binding_digest must be sha256:<64 hex>")
     return issues
 

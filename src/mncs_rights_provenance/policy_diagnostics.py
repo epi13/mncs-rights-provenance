@@ -67,7 +67,13 @@ def _project_source_declaration(source: Mapping[str, Any]) -> dict[str, Any] | N
     confidence, confidence_truncated = _bounded_text(source.get("confidence"), limit=64)
     if confidence is not None:
         result["declared_confidence"] = confidence
-    if kind_truncated or reference_truncated or status_truncated or license_truncated or confidence_truncated:
+    if (
+        kind_truncated
+        or reference_truncated
+        or status_truncated
+        or license_truncated
+        or confidence_truncated
+    ):
         result["text_truncated"] = True
 
     projected_refs: list[dict[str, Any]] = []
@@ -121,16 +127,19 @@ def collect_source_license_evidence(
         reference = raw_source.get("reference")
         if not isinstance(reference, str) or not reference:
             continue
-        group = grouped.setdefault(reference, {
-            "source_reference": reference[:MAX_TEXT_LENGTH],
-            "source_reference_truncated": len(reference) > MAX_TEXT_LENGTH,
-            "source_kinds": set(),
-            "statuses": set(),
-            "licenses": set(),
-            "evidence_references": [],
-            "evidence_reference_keys": set(),
-            "declaration_count": 0,
-        })
+        group = grouped.setdefault(
+            reference,
+            {
+                "source_reference": reference[:MAX_TEXT_LENGTH],
+                "source_reference_truncated": len(reference) > MAX_TEXT_LENGTH,
+                "source_kinds": set(),
+                "statuses": set(),
+                "licenses": set(),
+                "evidence_references": [],
+                "evidence_reference_keys": set(),
+                "declaration_count": 0,
+            },
+        )
         group["declaration_count"] += 1
         kind = raw_source.get("kind")
         if isinstance(kind, str) and kind:
@@ -192,9 +201,7 @@ def collect_source_license_evidence(
             ),
         }
         conflict["source_kinds"] = source_kinds
-        conflict["omitted_source_kinds"] = max(
-            0, len(group["source_kinds"]) - len(source_kinds)
-        )
+        conflict["omitted_source_kinds"] = max(0, len(group["source_kinds"]) - len(source_kinds))
         conflicts.append(conflict)
 
     return (
@@ -220,53 +227,53 @@ def project_source_policy_diagnostics(
     """Project only active source-license gates into bounded diagnostics."""
     diagnostics: list[dict[str, Any]] = []
     if unknown_source_severity != "none" and source_count:
-        diagnostics.append({
-            "schema_version": POLICY_DIAGNOSTIC_SCHEMA_VERSION,
-            "code": "source-license-status-unverified",
-            "gate": POLICY_DIAGNOSTIC_GATE_BY_CODE[
-                "source-license-status-unverified"
-            ],
-            "severity": unknown_source_severity,
-            "message": (
-                "Source license status labels are declarations; the available "
-                "manifest evidence does not verify compatibility."
-            ),
-            "evidence_state": "declared-unverified",
-            "source_declarations": list(source_declarations),
-            "omitted_source_declarations": omitted_sources,
-            "conflicts": [],
-            "omitted_conflicts": 0,
-            "remedy": (
-                "Inspect the referenced source and evidence. Keep its status "
-                "unverified until an authorized assessment records supporting "
-                "evidence, then re-evaluate the manifest."
-            ),
-            "legal_conclusion": "NOT_MADE",
-        })
+        diagnostics.append(
+            {
+                "schema_version": POLICY_DIAGNOSTIC_SCHEMA_VERSION,
+                "code": "source-license-status-unverified",
+                "gate": POLICY_DIAGNOSTIC_GATE_BY_CODE["source-license-status-unverified"],
+                "severity": unknown_source_severity,
+                "message": (
+                    "Source license status labels are declarations; the available "
+                    "manifest evidence does not verify compatibility."
+                ),
+                "evidence_state": "declared-unverified",
+                "source_declarations": list(source_declarations),
+                "omitted_source_declarations": omitted_sources,
+                "conflicts": [],
+                "omitted_conflicts": 0,
+                "remedy": (
+                    "Inspect the referenced source and evidence. Keep its status "
+                    "unverified until an authorized assessment records supporting "
+                    "evidence, then re-evaluate the manifest."
+                ),
+                "legal_conclusion": "NOT_MADE",
+            }
+        )
     if contradiction_severity != "none" and conflict_count:
-        diagnostics.append({
-            "schema_version": POLICY_DIAGNOSTIC_SCHEMA_VERSION,
-            "code": "source-license-declarations-conflict",
-            "gate": POLICY_DIAGNOSTIC_GATE_BY_CODE[
-                "source-license-declarations-conflict"
-            ],
-            "severity": contradiction_severity,
-            "message": (
-                "Declarations for one or more source references disagree; "
-                "the conflict does not establish legal incompatibility."
-            ),
-            "evidence_state": "declared-unverified",
-            "source_declarations": [],
-            "omitted_source_declarations": 0,
-            "conflicts": list(source_conflicts),
-            "omitted_conflicts": omitted_conflicts,
-            "remedy": (
-                "Compare the listed declarations and their references, correct "
-                "or reconcile the metadata with evidence, and retain the "
-                "conflict as unresolved until the record is consistent."
-            ),
-            "legal_conclusion": "NOT_MADE",
-        })
+        diagnostics.append(
+            {
+                "schema_version": POLICY_DIAGNOSTIC_SCHEMA_VERSION,
+                "code": "source-license-declarations-conflict",
+                "gate": POLICY_DIAGNOSTIC_GATE_BY_CODE["source-license-declarations-conflict"],
+                "severity": contradiction_severity,
+                "message": (
+                    "Declarations for one or more source references disagree; "
+                    "the conflict does not establish legal incompatibility."
+                ),
+                "evidence_state": "declared-unverified",
+                "source_declarations": [],
+                "omitted_source_declarations": 0,
+                "conflicts": list(source_conflicts),
+                "omitted_conflicts": omitted_conflicts,
+                "remedy": (
+                    "Compare the listed declarations and their references, correct "
+                    "or reconcile the metadata with evidence, and retain the "
+                    "conflict as unresolved until the record is consistent."
+                ),
+                "legal_conclusion": "NOT_MADE",
+            }
+        )
     return diagnostics
 
 

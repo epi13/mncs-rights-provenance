@@ -23,13 +23,15 @@ def _verify(
     capsys: pytest.CaptureFixture[str],
 ) -> tuple[int, dict]:
     with pytest.raises(SystemExit) as exit_result:
-        main([
-            "license-candidate",
-            "verify-text",
-            identifier,
-            "--repository-root",
-            str(repository_root),
-        ])
+        main(
+            [
+                "license-candidate",
+                "verify-text",
+                identifier,
+                "--repository-root",
+                str(repository_root),
+            ]
+        )
     return exit_result.value.code, json.loads(capsys.readouterr().out)
 
 
@@ -38,7 +40,8 @@ def _candidate() -> dict:
         (ROOT / "src/mncs_rights_provenance/resources/license-candidates.json").read_text()
     )
     return next(
-        item for item in registry["candidates"]
+        item
+        for item in registry["candidates"]
         if item["identifier"] == "LicenseRef-MNCS-Permissive-0.4"
     )
 

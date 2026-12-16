@@ -114,7 +114,9 @@ def test_compiler_application_build_projects_source_lineage_and_ir_references() 
     assert binding["lineage"]["transformation"]["toolchain_identity"].endswith("1" * 64)
     relationships = binding["lineage"]["relationships"]
     assert [item["relation"] for item in relationships] == [
-        "compiled-from", "compiled-from", "transformed-by",
+        "compiled-from",
+        "compiled-from",
+        "transformed-by",
     ]
     assert all(item["evidence_state"] == "declared" for item in relationships)
     transformation_refs = {
@@ -140,19 +142,22 @@ def test_supported_compiler_response_versions_keep_their_own_contract_identity(
     binding = build_compiler_application_artifact_binding(response)
 
     assert binding["artifact"]["producer_contract"] == response["schema_version"]
-    assert f"application-build-result/{response_version}/" in binding["lineage"]["transformation"]["event_ref"]
+    assert (
+        f"application-build-result/{response_version}/"
+        in binding["lineage"]["transformation"]["event_ref"]
+    )
     assert binding["legal_conclusion"] == "NOT_MADE"
 
 
 def test_canonical_store_reference_is_direct_observation_of_the_response_record() -> None:
     store_ref = "mncs-store:ses_example:capability-invocation-artifacts:" + "a" * 64
     binding = build_compiler_application_artifact_binding(
-        _application_build(), store_ref=store_ref,
+        _application_build(),
+        store_ref=store_ref,
     )
 
     evidence_by_ref = {
-        item["reference"]: item
-        for item in binding["lineage"]["transformation"]["evidence"]
+        item["reference"]: item for item in binding["lineage"]["transformation"]["evidence"]
     }
     assert evidence_by_ref[store_ref]["state"] == "directly-observed"
     assert binding["lineage"]["transformation"]["evidence_state"] == "declared"
@@ -170,7 +175,9 @@ def test_missing_rights_remain_unknown_even_when_compiler_metadata_mentions_a_li
     assert binding["legal_conclusion"] == "NOT_MADE"
 
 
-def test_candidate_context_flows_into_compiler_artifact_binding_with_uncertainty_preserved() -> None:
+def test_candidate_context_flows_into_compiler_artifact_binding_with_uncertainty_preserved() -> (
+    None
+):
     manifest = json.loads((ROOT / "RIGHTS.json").read_text())
     manifest["rights"]["distribution_license"] = "LicenseRef-MNCS-Permissive-0.1"
     governance = json.loads((ROOT / "governance/agent-governance.json").read_text())

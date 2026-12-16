@@ -42,15 +42,17 @@ def _binding(
 ) -> dict:
     relationships = []
     if relationship_state is not None:
-        relationships = [{
-            "from": "source:demo",
-            "to": "artifact:demo",
-            "relation": "generated-from",
-            "evidence_state": relationship_state,
-            "evidence": [] if relationship_state == "unavailable" else [
-                {"reference": "producer:edge", "state": "declared"}
-            ],
-        }]
+        relationships = [
+            {
+                "from": "source:demo",
+                "to": "artifact:demo",
+                "relation": "generated-from",
+                "evidence_state": relationship_state,
+                "evidence": []
+                if relationship_state == "unavailable"
+                else [{"reference": "producer:edge", "state": "declared"}],
+            }
+        ]
     binding = build_native_artifact_binding(
         {
             "producer": "mncs-demo",
@@ -64,9 +66,9 @@ def _binding(
             "toolchain_identity": None,
             "event_ref": "producer:event-1",
             "evidence_state": transformation_state,
-            "evidence": [] if transformation_state == "unavailable" else [
-                {"reference": "producer:build", "state": "declared"}
-            ],
+            "evidence": []
+            if transformation_state == "unavailable"
+            else [{"reference": "producer:build", "state": "declared"}],
         },
         relationships,
         source_snapshot_identity=source_snapshot_identity,
@@ -115,7 +117,10 @@ def test_unknown_and_unresolved_rights_remain_distinct() -> None:
     assert unknown["diagnostics"][0]["code"] == "artifact-rights-unknown"
     assert unknown["diagnostics"][0]["remedy"] == "investigate-unknown-rights-declarations"
     assert unresolved["diagnostics"][0]["code"] == "artifact-rights-unresolved"
-    assert unresolved["diagnostics"][0]["remedy"] == "resolve-rights-evidence-or-preserve-unresolved-state"
+    assert (
+        unresolved["diagnostics"][0]["remedy"]
+        == "resolve-rights-evidence-or-preserve-unresolved-state"
+    )
 
 
 def test_multiple_declared_inputs_report_unknown_compatibility_without_inference() -> None:
@@ -137,9 +142,7 @@ def test_multiple_declared_inputs_report_unknown_compatibility_without_inference
 def test_repeated_identical_manifest_reference_does_not_add_compatibility_noise() -> None:
     manifest = _manifest("dependency/RIGHTS.json")
     binding = _binding(manifests=[manifest, dict(manifest)])
-    report = diagnose_native_artifact_binding(
-        binding
-    )
+    report = diagnose_native_artifact_binding(binding)
 
     assert report["status"] == "no-findings"
     assert report["diagnostics"] == []
@@ -161,7 +164,8 @@ def test_repeated_manifest_reference_with_changed_metadata_is_actionable() -> No
     assert "artifact-rights-compatibility-unknown" in codes
     assert len(binding["rights"]["contributing_manifests"]) == 2
     finding = next(
-        item for item in report["diagnostics"]
+        item
+        for item in report["diagnostics"]
         if item["code"] == "artifact-rights-manifest-reference-inconsistent"
     )
     assert finding["evidence_ref"] == "#/rights/contributing_manifests"
@@ -212,9 +216,7 @@ def test_conflicting_aggregate_rights_state_is_reported_from_input_manifests() -
 
 
 def test_complete_lineage_without_an_attestation_remains_reviewable() -> None:
-    report = diagnose_native_artifact_binding(
-        _binding(lineage_state="complete")
-    )
+    report = diagnose_native_artifact_binding(_binding(lineage_state="complete"))
 
     assert "artifact-lineage-completeness-unsubstantiated" in {
         item["code"] for item in report["diagnostics"]
@@ -229,9 +231,7 @@ def test_lineage_state_conflict_is_reported_when_marked_unknown_with_evidence() 
         )
     )
 
-    assert "artifact-lineage-state-conflict" in {
-        item["code"] for item in report["diagnostics"]
-    }
+    assert "artifact-lineage-state-conflict" in {item["code"] for item in report["diagnostics"]}
 
 
 def test_known_single_manifest_and_declared_partial_lineage_are_not_noisy() -> None:
@@ -253,7 +253,10 @@ def test_explicitly_unavailable_relationship_evidence_is_actionable() -> None:
     )
 
     assert report["diagnostics"][0]["code"] == "artifact-lineage-evidence-unavailable"
-    assert report["diagnostics"][0]["remedy"] == "reconcile-producer-records-or-record-evidence-unavailable"
+    assert (
+        report["diagnostics"][0]["remedy"]
+        == "reconcile-producer-records-or-record-evidence-unavailable"
+    )
 
 
 def test_unavailable_transformation_evidence_points_to_the_transformation_record() -> None:

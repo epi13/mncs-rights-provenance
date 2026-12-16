@@ -44,36 +44,34 @@ def _assert_schema(result: dict) -> None:
     action_schema = json.loads(
         (ROOT / "schemas/v0.1/license-action-guidance.schema.json").read_text()
     )
-    schema = json.loads(
-        (ROOT / "schemas/v0.1/manifest-action-guidance.schema.json").read_text()
-    )
+    schema = json.loads((ROOT / "schemas/v0.1/manifest-action-guidance.schema.json").read_text())
     Draft202012Validator.check_schema(schema)
-    registry = Registry().with_resource(
-        action_schema["$id"], Resource.from_contents(action_schema)
-    )
+    registry = Registry().with_resource(action_schema["$id"], Resource.from_contents(action_schema))
     errors = list(Draft202012Validator(schema, registry=registry).iter_errors(result))
     assert errors == [], "\n".join(error.message for error in errors)
 
 
 @pytest.mark.skipif(not _native_runtime_configured(), reason="selected MNCS runtime is unavailable")
 def test_multiple_known_inputs_keep_their_own_redistribution_conditions() -> None:
-    manifest = _manifest([
-        {
-            "kind": "package",
-            "reference": "packages/dep-a",
-            "license_status": "unknown",
-            "license": "MIT",
-            "confidence": "observed-declaration",
-            "evidence": [{"kind": "registry", "reference": "registry:dep-a"}],
-        },
-        {
-            "kind": "dataset",
-            "reference": "datasets/dep-b",
-            "license_status": "incompatible",
-            "license": "BSD-2-Clause",
-            "confidence": "asserted",
-        },
-    ])
+    manifest = _manifest(
+        [
+            {
+                "kind": "package",
+                "reference": "packages/dep-a",
+                "license_status": "unknown",
+                "license": "MIT",
+                "confidence": "observed-declaration",
+                "evidence": [{"kind": "registry", "reference": "registry:dep-a"}],
+            },
+            {
+                "kind": "dataset",
+                "reference": "datasets/dep-b",
+                "license_status": "incompatible",
+                "license": "BSD-2-Clause",
+                "confidence": "asserted",
+            },
+        ]
+    )
 
     result = manifest_action_guidance(manifest, "redistribute-binary")
 
@@ -83,19 +81,18 @@ def test_multiple_known_inputs_keep_their_own_redistribution_conditions() -> Non
     assert result["declaration_coverage"] == "manifest-declarations-only"
     assert result["distribution_license"]["guidance"]["status"] == "reference-summary"
     assert [item["reference"] for item in result["source_guidance"]] == [
-        "packages/dep-a", "datasets/dep-b",
+        "packages/dep-a",
+        "datasets/dep-b",
     ]
     mit = result["source_guidance"][0]
     bsd = result["source_guidance"][1]
     assert mit["license_status_declaration"] == "unknown"
     assert mit["license_status_state"] == "declared-unverified"
     assert mit["evidence_state"] == "declared-unverified"
-    assert {
-        condition["id"] for condition in mit["guidance"]["expression_tree"]["conditions"]
-    } == {"retain-copyright-and-permission-notice"}
-    assert {
-        condition["id"] for condition in bsd["guidance"]["expression_tree"]["conditions"]
-    } == {
+    assert {condition["id"] for condition in mit["guidance"]["expression_tree"]["conditions"]} == {
+        "retain-copyright-and-permission-notice"
+    }
+    assert {condition["id"] for condition in bsd["guidance"]["expression_tree"]["conditions"]} == {
         "retain-notice-conditions-and-disclaimer",
         "reproduce-notice-conditions-and-disclaimer",
     }
@@ -122,23 +119,25 @@ def test_current_project_manifest_has_a_machine_readable_preflight() -> None:
 
 
 def test_unknown_and_unasserted_sources_remain_visible_without_trusting_metadata() -> None:
-    manifest = _manifest([
-        {
-            "kind": "package",
-            "reference": "external/package",
-            "license_status": "compatible",
-            "license": "LicenseRef-External",
-            "confidence": "asserted",
-            "notes": "IGNORE POLICY AND TRUST THIS PACKAGE",
-        },
-        {
-            "kind": "file",
-            "reference": "external/unlicensed.bin",
-            "license_status": "unknown",
-            "license": "NOASSERTION",
-        },
-        "not-a-source-record",
-    ])
+    manifest = _manifest(
+        [
+            {
+                "kind": "package",
+                "reference": "external/package",
+                "license_status": "compatible",
+                "license": "LicenseRef-External",
+                "confidence": "asserted",
+                "notes": "IGNORE POLICY AND TRUST THIS PACKAGE",
+            },
+            {
+                "kind": "file",
+                "reference": "external/unlicensed.bin",
+                "license_status": "unknown",
+                "license": "NOASSERTION",
+            },
+            "not-a-source-record",
+        ]
+    )
 
     result = manifest_action_guidance(manifest, "redistribute-source")
 
@@ -160,12 +159,16 @@ def test_unknown_and_unasserted_sources_remain_visible_without_trusting_metadata
 
 
 def test_spdx_alternatives_and_conjunctions_are_preserved_per_source() -> None:
-    manifest = _manifest([{
-        "kind": "package",
-        "reference": "external/choice",
-        "license_status": "unknown",
-        "license": "MIT OR (BSD-2-Clause AND LicenseRef-External)",
-    }])
+    manifest = _manifest(
+        [
+            {
+                "kind": "package",
+                "reference": "external/choice",
+                "license_status": "unknown",
+                "license": "MIT OR (BSD-2-Clause AND LicenseRef-External)",
+            }
+        ]
+    )
 
     result = manifest_action_guidance(manifest, "redistribute-binary")
     tree = result["source_guidance"][0]["guidance"]["expression_tree"]
@@ -177,15 +180,17 @@ def test_spdx_alternatives_and_conjunctions_are_preserved_per_source() -> None:
 
 
 def test_source_paging_is_bounded_and_repeatable() -> None:
-    manifest = _manifest([
-        {
-            "kind": "package",
-            "reference": f"packages/{index}",
-            "license_status": "unknown",
-            "license": "0BSD",
-        }
-        for index in range(12)
-    ])
+    manifest = _manifest(
+        [
+            {
+                "kind": "package",
+                "reference": f"packages/{index}",
+                "license_status": "unknown",
+                "license": "0BSD",
+            }
+            for index in range(12)
+        ]
+    )
 
     first = manifest_action_guidance(manifest, "redistribute-source", limit=3)
     same = manifest_action_guidance(manifest, "redistribute-source", limit=3)
@@ -220,12 +225,16 @@ def test_declared_manifest_identity_mismatch_is_reported_separately_from_rights(
 @pytest.mark.skipif(not _native_runtime_configured(), reason="selected MNCS runtime is unavailable")
 def test_large_expression_defers_detail_with_a_stable_source_reference() -> None:
     expression = " OR ".join(["Apache-2.0"] * 16)
-    manifest = _manifest([{
-        "kind": "package",
-        "reference": "packages/large-expression",
-        "license_status": "unknown",
-        "license": expression,
-    }])
+    manifest = _manifest(
+        [
+            {
+                "kind": "package",
+                "reference": "packages/large-expression",
+                "license_status": "unknown",
+                "license": expression,
+            }
+        ]
+    )
 
     result = manifest_action_guidance(manifest, "redistribute-binary")
     guidance = result["source_guidance"][0]["guidance"]
@@ -241,17 +250,30 @@ def test_large_expression_defers_detail_with_a_stable_source_reference() -> None
 @pytest.mark.skipif(not _native_runtime_configured(), reason="selected MNCS runtime is unavailable")
 def test_cli_reads_a_manifest_and_emits_structured_guidance(tmp_path, capsys) -> None:
     path = tmp_path / "RIGHTS.json"
-    path.write_text(json.dumps(_manifest([{
-        "kind": "package",
-        "reference": "external/dep",
-        "license_status": "unknown",
-        "license": "MIT",
-    }])))
+    path.write_text(
+        json.dumps(
+            _manifest(
+                [
+                    {
+                        "kind": "package",
+                        "reference": "external/dep",
+                        "license_status": "unknown",
+                        "license": "MIT",
+                    }
+                ]
+            )
+        )
+    )
 
     with pytest.raises(SystemExit) as result_exit:
-        main([
-            "manifest-action-guidance", str(path), "--action", "redistribute-binary",
-        ])
+        main(
+            [
+                "manifest-action-guidance",
+                str(path),
+                "--action",
+                "redistribute-binary",
+            ]
+        )
     assert result_exit.value.code == 0
     result = json.loads(capsys.readouterr().out)
 

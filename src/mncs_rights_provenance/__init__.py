@@ -43,7 +43,11 @@ from .forge_adapter import build_forge_provider_artifact_binding
 from .graph import check_graph_integrity
 from .implementation_lineage import (
     EXTENSION_KEY as IMPLEMENTATION_LINEAGE_EXTENSION_KEY,
+)
+from .implementation_lineage import (
     SCHEMA_VERSION as IMPLEMENTATION_LINEAGE_SCHEMA_VERSION,
+)
+from .implementation_lineage import (
     implementation_component_status,
     implementation_lineage_status,
     normalize_implementation_lineage,
@@ -114,6 +118,8 @@ __all__ = [
     "AUTHORITY_SCOPES",
     "BASE_SCHEMA_VERSION",
     "DEFAULT_PROFILE_ID",
+    "IMPLEMENTATION_LINEAGE_EXTENSION_KEY",
+    "IMPLEMENTATION_LINEAGE_SCHEMA_VERSION",
     "SCHEMA_VERSION",
     "SUPPORTED_MANIFEST_VERSIONS",
     "ActorRef",
@@ -126,10 +132,6 @@ __all__ = [
     "GraphEdge",
     "GraphNode",
     "LineageRecord",
-    "IMPLEMENTATION_LINEAGE_EXTENSION_KEY",
-    "IMPLEMENTATION_LINEAGE_SCHEMA_VERSION",
-    "implementation_component_status",
-    "implementation_lineage_status",
     "Manifest",
     "Participant",
     "PolicyOutcome",
@@ -155,6 +157,8 @@ __all__ = [
     "evaluate_policy",
     "evidence_record_from_dict",
     "evidence_record_to_dict",
+    "implementation_component_status",
+    "implementation_lineage_status",
     "license_resolver_identity",
     "lineage_record_from_artifact_binding",
     "lineage_record_from_dict",
