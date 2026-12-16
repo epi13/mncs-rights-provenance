@@ -77,10 +77,7 @@ def implementation_component_status(
         and has_verified_verifier == 0
     ):
         return "Invalid"
-    if (
-        REPRESENTATION_ORDER[representation] == "unknown"
-        and ORIGIN_ORDER[origin] == "unknown"
-    ):
+    if REPRESENTATION_ORDER[representation] == "unknown" and ORIGIN_ORDER[origin] == "unknown":
         return "Unknown"
     return "Known"
 
@@ -132,13 +129,19 @@ def _evidence(value: Any, label: str) -> dict[str, Any]:
 
 
 def normalize_implementation_lineage(
-    value: Mapping[str, Any], *, expected_artifact_ref: str | None = None,
+    value: Mapping[str, Any],
+    *,
+    expected_artifact_ref: str | None = None,
 ) -> dict[str, Any]:
     """Validate and normalize one bounded implementation-lineage extension."""
     if not isinstance(value, Mapping):
         raise TypeError("implementation lineage must be an object")
     required = {
-        "schema_version", "artifact_ref", "status", "coverage", "components",
+        "schema_version",
+        "artifact_ref",
+        "status",
+        "coverage",
+        "components",
         "legal_conclusion",
     }
     if set(value) != required:
@@ -156,13 +159,13 @@ def normalize_implementation_lineage(
     if not isinstance(components, Sequence) or isinstance(components, (str, bytes)):
         raise TypeError("implementation_lineage.components must be an array")
     if len(components) > MAX_COMPONENTS:
-        raise ValueError(f"implementation_lineage.components exceeds the {MAX_COMPONENTS}-item bound")
+        raise ValueError(
+            f"implementation_lineage.components exceeds the {MAX_COMPONENTS}-item bound"
+        )
     normalized: list[dict[str, Any]] = []
     known_components = 0
     seen: set[str] = set()
-    component_fields = {
-        "component_ref", "representation", "origin", "evidence_state", "evidence"
-    }
+    component_fields = {"component_ref", "representation", "origin", "evidence_state", "evidence"}
     for index, component in enumerate(components):
         label = f"implementation_lineage.components[{index}]"
         if not isinstance(component, Mapping) or set(component) != component_fields:
@@ -191,9 +194,7 @@ def normalize_implementation_lineage(
         ]
         if evidence_state == "unavailable" and clean_evidence:
             raise ValueError(f"{label}.evidence must be empty when evidence_state is unavailable")
-        if evidence_state == "unavailable" and (
-            representation != "unknown" or origin != "unknown"
-        ):
+        if evidence_state == "unavailable" and (representation != "unknown" or origin != "unknown"):
             raise ValueError(
                 f"{label} must preserve unknown classifications when evidence is unavailable"
             )
@@ -209,24 +210,30 @@ def normalize_implementation_lineage(
             ORIGIN_ORDER.index(origin),
             EVIDENCE_STATE_ORDER.index(evidence_state),
             int(bool(clean_evidence)),
-            int(any(
-                item["state"] == "verified-attestation" and item.get("verifier_ref")
-                for item in clean_evidence
-            )),
+            int(
+                any(
+                    item["state"] == "verified-attestation" and item.get("verifier_ref")
+                    for item in clean_evidence
+                )
+            ),
         )
         if decision == "Invalid":
             raise ValueError(f"{label} is inconsistent with implementation-lineage core rules")
         known_components += int(decision == "Known")
-        normalized.append({
-            "component_ref": component_ref,
-            "representation": representation,
-            "origin": origin,
-            "evidence_state": evidence_state,
-            "evidence": clean_evidence,
-        })
+        normalized.append(
+            {
+                "component_ref": component_ref,
+                "representation": representation,
+                "origin": origin,
+                "evidence_state": evidence_state,
+                "evidence": clean_evidence,
+            }
+        )
     status = implementation_lineage_status(known_components, len(normalized)).lower()
     if value.get("status") != status:
-        raise ValueError("implementation lineage status conflicts with its component classifications")
+        raise ValueError(
+            "implementation lineage status conflicts with its component classifications"
+        )
     return {
         "schema_version": SCHEMA_VERSION,
         "artifact_ref": artifact_ref,
@@ -239,6 +246,7 @@ def normalize_implementation_lineage(
 
 __all__ = [
     "EVIDENCE_STATES",
+    "EVIDENCE_STATE_ORDER",
     "EXTENSION_KEY",
     "MAX_COMPONENTS",
     "ORIGINS",
@@ -246,7 +254,6 @@ __all__ = [
     "REPRESENTATIONS",
     "REPRESENTATION_ORDER",
     "SCHEMA_VERSION",
-    "EVIDENCE_STATE_ORDER",
     "implementation_component_status",
     "implementation_lineage_status",
     "normalize_implementation_lineage",

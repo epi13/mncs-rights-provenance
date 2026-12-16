@@ -82,9 +82,16 @@ def _run(backend: str) -> list[dict]:
         output = Path(temporary) / "output"
         process = subprocess.run(
             [
-                _mncs_binary(), "experiment", "run", str(PROGRAM),
-                "--backend", backend, "--corpus", str(CORPUS),
-                "--output-dir", str(output),
+                _mncs_binary(),
+                "experiment",
+                "run",
+                str(PROGRAM),
+                "--backend",
+                backend,
+                "--corpus",
+                str(CORPUS),
+                "--output-dir",
+                str(output),
             ],
             capture_output=True,
             text=True,

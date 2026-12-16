@@ -68,7 +68,7 @@ def _digest(value: Any, label: str, *, nullable: bool = True) -> str | None:
         not isinstance(value, str)
         or len(value) != 71
         or not value.startswith(_DIGEST_PREFIX)
-        or any(char not in "0123456789abcdef" for char in value[len(_DIGEST_PREFIX):])
+        or any(char not in "0123456789abcdef" for char in value[len(_DIGEST_PREFIX) :])
     ):
         raise ValueError(f"{label} must be a lowercase sha256 digest")
     return value
@@ -201,21 +201,21 @@ def build_native_artifact_binding(
         raise ValueError("artifact does not match the supported producer identity contract")
     clean_artifact = {
         "producer": _text(artifact["producer"], "artifact.producer", 160),
-        "producer_contract": _text(artifact["producer_contract"], "artifact.producer_contract", 160),
+        "producer_contract": _text(
+            artifact["producer_contract"], "artifact.producer_contract", 160
+        ),
         "identity": _text(artifact["identity"], "artifact.identity", 512),
         "content_digest": _digest(artifact["content_digest"], "artifact.content_digest"),
     }
 
-    if (
-        not isinstance(contributing_manifests, Sequence)
-        or isinstance(contributing_manifests, (str, bytes))
+    if not isinstance(contributing_manifests, Sequence) or isinstance(
+        contributing_manifests, (str, bytes)
     ):
         raise TypeError("contributing_manifests must be a list")
     if len(contributing_manifests) > 64:
         raise ValueError("contributing_manifests exceeds the 64-input bound")
     clean_manifests = [
-        _contributing_manifest(item, index)
-        for index, item in enumerate(contributing_manifests)
+        _contributing_manifest(item, index) for index, item in enumerate(contributing_manifests)
     ]
     input_rights = [item["rights_state"] for item in clean_manifests]
     if not input_rights or "unknown" in input_rights:
@@ -319,13 +319,13 @@ def validate_native_artifact_binding(value: Mapping[str, Any]) -> dict[str, Any]
         raise TypeError("rights.contributing_manifests must be a list")
     if len(manifests) > 64:
         raise ValueError("rights.contributing_manifests exceeds the 64-input bound")
-    clean_manifests = [
-        _contributing_manifest(item, index) for index, item in enumerate(manifests)
-    ]
+    clean_manifests = [_contributing_manifest(item, index) for index, item in enumerate(manifests)]
     input_rights = [item["rights_state"] for item in clean_manifests]
     expected_rights_state = (
-        "unknown" if not input_rights or "unknown" in input_rights
-        else "review" if "unresolved" in input_rights
+        "unknown"
+        if not input_rights or "unknown" in input_rights
+        else "review"
+        if "unresolved" in input_rights
         else "declared"
     )
     if rights.get("state") != expected_rights_state:
@@ -333,13 +333,15 @@ def validate_native_artifact_binding(value: Mapping[str, Any]) -> dict[str, Any]
     context_identity = _digest(rights.get("context_identity"), "rights.context_identity")
 
     lineage = value.get("lineage")
-    lineage_fields = {
-        "state", "source_snapshot_identity", "transformation", "relationships"
-    }
+    lineage_fields = {"state", "source_snapshot_identity", "transformation", "relationships"}
     if not isinstance(lineage, Mapping) or set(lineage) != lineage_fields:
         raise ValueError("lineage does not match the native artifact binding contract")
     lineage_state = lineage.get("state")
-    if not isinstance(lineage_state, str) or lineage_state not in {"complete", "partial", "unknown"}:
+    if not isinstance(lineage_state, str) or lineage_state not in {
+        "complete",
+        "partial",
+        "unknown",
+    }:
         raise ValueError("lineage.state is unsupported")
     source_identity = _optional_text(
         lineage.get("source_snapshot_identity"), "lineage.source_snapshot_identity", 512
@@ -348,7 +350,11 @@ def validate_native_artifact_binding(value: Mapping[str, Any]) -> dict[str, Any]
     if not isinstance(transformation_value, Mapping):
         raise TypeError("lineage.transformation must be an object")
     transformation_fields = {
-        "kind", "toolchain_identity", "event_ref", "evidence_state", "evidence"
+        "kind",
+        "toolchain_identity",
+        "event_ref",
+        "evidence_state",
+        "evidence",
     }
     if set(transformation_value) != transformation_fields:
         raise ValueError("lineage.transformation does not match the producer event contract")
@@ -357,21 +363,26 @@ def validate_native_artifact_binding(value: Mapping[str, Any]) -> dict[str, Any]
     if not isinstance(transform_kind, str) or transform_kind not in _TRANSFORMATIONS:
         raise ValueError("lineage.transformation.kind is unsupported")
     if not isinstance(transform_state, str) or transform_state not in {
-        "directly-observed", "declared", "inferred", "unavailable"
+        "directly-observed",
+        "declared",
+        "inferred",
+        "unavailable",
     }:
         raise ValueError("lineage.transformation.evidence_state is unsupported")
     clean_transformation = {
         "kind": transform_kind,
         "toolchain_identity": _optional_text(
             transformation_value.get("toolchain_identity"),
-            "lineage.transformation.toolchain_identity", 512,
+            "lineage.transformation.toolchain_identity",
+            512,
         ),
         "event_ref": _optional_text(
             transformation_value.get("event_ref"), "lineage.transformation.event_ref", 1024
         ),
         "evidence_state": transform_state,
         "evidence": _evidence_list(
-            transformation_value.get("evidence"), "lineage.transformation.evidence",
+            transformation_value.get("evidence"),
+            "lineage.transformation.evidence",
             required=transform_state != "unavailable",
         ),
     }
@@ -380,9 +391,7 @@ def validate_native_artifact_binding(value: Mapping[str, Any]) -> dict[str, Any]
         raise TypeError("lineage.relationships must be a list")
     if len(relationships) > 128:
         raise ValueError("lineage.relationships exceeds the 128-edge bound")
-    clean_relationships = [
-        _relationship(item, index) for index, item in enumerate(relationships)
-    ]
+    clean_relationships = [_relationship(item, index) for index, item in enumerate(relationships)]
     expected_lineage_state = (
         "partial"
         if source_identity or clean_relationships or clean_transformation["evidence"]
@@ -454,9 +463,7 @@ def diagnose_native_artifact_binding(binding: Mapping[str, Any]) -> dict[str, An
         raise ValueError("binding rights manifests exceed the supported shape")
     if rights.get("compatibility") != "unknown":
         raise ValueError("binding.rights.compatibility must remain unknown")
-    clean_manifests = [
-        _contributing_manifest(item, index) for index, item in enumerate(manifests)
-    ]
+    clean_manifests = [_contributing_manifest(item, index) for index, item in enumerate(manifests)]
     manifest_states = [item["rights_state"] for item in clean_manifests]
     manifest_fields = (
         "manifest_digest",
@@ -476,8 +483,7 @@ def diagnose_native_artifact_binding(binding: Mapping[str, Any]) -> dict[str, An
             continue
         prior_index, prior_manifest = prior
         conflicting_fields = [
-            field for field in manifest_fields
-            if prior_manifest[field] != manifest[field]
+            field for field in manifest_fields if prior_manifest[field] != manifest[field]
         ]
         result = repeated_reference_metadata_conflict(
             1,
@@ -506,7 +512,11 @@ def diagnose_native_artifact_binding(binding: Mapping[str, Any]) -> dict[str, An
     if set(lineage) != {"state", "source_snapshot_identity", "transformation", "relationships"}:
         raise ValueError("binding.lineage fields do not match the native artifact binding contract")
     lineage_state = lineage.get("state")
-    if not isinstance(lineage_state, str) or lineage_state not in {"complete", "partial", "unknown"}:
+    if not isinstance(lineage_state, str) or lineage_state not in {
+        "complete",
+        "partial",
+        "unknown",
+    }:
         raise ValueError("binding.lineage.state is unsupported")
     relationships = lineage.get("relationships")
     transformation = lineage.get("transformation")
@@ -520,18 +530,30 @@ def diagnose_native_artifact_binding(binding: Mapping[str, Any]) -> dict[str, An
     if not isinstance(transformation, Mapping):
         raise TypeError("binding.lineage.transformation must be an object")
     transform_required = {
-        "kind", "toolchain_identity", "event_ref", "evidence_state", "evidence",
+        "kind",
+        "toolchain_identity",
+        "event_ref",
+        "evidence_state",
+        "evidence",
     }
     if set(transformation) != transform_required:
         raise ValueError("binding transformation fields do not match the producer event contract")
-    if not isinstance(transformation.get("kind"), str) or transformation["kind"] not in _TRANSFORMATIONS:
+    if (
+        not isinstance(transformation.get("kind"), str)
+        or transformation["kind"] not in _TRANSFORMATIONS
+    ):
         raise ValueError("binding.lineage.transformation.kind is unsupported")
-    _optional_text(transformation.get("toolchain_identity"), "transformation.toolchain_identity", 512)
+    _optional_text(
+        transformation.get("toolchain_identity"), "transformation.toolchain_identity", 512
+    )
     _optional_text(transformation.get("event_ref"), "transformation.event_ref", 1024)
     transformation_evidence = transformation.get("evidence")
     transformation_state = transformation.get("evidence_state")
     if not isinstance(transformation_state, str) or transformation_state not in {
-        "directly-observed", "declared", "inferred", "unavailable",
+        "directly-observed",
+        "declared",
+        "inferred",
+        "unavailable",
     }:
         raise ValueError("binding.lineage.transformation.evidence_state is unsupported")
     clean_transformation_evidence = _evidence_list(
@@ -539,139 +561,165 @@ def diagnose_native_artifact_binding(binding: Mapping[str, Any]) -> dict[str, An
         "binding.lineage.transformation.evidence",
         required=transformation_state != "unavailable",
     )
-    clean_relationships = [
-        _relationship(item, index) for index, item in enumerate(relationships)
-    ]
+    clean_relationships = [_relationship(item, index) for index, item in enumerate(relationships)]
     relationship_states = [item["evidence_state"] for item in clean_relationships]
     source_snapshot_identity = _optional_text(
         lineage.get("source_snapshot_identity"), "lineage.source_snapshot_identity", 512
     )
 
-    diagnostics: list[dict[str, str]] = []
+    diagnostics: list[dict[str, Any]] = []
     rights_state_consistent = (
-        (rights_state == "declared" and bool(manifests) and all(
-            state == "declared" for state in manifest_states
-        ))
-        or (rights_state == "review" and "unresolved" in manifest_states and "unknown" not in manifest_states)
+        (
+            rights_state == "declared"
+            and bool(manifests)
+            and all(state == "declared" for state in manifest_states)
+        )
+        or (
+            rights_state == "review"
+            and "unresolved" in manifest_states
+            and "unknown" not in manifest_states
+        )
         or (rights_state == "unknown" and (not manifests or "unknown" in manifest_states))
     )
     if not rights_state_consistent:
-        diagnostics.append({
-            "code": "artifact-rights-state-conflict",
-            "severity": "review",
-            "summary": "Aggregate rights state conflicts with the contributing manifest states.",
-            "evidence_ref": "#/rights",
-            "remedy": "reconcile-aggregate-rights-state-from-contributing-manifests",
-        })
+        diagnostics.append(
+            {
+                "code": "artifact-rights-state-conflict",
+                "severity": "review",
+                "summary": "Aggregate rights state conflicts with the contributing manifest states.",
+                "evidence_ref": "#/rights",
+                "remedy": "reconcile-aggregate-rights-state-from-contributing-manifests",
+            }
+        )
     if not manifests:
-        diagnostics.append({
-            "code": "artifact-rights-manifests-missing",
-            "severity": "review",
-            "summary": "No contributing Rights manifests were supplied.",
-            "evidence_ref": "#/rights/contributing_manifests",
-            "remedy": "attach-contributing-rights-manifests",
-        })
+        diagnostics.append(
+            {
+                "code": "artifact-rights-manifests-missing",
+                "severity": "review",
+                "summary": "No contributing Rights manifests were supplied.",
+                "evidence_ref": "#/rights/contributing_manifests",
+                "remedy": "attach-contributing-rights-manifests",
+            }
+        )
     if "unknown" in manifest_states:
-        diagnostics.append({
-            "code": "artifact-rights-unknown",
-            "severity": "review",
-            "summary": "At least one contributing rights declaration remains unknown.",
-            "evidence_ref": "#/rights/contributing_manifests",
-            "remedy": "investigate-unknown-rights-declarations",
-        })
+        diagnostics.append(
+            {
+                "code": "artifact-rights-unknown",
+                "severity": "review",
+                "summary": "At least one contributing rights declaration remains unknown.",
+                "evidence_ref": "#/rights/contributing_manifests",
+                "remedy": "investigate-unknown-rights-declarations",
+            }
+        )
     if "unresolved" in manifest_states:
-        diagnostics.append({
-            "code": "artifact-rights-unresolved",
-            "severity": "review",
-            "summary": "At least one contributing rights declaration remains unresolved.",
-            "evidence_ref": "#/rights/contributing_manifests",
-            "remedy": "resolve-rights-evidence-or-preserve-unresolved-state",
-        })
+        diagnostics.append(
+            {
+                "code": "artifact-rights-unresolved",
+                "severity": "review",
+                "summary": "At least one contributing rights declaration remains unresolved.",
+                "evidence_ref": "#/rights/contributing_manifests",
+                "remedy": "resolve-rights-evidence-or-preserve-unresolved-state",
+            }
+        )
     if reference_conflicts:
         if first_reference_conflict is None:
             raise AssertionError("manifest reference conflict has no evidence pair")
         first_index, second_index, conflicting_fields = first_reference_conflict
-        diagnostics.append({
-            "code": "artifact-rights-manifest-reference-inconsistent",
-            "severity": "review",
-            "summary": (
-                f"{len(reference_conflicts)} repeated manifest reference(s) carry inconsistent "
-                "metadata; the first conflicting pair differs in "
-                f"{', '.join(conflicting_fields)}."
-            ),
-            "evidence_ref": "#/rights/contributing_manifests",
-            "evidence_refs": [
-                f"#/rights/contributing_manifests/{first_index}",
-                f"#/rights/contributing_manifests/{second_index}",
-            ],
-            "conflicting_fields": conflicting_fields,
-            "conflict_count": len(reference_conflicts),
-            "remedy": "reconcile-manifest-reference-evidence",
-        })
+        diagnostics.append(
+            {
+                "code": "artifact-rights-manifest-reference-inconsistent",
+                "severity": "review",
+                "summary": (
+                    f"{len(reference_conflicts)} repeated manifest reference(s) carry inconsistent "
+                    "metadata; the first conflicting pair differs in "
+                    f"{', '.join(conflicting_fields)}."
+                ),
+                "evidence_ref": "#/rights/contributing_manifests",
+                "evidence_refs": [
+                    f"#/rights/contributing_manifests/{first_index}",
+                    f"#/rights/contributing_manifests/{second_index}",
+                ],
+                "conflicting_fields": conflicting_fields,
+                "conflict_count": len(reference_conflicts),
+                "remedy": "reconcile-manifest-reference-evidence",
+            }
+        )
     if compatibility_review_required(len(distinct_declarations)) == 1:
-        diagnostics.append({
-            "code": "artifact-rights-compatibility-unknown",
-            "severity": "review",
-            "summary": (
-                "Multiple rights manifests are present, but compatibility has not been established."
-            ),
-            "evidence_ref": "#/rights/compatibility",
-            "remedy": "evaluate-compatibility-from-authoritative-license-terms",
-        })
+        diagnostics.append(
+            {
+                "code": "artifact-rights-compatibility-unknown",
+                "severity": "review",
+                "summary": (
+                    "Multiple rights manifests are present, but compatibility has not been established."
+                ),
+                "evidence_ref": "#/rights/compatibility",
+                "remedy": "evaluate-compatibility-from-authoritative-license-terms",
+            }
+        )
 
     source_snapshot_identity = lineage.get("source_snapshot_identity")
     has_lineage_evidence = (
         bool(clean_transformation_evidence) and transformation_state != "unavailable"
     ) or any(state != "unavailable" for state in relationship_states)
     if lineage_state == "complete":
-        diagnostics.append({
-            "code": "artifact-lineage-completeness-unsubstantiated",
-            "severity": "review",
-            "summary": "This binding contract contains no authoritative lineage-completeness attestation.",
-            "evidence_ref": "#/lineage/state",
-            "remedy": "attach-authoritative-completeness-attestation-or-mark-partial",
-        })
+        diagnostics.append(
+            {
+                "code": "artifact-lineage-completeness-unsubstantiated",
+                "severity": "review",
+                "summary": "This binding contract contains no authoritative lineage-completeness attestation.",
+                "evidence_ref": "#/lineage/state",
+                "remedy": "attach-authoritative-completeness-attestation-or-mark-partial",
+            }
+        )
     elif lineage_state == "unknown" and (
         source_snapshot_identity or clean_relationships or has_lineage_evidence
     ):
-        diagnostics.append({
-            "code": "artifact-lineage-state-conflict",
-            "severity": "review",
-            "summary": "Lineage is marked unknown even though source or transformation evidence is present.",
-            "evidence_ref": "#/lineage",
-            "remedy": "recompute-lineage-state-from-recorded-evidence",
-        })
+        diagnostics.append(
+            {
+                "code": "artifact-lineage-state-conflict",
+                "severity": "review",
+                "summary": "Lineage is marked unknown even though source or transformation evidence is present.",
+                "evidence_ref": "#/lineage",
+                "remedy": "recompute-lineage-state-from-recorded-evidence",
+            }
+        )
     elif lineage_state == "unknown":
-        diagnostics.append({
-            "code": "artifact-lineage-missing",
-            "severity": "review",
-            "summary": "No source snapshot, transformation evidence, or lineage relationship is available.",
-            "evidence_ref": "#/lineage",
-            "remedy": "retrieve-or-recover-producer-lineage-records",
-        })
+        diagnostics.append(
+            {
+                "code": "artifact-lineage-missing",
+                "severity": "review",
+                "summary": "No source snapshot, transformation evidence, or lineage relationship is available.",
+                "evidence_ref": "#/lineage",
+                "remedy": "retrieve-or-recover-producer-lineage-records",
+            }
+        )
     elif lineage_state == "partial" and not (
         source_snapshot_identity or clean_relationships or clean_transformation_evidence
     ):
-        diagnostics.append({
-            "code": "artifact-lineage-state-conflict",
-            "severity": "review",
-            "summary": "Lineage is marked partial but contains no source, transformation, or relationship evidence.",
-            "evidence_ref": "#/lineage",
-            "remedy": "reconcile-lineage-state-or-restore-producer-evidence",
-        })
+        diagnostics.append(
+            {
+                "code": "artifact-lineage-state-conflict",
+                "severity": "review",
+                "summary": "Lineage is marked partial but contains no source, transformation, or relationship evidence.",
+                "evidence_ref": "#/lineage",
+                "remedy": "reconcile-lineage-state-or-restore-producer-evidence",
+            }
+        )
     else:
         if transformation_state == "unavailable" or "unavailable" in relationship_states:
-            diagnostics.append({
-                "code": "artifact-lineage-evidence-unavailable",
-                "severity": "review",
-                "summary": "Some producer lineage evidence is explicitly unavailable.",
-                "evidence_ref": (
-                    "#/lineage/relationships"
-                    if "unavailable" in relationship_states
-                    else "#/lineage/transformation/evidence"
-                ),
-                "remedy": "reconcile-producer-records-or-record-evidence-unavailable",
-            })
+            diagnostics.append(
+                {
+                    "code": "artifact-lineage-evidence-unavailable",
+                    "severity": "review",
+                    "summary": "Some producer lineage evidence is explicitly unavailable.",
+                    "evidence_ref": (
+                        "#/lineage/relationships"
+                        if "unavailable" in relationship_states
+                        else "#/lineage/transformation/evidence"
+                    ),
+                    "remedy": "reconcile-producer-records-or-record-evidence-unavailable",
+                }
+            )
 
     return {
         "schema_version": DIAGNOSTIC_SCHEMA_VERSION,

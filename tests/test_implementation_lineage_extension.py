@@ -40,23 +40,29 @@ def _binding() -> dict:
             "evidence_state": "declared",
             "evidence": [{"reference": "build-record:17", "state": "declared"}],
         },
-        [{
-            "from": "source:snapshot-17",
-            "to": "artifact:app-17",
-            "relation": "compiled-from",
-            "evidence_state": "declared",
-            "evidence": [{"reference": "build-record:17", "state": "declared"}],
-        }],
+        [
+            {
+                "from": "source:snapshot-17",
+                "to": "artifact:app-17",
+                "relation": "compiled-from",
+                "evidence_state": "declared",
+                "evidence": [{"reference": "build-record:17", "state": "declared"}],
+            }
+        ],
         source_snapshot_identity="source:snapshot-17",
     )
 
 
 def _extension(components: list[dict], *, artifact_ref: str = "artifact:app-17") -> dict:
-    status = "partial" if any(
-        item["evidence_state"] != "unavailable"
-        and (item["representation"] != "unknown" or item["origin"] != "unknown")
-        for item in components
-    ) else "unknown"
+    status = (
+        "partial"
+        if any(
+            item["evidence_state"] != "unavailable"
+            and (item["representation"] != "unknown" or item["origin"] != "unknown")
+            for item in components
+        )
+        else "unknown"
+    )
     return {
         "schema_version": IMPLEMENTATION_LINEAGE_SCHEMA_VERSION,
         "artifact_ref": artifact_ref,
@@ -73,12 +79,21 @@ def _component(
     origin: str,
     state: str = "declared",
 ) -> dict:
-    evidence = [] if state == "unavailable" else [{
-        "reference": f"evidence:{reference}",
-        "state": state,
-        **({"verifier_ref": "mncs-verifier:implementation-origin/1"}
-           if state == "verified-attestation" else {}),
-    }]
+    evidence = (
+        []
+        if state == "unavailable"
+        else [
+            {
+                "reference": f"evidence:{reference}",
+                "state": state,
+                **(
+                    {"verifier_ref": "mncs-verifier:implementation-origin/1"}
+                    if state == "verified-attestation"
+                    else {}
+                ),
+            }
+        ]
+    )
     return {
         "component_ref": reference,
         "representation": representation,
@@ -91,12 +106,14 @@ def _component(
 def test_implementation_lineage_keeps_native_migrated_external_and_generated_components() -> None:
     jsonschema = pytest.importorskip("jsonschema")
     jsonschema.Draft202012Validator.check_schema(SCHEMA)
-    extension = _extension([
-        _component("source:mncs-native", "machine-native", "new-local"),
-        _component("source:ported-parser", "machine-native", "migrated"),
-        _component("dependency:legacy-regex", "host-language", "inherited-external"),
-        _component("artifact:generated-tables", "machine-native", "generated", "inferred"),
-    ])
+    extension = _extension(
+        [
+            _component("source:mncs-native", "machine-native", "new-local"),
+            _component("source:ported-parser", "machine-native", "migrated"),
+            _component("dependency:legacy-regex", "host-language", "inherited-external"),
+            _component("artifact:generated-tables", "machine-native", "generated", "inferred"),
+        ]
+    )
     normalized = normalize_implementation_lineage(
         extension, expected_artifact_ref="artifact:app-17"
     )
@@ -151,51 +168,68 @@ def test_implementation_lineage_rejects_wrong_artifact_and_unverified_attestatio
             _binding(),
             lineage_id="mncs-rights://lineage/wrong-artifact",
             binding_reference="store://binding/wrong-artifact",
-            implementation_lineage=_extension([
-                _component("source:one", "machine-native", "migrated")
-            ], artifact_ref="artifact:other"),
+            implementation_lineage=_extension(
+                [_component("source:one", "machine-native", "migrated")],
+                artifact_ref="artifact:other",
+            ),
         )
 
-    invalid = _extension([{
-        "component_ref": "source:verified",
-        "representation": "machine-native",
-        "origin": "migrated",
-        "evidence_state": "verified-attestation",
-        "evidence": [{"reference": "attestation:1", "state": "verified-attestation"}],
-    }])
+    invalid = _extension(
+        [
+            {
+                "component_ref": "source:verified",
+                "representation": "machine-native",
+                "origin": "migrated",
+                "evidence_state": "verified-attestation",
+                "evidence": [{"reference": "attestation:1", "state": "verified-attestation"}],
+            }
+        ]
+    )
     with pytest.raises(ValueError, match="verifier_ref"):
         normalize_implementation_lineage(invalid)
 
-    unavailable_claim = _extension([
-        _component("source:unsupported", "machine-native", "migrated", "unavailable")
-    ])
+    unavailable_claim = _extension(
+        [_component("source:unsupported", "machine-native", "migrated", "unavailable")]
+    )
     with pytest.raises(ValueError, match="unknown classifications"):
         normalize_implementation_lineage(unavailable_claim)
 
 
 def test_implementation_lineage_cli_preserves_extension_in_digest_bound_output(
-    tmp_path: Path, capsys,
+    tmp_path: Path,
+    capsys,
 ) -> None:
     binding_path = tmp_path / "binding.json"
     extension_path = tmp_path / "implementation-lineage.json"
     binding_path.write_text(json.dumps(_binding()), encoding="utf-8")
-    extension_path.write_text(json.dumps(_extension([
-        _component("source:ported", "machine-native", "migrated")
-    ])), encoding="utf-8")
+    extension_path.write_text(
+        json.dumps(_extension([_component("source:ported", "machine-native", "migrated")])),
+        encoding="utf-8",
+    )
 
     with pytest.raises(SystemExit) as result:
-        main([
-            "lineage", "from-artifact-binding", str(binding_path),
-            "--lineage-id", "mncs-rights://lineage/cli-implementation",
-            "--reference", "store://binding/cli-implementation",
-            "--implementation-lineage", str(extension_path),
-        ])
+        main(
+            [
+                "lineage",
+                "from-artifact-binding",
+                str(binding_path),
+                "--lineage-id",
+                "mncs-rights://lineage/cli-implementation",
+                "--reference",
+                "store://binding/cli-implementation",
+                "--implementation-lineage",
+                str(extension_path),
+            ]
+        )
 
     document = json.loads(capsys.readouterr().out)
     assert result.value.code == 0
     assert validate_lineage_structure(document) == []
     assert verify_lineage_digest(document)[0]
-    assert document["extensions"][IMPLEMENTATION_LINEAGE_EXTENSION_KEY]["components"][0]["origin"] == "migrated"
+    assert (
+        document["extensions"][IMPLEMENTATION_LINEAGE_EXTENSION_KEY]["components"][0]["origin"]
+        == "migrated"
+    )
 
 
 def test_live_compiler_binding_example_preserves_unknown_implementation_origin() -> None:
@@ -206,15 +240,17 @@ def test_live_compiler_binding_example_preserves_unknown_implementation_origin()
         (ROOT / "examples/v0.4/implementation-lineage-rights-handoff.json").read_text()
     )
     expected = json.loads(
-        (ROOT / "examples/v0.4/lineage-from-live-compiler-binding-with-implementation-lineage.json").read_text()
+        (
+            ROOT
+            / "examples/v0.4/lineage-from-live-compiler-binding-with-implementation-lineage.json"
+        ).read_text()
     )
 
     record = lineage_record_from_artifact_binding(
         binding,
         lineage_id="mncs-rights://lineage/rights-handoff-compiler-build-implementation-20261022",
         binding_reference=(
-            "mncs-rights-provenance:evidence/"
-            "rights-handoff-native-artifact-binding-20261021.json"
+            "mncs-rights-provenance:evidence/rights-handoff-native-artifact-binding-20261021.json"
         ),
         implementation_lineage=extension,
     )

@@ -26,7 +26,7 @@ jobs:
         run: mypy src
       - name: Unit tests (golden vectors, round-trips, graph, SPDX)
         run: python -m pytest tests -q
-      - name: Legacy v0.1 examples still validate
+      - name: All versioned examples validate
         run: python scripts/validate_examples.py
       - name: Dogfood manifests generate and validate
         run: |

@@ -57,9 +57,7 @@ def test_host_mirror_matches_every_normative_golden_vector() -> None:
         else:
             raise AssertionError(f"unknown golden function: {function}")
         assert actual == vector["output"], case["id"]
-        assert case["expected"][0]["finite"]["variant_identity"].endswith(
-            f"::{vector['output']}"
-        )
+        assert case["expected"][0]["finite"]["variant_identity"].endswith(f"::{vector['output']}")
 
 
 def _mncs_binary() -> str:
@@ -68,7 +66,7 @@ def _mncs_binary() -> str:
     if not binary:
         pytest.skip("no MNCS experiment runner (MNCS_BIN or PATH)")
     probe = subprocess.run(
-        [binary, "experiment", "run"], capture_output=True, text=True, timeout=15
+        [binary, "experiment", "run"], check=False, capture_output=True, text=True, timeout=15
     )
     runner_signals = (
         "--backend is required",
@@ -84,9 +82,16 @@ def _run(backend: str) -> list[dict]:
         output = Path(temporary) / "output"
         process = subprocess.run(
             [
-                _mncs_binary(), "experiment", "run", str(PROGRAM),
-                "--backend", backend, "--corpus", str(CORPUS),
-                "--output-dir", str(output),
+                _mncs_binary(),
+                "experiment",
+                "run",
+                str(PROGRAM),
+                "--backend",
+                backend,
+                "--corpus",
+                str(CORPUS),
+                "--output-dir",
+                str(output),
             ],
             capture_output=True,
             text=True,

@@ -41,12 +41,8 @@ def test_mit_and_bsd_notice_conditions_are_scoped_to_distribution_form() -> None
     assert mit_source["expression_tree"]["conditions"][0]["id"] == (
         "retain-copyright-and-permission-notice"
     )
-    source_conditions = {
-        item["id"]: item for item in bsd_source["expression_tree"]["conditions"]
-    }
-    binary_conditions = {
-        item["id"]: item for item in bsd_binary["expression_tree"]["conditions"]
-    }
+    source_conditions = {item["id"]: item for item in bsd_source["expression_tree"]["conditions"]}
+    binary_conditions = {item["id"]: item for item in bsd_binary["expression_tree"]["conditions"]}
     assert source_conditions["retain-notice-conditions-and-disclaimer"]["action_relation"] == (
         "operation-class-matches-trigger"
     )
@@ -72,12 +68,12 @@ def test_compound_expression_keeps_and_or_structure_and_unknown_rights() -> None
     assert tree["terms"][1]["operator"] == "AND"
     leaves = _leaves(tree)
     assert [item["license"] for item in leaves] == [
-        "MIT", "BSD-2-Clause", "LicenseRef-External",
+        "MIT",
+        "BSD-2-Clause",
+        "LicenseRef-External",
     ]
     assert leaves[2]["status"] == "unresolved-license-reference"
-    assert leaves[1]["conditions"][1]["id"] == (
-        "reproduce-notice-conditions-and-disclaimer"
-    )
+    assert leaves[1]["conditions"][1]["id"] == ("reproduce-notice-conditions-and-disclaimer")
     assert result["unresolved_identifiers"] == ["LicenseRef-External"]
     assert result["ruleset"]["identity"].startswith("sha256:")
     assert result["ruleset"]["module"] == "mncs.rights.license_actions.v01"
@@ -95,9 +91,7 @@ def test_apache_conditions_keep_their_triggers_instead_of_becoming_flags() -> No
     conditions = result["expression_tree"]["conditions"]
     by_id = {condition["id"]: condition for condition in conditions}
 
-    assert by_id["provide-license-copy"]["action_relation"] == (
-        "operation-class-matches-trigger"
-    )
+    assert by_id["provide-license-copy"]["action_relation"] == ("operation-class-matches-trigger")
     assert by_id["mark-modified-files"]["when"] == "redistributed modified files"
     assert by_id["preserve-notice-attributions"]["when"] == (
         "the work includes a NOTICE file and the attribution applies"
@@ -114,10 +108,12 @@ def test_isc_and_zerobsd_preserve_their_distinct_notice_semantics() -> None:
     zerobsd = license_action_guidance("0BSD", "redistribute-binary")
 
     assert isc_terms["status"] == zerobsd_terms["status"] == "reference-summary"
-    assert isc_terms["conditions"] == [{
-        "id": "retain-copyright-and-permission-notice",
-        "when": "all copies",
-    }]
+    assert isc_terms["conditions"] == [
+        {
+            "id": "retain-copyright-and-permission-notice",
+            "when": "all copies",
+        }
+    ]
     assert "any-purpose-with-or-without-fee" in isc_terms["permissions"]
     assert isc_source["expression_tree"]["conditions"][0]["action_relation"] == (
         "operation-class-matches-trigger"
@@ -129,9 +125,7 @@ def test_isc_and_zerobsd_preserve_their_distinct_notice_semantics() -> None:
     assert zerobsd["status"] == "reference-summary"
     assert zerobsd["expression_tree"]["conditions"] == []
     assert zerobsd["expression_tree"]["coverage"] == "indexed-conditions-only"
-    assert zerobsd_terms["patent"]["status"] == (
-        "no-express-patent-grant-in-identified-text"
-    )
+    assert zerobsd_terms["patent"]["status"] == ("no-express-patent-grant-in-identified-text")
 
 
 @pytest.mark.skipif(not _native_runtime_configured(), reason="selected MNCS runtime is unavailable")
@@ -140,12 +134,8 @@ def test_zlib_conditions_keep_origin_source_and_binary_triggers_separate() -> No
     binary = license_action_guidance("Zlib", "redistribute-binary")
     terms = resolve_license_expression("Zlib")["expression_tree"]
 
-    source_conditions = {
-        item["id"]: item for item in source["expression_tree"]["conditions"]
-    }
-    binary_conditions = {
-        item["id"]: item for item in binary["expression_tree"]["conditions"]
-    }
+    source_conditions = {item["id"]: item for item in source["expression_tree"]["conditions"]}
+    binary_conditions = {item["id"]: item for item in binary["expression_tree"]["conditions"]}
 
     assert source["status"] == binary["status"] == "reference-summary"
     assert terms["permissions"] == ["use", "commercial-use", "alter", "redistribute"]
@@ -162,9 +152,7 @@ def test_zlib_conditions_keep_origin_source_and_binary_triggers_separate() -> No
     assert binary_conditions["mark-altered-source"]["action_relation"] == (
         "other-trigger-preserved-for-review"
     )
-    assert source_conditions["preserve-zlib-source-notice"]["when"] == (
-        "source distribution"
-    )
+    assert source_conditions["preserve-zlib-source-notice"]["when"] == ("source distribution")
     assert binary_conditions["preserve-zlib-source-notice"]["action_relation"] == (
         "other-trigger-preserved-for-review"
     )
@@ -190,7 +178,8 @@ def test_missing_native_runtime_fails_closed_without_host_classification(monkeyp
 
     result = license_action_guidance("BSD-2-Clause", "redistribute-source")
     condition = next(
-        item for item in result["expression_tree"]["conditions"]
+        item
+        for item in result["expression_tree"]["conditions"]
         if item["id"] == "retain-notice-conditions-and-disclaimer"
     )
 
@@ -206,18 +195,14 @@ def test_missing_native_runtime_fails_closed_without_host_classification(monkeyp
 @pytest.mark.skipif(not _native_runtime_configured(), reason="selected MNCS runtime is unavailable")
 def test_action_guidance_is_versioned_and_matches_schema() -> None:
     result = license_action_guidance("MIT OR BSD-2-Clause", "redistribute-source")
-    schema = json.loads(
-        (ROOT / "schemas/v0.1/license-action-guidance.schema.json").read_text()
-    )
+    schema = json.loads((ROOT / "schemas/v0.1/license-action-guidance.schema.json").read_text())
     Draft202012Validator.check_schema(schema)
 
     assert list(Draft202012Validator(schema).iter_errors(result)) == []
 
 
 def test_partial_candidate_and_exception_results_also_match_schema() -> None:
-    schema = json.loads(
-        (ROOT / "schemas/v0.1/license-action-guidance.schema.json").read_text()
-    )
+    schema = json.loads((ROOT / "schemas/v0.1/license-action-guidance.schema.json").read_text())
     validator = Draft202012Validator(schema)
 
     for expression in (
@@ -231,9 +216,7 @@ def test_partial_candidate_and_exception_results_also_match_schema() -> None:
 
 
 def test_invalid_and_oversized_expressions_return_bounded_schema_results() -> None:
-    schema = json.loads(
-        (ROOT / "schemas/v0.1/license-action-guidance.schema.json").read_text()
-    )
+    schema = json.loads((ROOT / "schemas/v0.1/license-action-guidance.schema.json").read_text())
     validator = Draft202012Validator(schema)
 
     for expression in ("MIT OR", "MIT OR " + "LicenseRef-External OR " * 300):
@@ -253,12 +236,14 @@ def test_repeated_query_reuses_the_same_ruleset_and_projection_identity() -> Non
 
 def test_cli_exposes_action_guidance_as_structured_json(capsys) -> None:
     with pytest.raises(SystemExit) as exit_info:
-        main([
-            "action-guidance",
-            "MIT OR LicenseRef-External",
-            "--action",
-            "redistribute-binary",
-        ])
+        main(
+            [
+                "action-guidance",
+                "MIT OR LicenseRef-External",
+                "--action",
+                "redistribute-binary",
+            ]
+        )
     report = json.loads(capsys.readouterr().out)
 
     assert exit_info.value.code == 0

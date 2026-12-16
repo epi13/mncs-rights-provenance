@@ -135,8 +135,7 @@ def evaluate_policy(
         outcome = OUTCOME_PASS
 
     severity_by_gate = {
-        result.gate: SEVERITY_NAMES[result.effective_severity]
-        for result in gate_results
+        result.gate: SEVERITY_NAMES[result.effective_severity] for result in gate_results
     }
     diagnostics = project_source_policy_diagnostics(
         source_declarations=policy_input.source_license_declarations,

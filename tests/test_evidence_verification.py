@@ -25,9 +25,7 @@ def _forge_license_evidence() -> dict:
             "schemaVersion": "0.3.0",
             "stableId": identity,
         },
-        "subject": {
-            "artifact_refs": [{"id": "project:fixture", "role": "subject"}]
-        },
+        "subject": {"artifact_refs": [{"id": "project:fixture", "role": "subject"}]},
         "scan_inputs": [
             {
                 "path": "pyproject.toml",
@@ -57,9 +55,7 @@ def _forge_license_evidence() -> dict:
             }
         ],
         "context": {"timestamp": "2026-10-22T00:00:00Z"},
-        "limitations": [
-            "Metadata is evidence supplied to Forge, not independent legal review."
-        ],
+        "limitations": ["Metadata is evidence supplied to Forge, not independent legal review."],
     }
     from mncs_rights_provenance.evidence import compute_evidence_digest
 
@@ -80,7 +76,8 @@ def _verify(tmp_path: Path, capsys, record: dict) -> tuple[int, dict]:
 
 
 def test_forge_license_evidence_digest_is_verified_without_claim_interpretation(
-    tmp_path: Path, capsys,
+    tmp_path: Path,
+    capsys,
 ) -> None:
     exit_code, result = _verify(tmp_path, capsys, _forge_license_evidence())
 
@@ -98,7 +95,8 @@ def test_forge_license_evidence_digest_is_verified_without_claim_interpretation(
 
 
 def test_external_digest_mismatch_does_not_expose_claim_summary(
-    tmp_path: Path, capsys,
+    tmp_path: Path,
+    capsys,
 ) -> None:
     record = _forge_license_evidence()
     record["claims"][0]["confidence"] = "verified"
@@ -113,7 +111,8 @@ def test_external_digest_mismatch_does_not_expose_claim_summary(
 
 
 def test_rights_evidence_keeps_its_existing_claim_summary(
-    tmp_path: Path, capsys,
+    tmp_path: Path,
+    capsys,
 ) -> None:
     record = seal_evidence_record(
         EvidenceRecord(
@@ -138,7 +137,8 @@ def test_rights_evidence_keeps_its_existing_claim_summary(
 
 
 def test_digest_match_does_not_make_malformed_rights_record_valid(
-    tmp_path: Path, capsys,
+    tmp_path: Path,
+    capsys,
 ) -> None:
     record = {
         "schema_version": "0.2.0",

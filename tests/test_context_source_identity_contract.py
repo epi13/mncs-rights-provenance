@@ -81,7 +81,8 @@ def test_context_identity_binds_non_file_projection_dependencies(monkeypatch) ->
     assert resolver_context["identity"] != baseline["identity"]
     assert resolver_context["sources"]["license_resolver"]["sha256"] == changed_resolver
     resolver_edge = next(
-        item for item in resolver_context["provenance"]["projection"]["relationships"]
+        item
+        for item in resolver_context["provenance"]["projection"]["relationships"]
         if item["from"] == resolver_context["sources"]["license_resolver"]["reference"]
     )
     assert resolver_edge["content_digest"] == changed_resolver
@@ -97,11 +98,11 @@ def test_context_identity_binds_non_file_projection_dependencies(monkeypatch) ->
     ruleset_context = build_agent_context(manifest, governance, binding=binding)
     assert ruleset_context["identity"] != baseline["identity"]
     assert (
-        ruleset_context["sources"]["license_action_ruleset"]["sha256"]
-        == changed_ruleset_identity
+        ruleset_context["sources"]["license_action_ruleset"]["sha256"] == changed_ruleset_identity
     )
     ruleset_edge = next(
-        item for item in ruleset_context["provenance"]["projection"]["relationships"]
+        item
+        for item in ruleset_context["provenance"]["projection"]["relationships"]
         if item["from"] == ruleset_context["sources"]["license_action_ruleset"]["reference"]
     )
     assert ruleset_edge["content_digest"] == changed_ruleset_identity

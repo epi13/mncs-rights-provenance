@@ -32,8 +32,14 @@ MAX_DECISION_NOTES = 4
 _ACTIONS = {"redistribute-source", "redistribute-binary"}
 _SHA256 = re.compile(r"^sha256:[0-9a-f]{64}$")
 _SOURCE_KINDS = {
-    "repository", "file", "dataset", "model", "documentation", "conversation",
-    "package", "other",
+    "repository",
+    "file",
+    "dataset",
+    "model",
+    "documentation",
+    "conversation",
+    "package",
+    "other",
 }
 _LICENSE_STATUSES = {"compatible", "incompatible", "unknown", "not-applicable"}
 
@@ -61,8 +67,10 @@ def _action_summary(
         ).encode("utf-8")
         tree = report.get("expression_tree")
         tree_state = (
-            "inline" if isinstance(tree, dict) and len(encoded) <= MAX_INLINE_GUIDANCE_BYTES
-            else "deferred" if isinstance(tree, dict)
+            "inline"
+            if isinstance(tree, dict) and len(encoded) <= MAX_INLINE_GUIDANCE_BYTES
+            else "deferred"
+            if isinstance(tree, dict)
             else "unresolved"
         )
         if tree_state != "inline":
@@ -86,17 +94,17 @@ def _action_summary(
             ),
             "unresolved_conditions": condition_values[:MAX_UNRESOLVED_CONDITIONS],
             "unresolved_condition_count": len(condition_values),
-            "unresolved_conditions_truncated": (
-                len(condition_values) > MAX_UNRESOLVED_CONDITIONS
-            ),
+            "unresolved_conditions_truncated": (len(condition_values) > MAX_UNRESOLVED_CONDITIONS),
             "decision_notes": note_values[:MAX_DECISION_NOTES],
             "decision_note_count": len(note_values),
             "decision_notes_truncated": len(note_values) > MAX_DECISION_NOTES,
         }
 
     missing_state = (
-        "unavailable" if expression is None or not isinstance(expression, str)
-        else "not-asserted" if expression.strip() in {"NOASSERTION", "NONE"}
+        "unavailable"
+        if expression is None or not isinstance(expression, str)
+        else "not-asserted"
+        if expression.strip() in {"NOASSERTION", "NONE"}
         else "empty"
     )
     return {
@@ -246,7 +254,7 @@ def manifest_action_guidance(
     rights = rights if isinstance(rights, Mapping) else {}
     sources_value = rights.get("sources")
     source_list_available = isinstance(sources_value, list)
-    all_sources: list[Any] = sources_value if source_list_available else []
+    all_sources: list[Any] = sources_value if isinstance(sources_value, list) else []
     source_count = len(all_sources)
     end = min(source_count, offset + limit)
     page = [
@@ -257,15 +265,18 @@ def manifest_action_guidance(
 
     output_expression = rights.get("distribution_license")
     output_ref = f"{manifest_ref}#/rights/distribution_license"
-    output_expression_text, output_expression_truncated = _bounded_text(
-        output_expression, 4096
-    )
+    output_expression_text, output_expression_truncated = _bounded_text(output_expression, 4096)
     output_guidance = _action_summary(output_expression, action, output_ref)
     page_statuses = [output_guidance["status"]]
     page_statuses.extend(item["guidance"]["status"] for item in page)
-    has_usable_guidance = any(status in {"partial", "reference-summary"} for status in page_statuses)
-    if source_list_available and next_offset is None and page_statuses and all(
-        status == "reference-summary" for status in page_statuses
+    has_usable_guidance = any(
+        status in {"partial", "reference-summary"} for status in page_statuses
+    )
+    if (
+        source_list_available
+        and next_offset is None
+        and page_statuses
+        and all(status == "reference-summary" for status in page_statuses)
     ):
         status = "reference-summary"
     elif has_usable_guidance:
@@ -273,17 +284,24 @@ def manifest_action_guidance(
     else:
         status = "unresolved"
 
-    digest_basis = "raw-file-bytes" if manifest_content_sha256 is not None else "canonical-json-fallback"
+    digest_basis = (
+        "raw-file-bytes" if manifest_content_sha256 is not None else "canonical-json-fallback"
+    )
     if manifest_content_sha256 is None:
         try:
-            manifest_content_sha256 = "sha256:" + hashlib.sha256(
-                json.dumps(
-                    manifest, sort_keys=True, separators=(",", ":"), ensure_ascii=False
-                ).encode("utf-8")
-            ).hexdigest()
+            manifest_content_sha256 = (
+                "sha256:"
+                + hashlib.sha256(
+                    json.dumps(
+                        manifest, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+                    ).encode("utf-8")
+                ).hexdigest()
+            )
         except (TypeError, ValueError):
             manifest_content_sha256 = None
-    if not isinstance(manifest_content_sha256, str) or not _SHA256.fullmatch(manifest_content_sha256):
+    if not isinstance(manifest_content_sha256, str) or not _SHA256.fullmatch(
+        manifest_content_sha256
+    ):
         manifest_content_sha256 = None
         digest_basis = "unavailable"
 
@@ -327,7 +345,9 @@ def manifest_action_guidance(
             "license_expression": output_expression_text,
             "license_expression_truncated": output_expression_truncated,
             "license_expression_ref": output_ref,
-            "evidence_state": "declared-unverified" if isinstance(output_expression, str) else "unavailable",
+            "evidence_state": "declared-unverified"
+            if isinstance(output_expression, str)
+            else "unavailable",
             "guidance": output_guidance,
         },
         "source_list_state": "declared" if source_list_available else "unavailable",

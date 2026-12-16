@@ -20,23 +20,29 @@ from mncs_rights_provenance.license_resolution import license_action_guidance
 CORPUS = ROOT / "language" / "corpora" / "license-action-guidance-corpus.json"
 GOLDEN = ROOT / "conformance" / "license-action-guidance-golden-vectors.json"
 PROGRAM = ROOT / "language" / "rights_license_actions.mncs"
-PACKAGED_PROGRAM = ROOT / "src" / "mncs_rights_provenance" / "resources" / "rights_license_actions.mncs"
+PACKAGED_PROGRAM = (
+    ROOT / "src" / "mncs_rights_provenance" / "resources" / "rights_license_actions.mncs"
+)
 
 CONDITION_BINDINGS = {
     "RetainCopyNotice": ("MIT", "retain-copyright-and-permission-notice"),
     "RetainSourceNotice": (
-        "BSD-2-Clause", "retain-notice-conditions-and-disclaimer",
+        "BSD-2-Clause",
+        "retain-notice-conditions-and-disclaimer",
     ),
     "ReproduceBinaryNotice": (
-        "BSD-2-Clause", "reproduce-notice-conditions-and-disclaimer",
+        "BSD-2-Clause",
+        "reproduce-notice-conditions-and-disclaimer",
     ),
     "ProvideLicenseCopy": ("Apache-2.0", "provide-license-copy"),
     "MarkModifiedFiles": ("Apache-2.0", "mark-modified-files"),
     "PreserveSourceNotices": (
-        "Apache-2.0", "preserve-applicable-source-notices",
+        "Apache-2.0",
+        "preserve-applicable-source-notices",
     ),
     "PreserveNoticeAttributions": (
-        "Apache-2.0", "preserve-notice-attributions",
+        "Apache-2.0",
+        "preserve-notice-attributions",
     ),
     "NoEndorsement": ("BSD-3-Clause", "no-endorsement-without-permission"),
     "DoNotMisrepresentOrigin": ("Zlib", "do-not-misrepresent-origin"),
@@ -84,10 +90,16 @@ def run_cases(cases: list[dict], backend: str) -> list[dict]:
         corpus_path.write_text(json.dumps(document), encoding="utf-8")
         process = subprocess.run(
             [
-                mncs_bin(), "experiment", "run", str(PROGRAM),
-                "--backend", backend,
-                "--corpus", str(corpus_path),
-                "--output-dir", str(output_dir),
+                mncs_bin(),
+                "experiment",
+                "run",
+                str(PROGRAM),
+                "--backend",
+                backend,
+                "--corpus",
+                str(corpus_path),
+                "--output-dir",
+                str(output_dir),
             ],
             capture_output=True,
             text=True,
@@ -120,14 +132,15 @@ def test_packaged_native_program_matches_the_canonical_language_source() -> None
 @pytest.mark.skipif(not native_runtime_configured(), reason="selected MNCS runtime is unavailable")
 def test_production_action_projection_executes_native_core_against_golden_vectors() -> None:
     for vector in load_golden()["cases"]:
-        action = "redistribute-source" if vector["inputs"]["action"] == "Source" else (
-            "redistribute-binary"
+        action = (
+            "redistribute-source"
+            if vector["inputs"]["action"] == "Source"
+            else ("redistribute-binary")
         )
         expression, condition_id = CONDITION_BINDINGS[vector["inputs"]["condition"]]
         report = license_action_guidance(expression, action)
         condition = next(
-            item for item in report["expression_tree"]["conditions"]
-            if item["id"] == condition_id
+            item for item in report["expression_tree"]["conditions"] if item["id"] == condition_id
         )
         assert HOST_RELATION_TO_CORE[condition["action_relation"]] == vector["output"]
 

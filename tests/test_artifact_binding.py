@@ -13,7 +13,9 @@ SCHEMA = json.loads((ROOT / "schemas/v0.1/native-artifact-binding.schema.json").
 VALIDATOR = Draft202012Validator(SCHEMA)
 
 
-def _manifest(reference: str, *, state: str = "declared", evidence_state: str = "directly-observed") -> dict:
+def _manifest(
+    reference: str, *, state: str = "declared", evidence_state: str = "directly-observed"
+) -> dict:
     return {
         "reference": reference,
         "manifest_digest": "sha256:" + "a" * 64,
@@ -31,11 +33,13 @@ def _transformation() -> dict:
         "toolchain_identity": "mncs-compiler:producer-3",
         "event_ref": "mncs-compiler:build-receipt/build-17",
         "evidence_state": "directly-observed",
-        "evidence": [{
-            "reference": "mncs-compiler:build-receipt/build-17",
-            "sha256": "c" * 64,
-            "state": "directly-observed",
-        }],
+        "evidence": [
+            {
+                "reference": "mncs-compiler:build-receipt/build-17",
+                "sha256": "c" * 64,
+                "state": "directly-observed",
+            }
+        ],
     }
 
 
@@ -49,16 +53,20 @@ def test_builder_preserves_multi_input_lineage_without_compatibility_claim() -> 
         },
         [_manifest("repo-a/RIGHTS.json"), _manifest("dependency-b/RIGHTS.json")],
         _transformation(),
-        [{
-            "from": "snapshot:source-17",
-            "to": "artifact:app-17",
-            "relation": "compiled-from",
-            "evidence_state": "directly-observed",
-            "evidence": [{
-                "reference": "mncs-compiler:build-receipt/build-17",
-                "state": "directly-observed",
-            }],
-        }],
+        [
+            {
+                "from": "snapshot:source-17",
+                "to": "artifact:app-17",
+                "relation": "compiled-from",
+                "evidence_state": "directly-observed",
+                "evidence": [
+                    {
+                        "reference": "mncs-compiler:build-receipt/build-17",
+                        "state": "directly-observed",
+                    }
+                ],
+            }
+        ],
         source_snapshot_identity="snapshot:source-17",
         context_identity="sha256:" + "e" * 64,
     )
@@ -67,7 +75,8 @@ def test_builder_preserves_multi_input_lineage_without_compatibility_claim() -> 
     assert binding["rights"]["state"] == "declared"
     assert binding["rights"]["compatibility"] == "unknown"
     assert [item["reference"] for item in binding["rights"]["contributing_manifests"]] == [
-        "repo-a/RIGHTS.json", "dependency-b/RIGHTS.json",
+        "repo-a/RIGHTS.json",
+        "dependency-b/RIGHTS.json",
     ]
     assert binding["lineage"]["state"] == "partial"
     assert binding["lineage"]["relationships"][0]["relation"] == "compiled-from"
@@ -95,13 +104,15 @@ def test_unknown_rights_and_declared_origin_are_not_promoted_to_verified_facts()
             "evidence_state": "declared",
             "evidence": [{"reference": "work-log:session-17", "state": "declared"}],
         },
-        [{
-            "from": "spec:format-1",
-            "to": "artifact:generated-1",
-            "relation": "independently-implemented-against",
-            "evidence_state": "declared",
-            "evidence": [{"reference": "work-log:session-17", "state": "declared"}],
-        }],
+        [
+            {
+                "from": "spec:format-1",
+                "to": "artifact:generated-1",
+                "relation": "independently-implemented-against",
+                "evidence_state": "declared",
+                "evidence": [{"reference": "work-log:session-17", "state": "declared"}],
+            }
+        ],
         source_snapshot_identity=None,
     )
 
@@ -143,12 +154,18 @@ def test_verified_attestation_needs_verifier_and_input_count_is_bounded() -> Non
     }
     with pytest.raises(ValueError, match="verifier_ref"):
         build_native_artifact_binding(
-            artifact, [_manifest("repo-a/RIGHTS.json")], transformation, [],
+            artifact,
+            [_manifest("repo-a/RIGHTS.json")],
+            transformation,
+            [],
             source_snapshot_identity=None,
         )
 
     with pytest.raises(ValueError, match="64-input bound"):
         build_native_artifact_binding(
-            artifact, [_manifest(f"repo-{index}/RIGHTS.json") for index in range(65)],
-            _transformation(), [], source_snapshot_identity=None,
+            artifact,
+            [_manifest(f"repo-{index}/RIGHTS.json") for index in range(65)],
+            _transformation(),
+            [],
+            source_snapshot_identity=None,
         )

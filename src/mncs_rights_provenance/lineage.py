@@ -21,6 +21,8 @@ from .authority import (
 from .canonical import digest_prefixed
 from .implementation_lineage import (
     EXTENSION_KEY as IMPLEMENTATION_LINEAGE_EXTENSION_KEY,
+)
+from .implementation_lineage import (
     normalize_implementation_lineage,
 )
 from .promotion import (
@@ -155,9 +157,7 @@ class LineageRecord:
                     dict(item) for item in self.artifact_transformations
                 ]
             if self.artifact_binding_refs is not None:
-                value["artifact_binding_refs"] = [
-                    dict(item) for item in self.artifact_binding_refs
-                ]
+                value["artifact_binding_refs"] = [dict(item) for item in self.artifact_binding_refs]
             if self.artifact_lineage_state is not None:
                 value["artifact_lineage_state"] = self.artifact_lineage_state
         if self.unresolved:
@@ -262,16 +262,19 @@ def lineage_record_from_dict(value: Mapping[str, Any]) -> LineageRecord:
     if has_implementation_lineage:
         if schema_version != SCHEMA_VERSION:
             raise ValueError("implementation-lineage extension requires lineage schema v0.4.0")
+        if not isinstance(implementation_lineage, Mapping):
+            raise TypeError("implementation-lineage extension must be an object")
         implementation_lineage = normalize_implementation_lineage(implementation_lineage)
         subject_artifact_refs = subject.get("artifact_refs", [])
         if not isinstance(subject_artifact_refs, list):
             subject_artifact_refs = []
         subject_refs = {
-            item.get("id") for item in subject_artifact_refs
-            if isinstance(item, Mapping)
+            item.get("id") for item in subject_artifact_refs if isinstance(item, Mapping)
         }
         if implementation_lineage["artifact_ref"] not in subject_refs:
-            raise ValueError("implementation-lineage artifact_ref is not present in lineage subject")
+            raise ValueError(
+                "implementation-lineage artifact_ref is not present in lineage subject"
+            )
         extensions[IMPLEMENTATION_LINEAGE_EXTENSION_KEY] = implementation_lineage
     return LineageRecord(
         lineage_id=str(value.get("lineage_id", "")),
@@ -316,11 +319,14 @@ def lineage_record_from_dict(value: Mapping[str, Any]) -> LineageRecord:
         else None,
         schema_version=str(schema_version),
         artifact_relationships=[dict(item) for item in artifact_relationships]
-        if artifact_relationships is not None else None,
+        if artifact_relationships is not None
+        else None,
         artifact_transformations=[dict(item) for item in artifact_transformations]
-        if artifact_transformations is not None else None,
+        if artifact_transformations is not None
+        else None,
         artifact_binding_refs=[dict(item) for item in artifact_binding_refs]
-        if artifact_binding_refs is not None else None,
+        if artifact_binding_refs is not None
+        else None,
         artifact_lineage_state=dict(value["artifact_lineage_state"])
         if isinstance(value.get("artifact_lineage_state"), Mapping)
         else None,
@@ -365,9 +371,7 @@ def lineage_record_from_artifact_binding(
     if not isinstance(binding, Mapping):
         raise TypeError("artifact binding must be an object")
     binding = validate_native_artifact_binding(binding)
-    expected = {
-        "schema_version", "artifact", "rights", "lineage", "legal_conclusion"
-    }
+    expected = {"schema_version", "artifact", "rights", "lineage", "legal_conclusion"}
     if set(binding) != expected or binding.get("schema_version") != (
         "mncs.rights-provenance.native-artifact-binding/0.1.0"
     ):
@@ -377,14 +381,19 @@ def lineage_record_from_artifact_binding(
     artifact = binding.get("artifact")
     rights = binding.get("rights")
     lineage = binding.get("lineage")
-    if not all(isinstance(item, Mapping) for item in (artifact, rights, lineage)):
+    if (
+        not isinstance(artifact, Mapping)
+        or not isinstance(rights, Mapping)
+        or not isinstance(lineage, Mapping)
+    ):
         raise TypeError("artifact binding requires artifact, rights, and lineage objects")
     artifact_identity = artifact.get("identity")
     producer = artifact.get("producer")
     producer_contract = artifact.get("producer_contract")
-    if not all(isinstance(item, str) and item for item in (
-        artifact_identity, producer, producer_contract, lineage_id, binding_reference
-    )):
+    if not all(
+        isinstance(item, str) and item
+        for item in (artifact_identity, producer, producer_contract, lineage_id, binding_reference)
+    ):
         raise ValueError("lineage and artifact binding references must be non-empty strings")
     if len(lineage_id) > 512 or len(binding_reference) > 1024:
         raise ValueError("lineage or artifact binding reference exceeds its bound")
@@ -394,17 +403,19 @@ def lineage_record_from_artifact_binding(
     if rights.get("compatibility") != "unknown":
         raise ValueError("artifact binding compatibility must remain unknown")
     lineage_state = lineage.get("state")
-    if not isinstance(lineage_state, str) or lineage_state not in {"complete", "partial", "unknown"}:
+    if not isinstance(lineage_state, str) or lineage_state not in {
+        "complete",
+        "partial",
+        "unknown",
+    }:
         raise ValueError("artifact binding lineage.state is unsupported")
 
     binding_digest = digest_prefixed(dict(binding))
     extensions: dict[str, Any] = {}
     if implementation_lineage is not None:
-        extensions[IMPLEMENTATION_LINEAGE_EXTENSION_KEY] = (
-            normalize_implementation_lineage(
-                implementation_lineage,
-                expected_artifact_ref=artifact_identity,
-            )
+        extensions[IMPLEMENTATION_LINEAGE_EXTENSION_KEY] = normalize_implementation_lineage(
+            implementation_lineage,
+            expected_artifact_ref=artifact_identity,
         )
     relationships = lineage.get("relationships")
     if not isinstance(relationships, list) or len(relationships) > 128:
@@ -418,7 +429,9 @@ def lineage_record_from_artifact_binding(
             raise ValueError(f"artifact binding relationship {index} has an unsupported relation")
         state = edge.get("evidence_state")
         if not isinstance(state, str) or state not in ARTIFACT_EVIDENCE_STATES:
-            raise ValueError(f"artifact binding relationship {index} has an unsupported evidence state")
+            raise ValueError(
+                f"artifact binding relationship {index} has an unsupported evidence state"
+            )
         evidence = edge.get("evidence")
         if not isinstance(evidence, list) or len(evidence) > 16:
             raise ValueError(f"artifact binding relationship {index} evidence must be bounded")
@@ -458,14 +471,16 @@ def lineage_record_from_artifact_binding(
         },
         artifact_relationships=retained_relationships,
         artifact_transformations=[retained_transformation],
-        artifact_binding_refs=[{
-            "reference": binding_reference,
-            "content_digest": binding_digest,
-            "schema_version": binding["schema_version"],
-            "artifact_identity": artifact_identity,
-            "producer": producer,
-            "producer_contract": producer_contract,
-        }],
+        artifact_binding_refs=[
+            {
+                "reference": binding_reference,
+                "content_digest": binding_digest,
+                "schema_version": binding["schema_version"],
+                "artifact_identity": artifact_identity,
+                "producer": producer,
+                "producer_contract": producer_contract,
+            }
+        ],
         artifact_lineage_state={
             "state": lineage_state,
             "evidence_state": "declared" if lineage_state == "complete" else "inferred",

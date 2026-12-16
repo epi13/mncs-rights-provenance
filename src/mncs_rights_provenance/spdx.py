@@ -20,9 +20,7 @@ from typing import Any
 from .canonical import sha256_hex
 
 _IDSTRING = r"[A-Za-z0-9.-]+"
-_LICENSE_REF_RE = re.compile(
-    rf"^(?:(?i:DocumentRef-){_IDSTRING}:)?(?i:LicenseRef-){_IDSTRING}$"
-)
+_LICENSE_REF_RE = re.compile(rf"^(?:(?i:DocumentRef-){_IDSTRING}:)?(?i:LicenseRef-){_IDSTRING}$")
 _LICENSE_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9.-]*\+?$")
 _EXCEPTION_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9.-]*$")
 _TOKEN_RE = re.compile(
@@ -68,9 +66,15 @@ def is_valid_spdx_expression(expression: str) -> bool:
 
 class _SPDXExpressionParser:
     def __init__(self, expression: str) -> None:
-        if (not isinstance(expression, str) or not expression
-                or len(expression) > 256 or expression.strip() != expression
-                or "\n" in expression or "\r" in expression or "\t" in expression):
+        if (
+            not isinstance(expression, str)
+            or not expression
+            or len(expression) > 256
+            or expression.strip() != expression
+            or "\n" in expression
+            or "\r" in expression
+            or "\t" in expression
+        ):
             raise ValueError("invalid SPDX expression text")
         self.tokens: list[str] = []
         offset = 0
@@ -97,8 +101,10 @@ class _SPDXExpressionParser:
             self.offset += 1
             children.append(self._and())
         values = [value for value, _ in children]
-        return (values[0] if len(values) == 1 else
-                {"operator": "OR", "terms": values}, len(values) == 1 and children[0][1])
+        return (
+            values[0] if len(values) == 1 else {"operator": "OR", "terms": values},
+            len(values) == 1 and children[0][1],
+        )
 
     def _and(self) -> tuple[dict[str, Any], bool]:
         children = [self._with()]
@@ -106,8 +112,10 @@ class _SPDXExpressionParser:
             self.offset += 1
             children.append(self._with())
         values = [value for value, _ in children]
-        return (values[0] if len(values) == 1 else
-                {"operator": "AND", "terms": values}, len(values) == 1 and children[0][1])
+        return (
+            values[0] if len(values) == 1 else {"operator": "AND", "terms": values},
+            len(values) == 1 and children[0][1],
+        )
 
     def _with(self) -> tuple[dict[str, Any], bool]:
         value, simple = self._atom()
@@ -141,8 +149,7 @@ class _SPDXExpressionParser:
         identifier = self.tokens[self.offset]
         if identifier in {"AND", "OR", "WITH", ")"}:
             raise ValueError("missing SPDX license identifier")
-        if not (_LICENSE_REF_RE.fullmatch(identifier)
-                or _LICENSE_ID_RE.fullmatch(identifier)):
+        if not (_LICENSE_REF_RE.fullmatch(identifier) or _LICENSE_ID_RE.fullmatch(identifier)):
             raise ValueError("invalid SPDX license identifier or reference")
         self.offset += 1
         return {"license": identifier}, True
@@ -295,12 +302,16 @@ def import_spdx_sources(spdx_document: Mapping[str, Any]) -> list[dict[str, Any]
         concluded = package.get("licenseConcluded")
         if isinstance(declared, str) and declared:
             license_value = declared
-            confidence = "unknown" if declared in {"NOASSERTION", "NONE"} else "observed-declaration"
+            confidence = (
+                "unknown" if declared in {"NOASSERTION", "NONE"} else "observed-declaration"
+            )
             note = (
                 "Imported from SPDX licenseDeclared; the license identity is evidence, "
                 "not verification, and compatibility remains unresolved."
                 if confidence == "observed-declaration"
-                else "SPDX licenseDeclared is " + declared + "; rights and compatibility remain unknown."
+                else "SPDX licenseDeclared is "
+                + declared
+                + "; rights and compatibility remain unknown."
             )
         elif isinstance(concluded, str) and concluded:
             license_value = concluded
@@ -309,7 +320,9 @@ def import_spdx_sources(spdx_document: Mapping[str, Any]) -> list[dict[str, Any]
                 "Imported from SPDX licenseConcluded; the analyzer conclusion is evidence, "
                 "not verification, and compatibility remains unresolved."
                 if confidence == "analysis"
-                else "SPDX licenseConcluded is " + concluded + "; rights and compatibility remain unknown."
+                else "SPDX licenseConcluded is "
+                + concluded
+                + "; rights and compatibility remain unknown."
             )
         else:
             continue

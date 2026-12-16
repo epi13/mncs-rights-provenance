@@ -26,9 +26,7 @@ def _license_evidence() -> dict[str, object]:
             "schemaVersion": "0.3.0",
             "stableId": evidence_id,
         },
-        "scan_inputs": [
-            {"path": "pyproject.toml", "status": "observed", "sha256": "b" * 64}
-        ],
+        "scan_inputs": [{"path": "pyproject.toml", "status": "observed", "sha256": "b" * 64}],
         "claims": [
             {
                 "claim_type": "license-identification",
@@ -46,9 +44,7 @@ def test_license_scan_is_linked_without_inventing_source_compatibility(tmp_path:
         json.dumps(_license_evidence()), encoding="utf-8"
     )
 
-    manifest = BUILDER.build_rights_manifest(
-        tmp_path, distribution_license="Apache-2.0"
-    )
+    manifest = BUILDER.build_rights_manifest(tmp_path, distribution_license="Apache-2.0")
 
     rights = manifest["rights"]
     assert rights["distribution_license"] == "Apache-2.0"
@@ -81,9 +77,7 @@ def test_license_scan_is_linked_without_inventing_source_compatibility(tmp_path:
 def test_missing_license_scan_keeps_rights_unknown(tmp_path: Path) -> None:
     (tmp_path / "evidence").mkdir()
 
-    manifest = BUILDER.build_rights_manifest(
-        tmp_path, distribution_license="Apache-2.0"
-    )
+    manifest = BUILDER.build_rights_manifest(tmp_path, distribution_license="Apache-2.0")
 
     rights = manifest["rights"]
     assert rights["rights_basis"] == "unknown-needs-review"
@@ -91,18 +85,16 @@ def test_missing_license_scan_keeps_rights_unknown(tmp_path: Path) -> None:
     assert rights["sources"] == []
     assert manifest["provenance"]["process_evidence"] == []
     assert not any(
-        node["id"] == "license-analysis"
-        for node in manifest["provenance"]["graph"]["nodes"]
+        node["id"] == "license-analysis" for node in manifest["provenance"]["graph"]["nodes"]
     )
 
 
 def test_real_forge_record_verifies_as_digest_only_external_evidence(
-    tmp_path: Path, capsys,
+    tmp_path: Path,
+    capsys,
 ) -> None:
     preserved = json.loads(
-        (ROOT / "evidence/rights-e2e-forge-verification-20261022.json").read_text(
-            encoding="utf-8"
-        )
+        (ROOT / "evidence/rights-e2e-forge-verification-20261022.json").read_text(encoding="utf-8")
     )
     forge_record = preserved["forge_evidence"]
     evidence_dir = tmp_path / "evidence"
@@ -151,13 +143,15 @@ def test_real_forge_record_verifies_as_digest_only_external_evidence(
     assert report["legal_conclusion"] == "NOT_MADE"
 
     try:
-        main([
-            "validate",
-            str(manifest_path),
-            "--artifact-file",
-            str(result_path),
-            "--findings-are-not-failures",
-        ])
+        main(
+            [
+                "validate",
+                str(manifest_path),
+                "--artifact-file",
+                str(result_path),
+                "--findings-are-not-failures",
+            ]
+        )
     except SystemExit as exc:
         validation_exit_code = int(exc.code or 0)
     else:  # pragma: no cover - the CLI contract exits with its command result

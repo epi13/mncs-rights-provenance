@@ -19,9 +19,7 @@ def _governance() -> dict:
 
 
 def test_host_governance_validation_matches_native_execution_corpus() -> None:
-    corpus = json.loads(
-        (ROOT / "language/corpora/agent-governance-corpus.json").read_text()
-    )
+    corpus = json.loads((ROOT / "language/corpora/agent-governance-corpus.json").read_text())
 
     assert len(corpus["cases"]) == 33
     for case in corpus["cases"]:
@@ -60,6 +58,4 @@ def test_unknown_policy_value_stays_unavailable_in_agent_context() -> None:
 
     assert context["governance"]["status"] == "unavailable"
     assert context["governance"]["rules"] is None
-    assert "agent-governance-unavailable" in {
-        item["code"] for item in context["diagnostics"]
-    }
+    assert "agent-governance-unavailable" in {item["code"] for item in context["diagnostics"]}

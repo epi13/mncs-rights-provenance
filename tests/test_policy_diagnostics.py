@@ -46,21 +46,27 @@ def _validate_diagnostics(report: dict) -> None:
 
 
 def test_unverified_declaration_retains_external_evidence_as_a_review_diagnostic() -> None:
-    report = _diagnostics([{
-        "kind": "package",
-        "reference": "external:package/1",
-        "license": "MIT",
-        "license_status": "incompatible",
-        "confidence": "heuristic",
-        "evidence": [{
-            "kind": "external-record",
-            "reference": "catalog:package/1",
-            "sha256": "a" * 64,
-        }],
-    }])
+    report = _diagnostics(
+        [
+            {
+                "kind": "package",
+                "reference": "external:package/1",
+                "license": "MIT",
+                "license_status": "incompatible",
+                "confidence": "heuristic",
+                "evidence": [
+                    {
+                        "kind": "external-record",
+                        "reference": "catalog:package/1",
+                        "sha256": "a" * 64,
+                    }
+                ],
+            }
+        ]
+    )
 
-    diagnostic, = report["diagnostics"]
-    source, = diagnostic["source_declarations"]
+    (diagnostic,) = report["diagnostics"]
+    (source,) = diagnostic["source_declarations"]
     assert diagnostic["code"] == "source-license-status-unverified"
     assert diagnostic["gate"] == "unknown_source_license"
     assert diagnostic["severity"] == "review"
@@ -71,51 +77,50 @@ def test_unverified_declaration_retains_external_evidence_as_a_review_diagnostic
     assert "authorized assessment" in diagnostic["remedy"]
     assert diagnostic["legal_conclusion"] == "NOT_MADE"
     assert report["gate_results"]
-    gate_severity = {
-        item["gate"]: item["severity"] for item in report["gate_results"]
-    }
+    gate_severity = {item["gate"]: item["severity"] for item in report["gate_results"]}
     assert gate_severity["no_incompatible_third_party_license"] == "none"
     assert gate_severity["unknown_source_license"] == "review"
     _validate_diagnostics(report)
 
 
 def test_conflicting_status_declarations_are_explained_without_incompatibility_claim() -> None:
-    report = _diagnostics([
-        {
-            "kind": "package",
-            "reference": "external:package/1",
-            "license": "MIT",
-            "license_status": "compatible",
-            "evidence": [{"kind": "external-record", "reference": "catalog:a"}],
-        },
-        {
-            "kind": "package",
-            "reference": "external:package/1",
-            "license": "MIT",
-            "license_status": "incompatible",
-            "evidence": [{"kind": "external-record", "reference": "catalog:b"}],
-        },
-        {
-            "kind": "package",
-            "reference": "external:package/1",
-            "license_status": "unknown",
-        },
-    ])
+    report = _diagnostics(
+        [
+            {
+                "kind": "package",
+                "reference": "external:package/1",
+                "license": "MIT",
+                "license_status": "compatible",
+                "evidence": [{"kind": "external-record", "reference": "catalog:a"}],
+            },
+            {
+                "kind": "package",
+                "reference": "external:package/1",
+                "license": "MIT",
+                "license_status": "incompatible",
+                "evidence": [{"kind": "external-record", "reference": "catalog:b"}],
+            },
+            {
+                "kind": "package",
+                "reference": "external:package/1",
+                "license_status": "unknown",
+            },
+        ]
+    )
 
     by_code = {item["code"]: item for item in report["diagnostics"]}
     conflict = by_code["source-license-declarations-conflict"]
-    group, = conflict["conflicts"]
+    (group,) = conflict["conflicts"]
     assert group["source_reference"] == "external:package/1"
     assert group["declared_statuses"] == ["compatible", "incompatible"]
     assert {item["reference"] for item in group["evidence_references"]} == {
-        "catalog:a", "catalog:b",
+        "catalog:a",
+        "catalog:b",
     }
     assert conflict["evidence_state"] == "declared-unverified"
     assert "does not establish legal incompatibility" in conflict["message"]
     assert conflict["legal_conclusion"] == "NOT_MADE"
-    gate_severity = {
-        item["gate"]: item["severity"] for item in report["gate_results"]
-    }
+    gate_severity = {item["gate"]: item["severity"] for item in report["gate_results"]}
     assert gate_severity["no_incompatible_third_party_license"] == "none"
     assert gate_severity["no_contradictory_license_evidence"] == "review"
     _validate_diagnostics(report)
@@ -136,7 +141,7 @@ def test_diagnostic_evidence_and_output_stay_bounded() -> None:
     ]
     report = _diagnostics(sources)
 
-    diagnostic, = report["diagnostics"]
+    (diagnostic,) = report["diagnostics"]
     assert len(diagnostic["source_declarations"]) == 16
     assert diagnostic["omitted_source_declarations"] == 2
     assert all(len(item["evidence_references"]) <= 8 for item in diagnostic["source_declarations"])
@@ -173,17 +178,21 @@ def test_validate_cli_emits_the_versioned_actionable_source_diagnostic(
             "copyright_status": "third-party-licensed",
             "rights_basis": "third-party-license",
             "third_party_material": "present",
-            "sources": [{
-                "kind": "package",
-                "reference": "external:package/1",
-                "license_status": "incompatible",
-                "license": "MIT",
-                "confidence": "heuristic",
-                "evidence": [{
-                    "kind": "external-record",
-                    "reference": "catalog:package/1",
-                }],
-            }],
+            "sources": [
+                {
+                    "kind": "package",
+                    "reference": "external:package/1",
+                    "license_status": "incompatible",
+                    "license": "MIT",
+                    "confidence": "heuristic",
+                    "evidence": [
+                        {
+                            "kind": "external-record",
+                            "reference": "catalog:package/1",
+                        }
+                    ],
+                }
+            ],
         },
         "review": {
             "technical_validation": "passed",
@@ -199,7 +208,7 @@ def test_validate_cli_emits_the_versioned_actionable_source_diagnostic(
         cli_main(["validate", str(path), "--findings-are-not-failures"])
 
     report = json.loads(capsys.readouterr().out)
-    diagnostic, = report["diagnostics"]
+    (diagnostic,) = report["diagnostics"]
     assert result.value.code == 0
     assert report["structural_valid"] is True
     assert report["outcome"] == "review-required"

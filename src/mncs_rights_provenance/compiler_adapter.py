@@ -17,13 +17,17 @@ from typing import Any
 from .artifact_binding import build_native_artifact_binding
 
 APPLICATION_BUILD_SCHEMA = "mncs.compiler.application-build/11"
-APPLICATION_BUILD_SCHEMAS = frozenset({
-    "mncs.compiler.application-build/4",
-    "mncs.compiler.application-build/7",
-    APPLICATION_BUILD_SCHEMA,
-})
+APPLICATION_BUILD_SCHEMAS = frozenset(
+    {
+        "mncs.compiler.application-build/4",
+        "mncs.compiler.application-build/7",
+        APPLICATION_BUILD_SCHEMA,
+    }
+)
 COMPILER_BINDING_REQUEST_SCHEMA = "mncs.rights-provenance.compiler-build-binding-request/0.2.0"
-LEGACY_COMPILER_BINDING_REQUEST_SCHEMA = "mncs.rights-provenance.compiler-build-binding-request/0.1.0"
+LEGACY_COMPILER_BINDING_REQUEST_SCHEMA = (
+    "mncs.rights-provenance.compiler-build-binding-request/0.1.0"
+)
 _DIGEST_RE = re.compile(r"^sha256:([0-9a-f]{64})$")
 _CLOSURE_RE = re.compile(r"^application-ssa-closure/1:([0-9a-f]{64})$")
 _MAX_SOURCE_FILES = 65
@@ -76,9 +80,7 @@ def _source_file_references(
         source_file = _mapping(raw_file, f"source_snapshot.files[{index}]")
         module = _text(source_file.get("module"), f"source_files[{index}].module", 128)
         source_id = _text(source_file.get("source_id"), f"source_files[{index}].source_id", 256)
-        _, digest_hex = _digest(
-            source_file.get("sha256"), f"source_files[{index}].sha256"
-        )
+        _, digest_hex = _digest(source_file.get("sha256"), f"source_files[{index}].sha256")
         key = (module, source_id)
         if key in seen:
             raise ValueError("Compiler source snapshot contains a duplicate module/source identity")
@@ -141,8 +143,7 @@ def build_compiler_application_artifact_binding(
     if len(lowering_refs) > 64:
         raise ValueError("Compiler artifact has more than 64 lowering references")
     closure_refs = [
-        value for value in lowering_refs
-        if isinstance(value, str) and _CLOSURE_RE.fullmatch(value)
+        value for value in lowering_refs if isinstance(value, str) and _CLOSURE_RE.fullmatch(value)
     ]
     if len(closure_refs) != 1:
         raise ValueError("Compiler application artifact must retain one SSA closure reference")
@@ -205,15 +206,19 @@ def build_compiler_application_artifact_binding(
         store_ref = _text(store_ref, "store_ref", 1024)
         if any(ord(character) < 0x20 for character in store_ref):
             raise ValueError("store_ref must not contain control characters")
-        transformation_evidence.append({
-            "reference": store_ref,
-            "state": "directly-observed",
-        })
+        transformation_evidence.append(
+            {
+                "reference": store_ref,
+                "state": "directly-observed",
+            }
+        )
     if isinstance(selected_ssa_identity, str):
-        transformation_evidence.append({
-            "reference": f"mncs-compiler:selected-ssa/{selected_ssa_identity}",
-            "state": "declared",
-        })
+        transformation_evidence.append(
+            {
+                "reference": f"mncs-compiler:selected-ssa/{selected_ssa_identity}",
+                "state": "declared",
+            }
+        )
     relationships: list[dict[str, Any]] = [
         {
             "from": source_ref,
@@ -240,7 +245,7 @@ def build_compiler_application_artifact_binding(
     binding = build_native_artifact_binding(
         {
             "producer": "mncs-compiler",
-        "producer_contract": response_schema,
+            "producer_contract": response_schema,
             "identity": artifact_identity,
             "content_digest": f"sha256:{artifact_hex}",
         },

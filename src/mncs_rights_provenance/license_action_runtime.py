@@ -44,10 +44,12 @@ _CONDITION_VARIANTS = {
 }
 _RELATION_VARIANTS = {
     "OperationClassMatchesTrigger": (
-        "operation-class-matches-trigger", 0,
+        "operation-class-matches-trigger",
+        0,
     ),
     "OtherTriggerPreservedForReview": (
-        "other-trigger-preserved-for-review", 1,
+        "other-trigger-preserved-for-review",
+        1,
     ),
 }
 _ACTION_TYPE = f"mncs:0.2:finite-type:{MODULE}::RedistributionAction"
@@ -55,9 +57,7 @@ _CONDITION_TYPE = f"mncs:0.2:finite-type:{MODULE}::IndexedCondition"
 _RELATION_TYPE = f"mncs:0.2:finite-type:{MODULE}::ActionRelation"
 
 _CACHE_LOCK = threading.Lock()
-_RESULT_CACHE: dict[
-    tuple[Any, ...], tuple[dict[tuple[str, str], str] | None, str | None]
-] = {}
+_RESULT_CACHE: dict[tuple[Any, ...], tuple[dict[tuple[str, str], str] | None, str | None]] = {}
 
 
 class NativeActionRuntimeError(RuntimeError):
@@ -117,7 +117,11 @@ def _selected_binary() -> tuple[Path, tuple[Any, ...]]:
     if not resolved.is_file() or not os.access(resolved, os.X_OK):
         raise NativeActionRuntimeError("selected MNCS runtime is not an executable file")
     identity = (
-        str(resolved), info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns,
+        str(resolved),
+        info.st_dev,
+        info.st_ino,
+        info.st_size,
+        info.st_mtime_ns,
     )
     return resolved, identity
 
@@ -149,18 +153,20 @@ def _build_cases() -> list[dict[str, Any]]:
     for action_name, action_discriminant in _ACTION_VARIANTS.values():
         action_label = "source" if action_name == "Source" else "binary"
         for condition_name, condition_discriminant in _CONDITION_VARIANTS.values():
-            cases.append({
-                "id": _case_id(action_label, condition_name),
-                "request": {
-                    "schema_version": "0.1",
-                    "target": {"module": MODULE, "function": "action_relation"},
-                    "arguments": [
-                        _finite_value(_ACTION_TYPE, action_name, action_discriminant),
-                        _finite_value(_CONDITION_TYPE, condition_name, condition_discriminant),
-                    ],
-                    "step_budget": 256,
-                },
-            })
+            cases.append(
+                {
+                    "id": _case_id(action_label, condition_name),
+                    "request": {
+                        "schema_version": "0.1",
+                        "target": {"module": MODULE, "function": "action_relation"},
+                        "arguments": [
+                            _finite_value(_ACTION_TYPE, action_name, action_discriminant),
+                            _finite_value(_CONDITION_TYPE, condition_name, condition_discriminant),
+                        ],
+                        "step_budget": 256,
+                    },
+                }
+            )
     return cases
 
 
@@ -174,20 +180,29 @@ def _run_all_relations(binary: Path, source: bytes) -> dict[tuple[str, str], str
         output_dir = root / "output"
         source_path.write_bytes(source)
         corpus_path.write_text(
-            json.dumps({
-                "schema_version": "0.1",
-                "name": "rights-license-action-production-consumer",
-                "cases": cases,
-            }, separators=(",", ":")),
+            json.dumps(
+                {
+                    "schema_version": "0.1",
+                    "name": "rights-license-action-production-consumer",
+                    "cases": cases,
+                },
+                separators=(",", ":"),
+            ),
             encoding="utf-8",
         )
         try:
             process = subprocess.run(
                 [
-                    str(binary), "experiment", "run", str(source_path),
-                    "--backend", "portable-wasm",
-                    "--corpus", str(corpus_path),
-                    "--output-dir", str(output_dir),
+                    str(binary),
+                    "experiment",
+                    "run",
+                    str(source_path),
+                    "--backend",
+                    "portable-wasm",
+                    "--corpus",
+                    str(corpus_path),
+                    "--output-dir",
+                    str(output_dir),
                 ],
                 cwd=root,
                 stdout=subprocess.DEVNULL,
@@ -196,7 +211,9 @@ def _run_all_relations(binary: Path, source: bytes) -> dict[tuple[str, str], str
                 check=False,
             )
         except subprocess.TimeoutExpired:
-            raise NativeActionRuntimeError("native MNCS action execution exceeded its time limit") from None
+            raise NativeActionRuntimeError(
+                "native MNCS action execution exceeded its time limit"
+            ) from None
         except OSError:
             raise NativeActionRuntimeError("native MNCS action execution could not start") from None
         if process.returncode != 0:
@@ -211,13 +228,17 @@ def _run_all_relations(binary: Path, source: bytes) -> dict[tuple[str, str], str
         except NativeActionRuntimeError:
             raise
         except (OSError, UnicodeError, json.JSONDecodeError):
-            raise NativeActionRuntimeError("native MNCS action result is unavailable or malformed") from None
+            raise NativeActionRuntimeError(
+                "native MNCS action result is unavailable or malformed"
+            ) from None
 
     if not isinstance(result, dict) or result.get("status") != "PASS":
         raise NativeActionRuntimeError("native MNCS action corpus did not complete successfully")
     result_cases = result.get("cases")
     if not isinstance(result_cases, list) or len(result_cases) != len(expected_ids):
-        raise NativeActionRuntimeError("native MNCS action corpus returned an incomplete result set")
+        raise NativeActionRuntimeError(
+            "native MNCS action corpus returned an incomplete result set"
+        )
     by_id: dict[str, dict[str, Any]] = {}
     for case in result_cases:
         if not isinstance(case, dict) or not isinstance(case.get("case_id"), str):
@@ -231,24 +252,43 @@ def _run_all_relations(binary: Path, source: bytes) -> dict[tuple[str, str], str
     relations: dict[tuple[str, str], str] = {}
     for action, (action_name, _) in _ACTION_VARIANTS.items():
         for condition_id, (condition_name, _) in _CONDITION_VARIANTS.items():
-            case = by_id[_case_id("source" if action_name == "Source" else "binary", condition_name)]
+            case = by_id[
+                _case_id("source" if action_name == "Source" else "binary", condition_name)
+            ]
             returned = case.get("returned")
-            if case.get("status") != "returned" or not isinstance(returned, list) or len(returned) != 1:
-                raise NativeActionRuntimeError("native MNCS action case did not return one finite value")
+            if (
+                case.get("status") != "returned"
+                or not isinstance(returned, list)
+                or len(returned) != 1
+            ):
+                raise NativeActionRuntimeError(
+                    "native MNCS action case did not return one finite value"
+                )
             value = returned[0]
             finite = value.get("finite") if isinstance(value, dict) else None
             if not isinstance(finite, dict) or finite.get("type_identity") != _RELATION_TYPE:
-                raise NativeActionRuntimeError("native MNCS action case returned the wrong finite type")
+                raise NativeActionRuntimeError(
+                    "native MNCS action case returned the wrong finite type"
+                )
             variant_identity = finite.get("variant_identity")
-            relation_name = next((
-                name for name in _RELATION_VARIANTS
-                if variant_identity == f"mncs:0.2:finite-variant:{MODULE}::ActionRelation::{name}"
-            ), None)
+            relation_name = next(
+                (
+                    name
+                    for name in _RELATION_VARIANTS
+                    if variant_identity
+                    == f"mncs:0.2:finite-variant:{MODULE}::ActionRelation::{name}"
+                ),
+                None,
+            )
             if relation_name is None:
-                raise NativeActionRuntimeError("native MNCS action case returned an unknown relation")
+                raise NativeActionRuntimeError(
+                    "native MNCS action case returned an unknown relation"
+                )
             expected_discriminant = _RELATION_VARIANTS[relation_name][1]
             if finite.get("discriminant") != expected_discriminant:
-                raise NativeActionRuntimeError("native MNCS action relation identity is inconsistent")
+                raise NativeActionRuntimeError(
+                    "native MNCS action relation identity is inconsistent"
+                )
             relations[(action, condition_id)] = _RELATION_VARIANTS[relation_name][0]
     return relations
 

@@ -146,9 +146,7 @@ def evaluate_subjects(
             if isinstance(problem.get(key), int):
                 problem_ids.add(problem[key])
     id_subject = {claim["id"]: claim["subject"] for claim in encoded}
-    flagged_subjects = {
-        id_subject[cid] for cid in conflict_ids | problem_ids if cid in id_subject
-    }
+    flagged_subjects = {id_subject[cid] for cid in conflict_ids | problem_ids if cid in id_subject}
 
     reverse = {code: name for name, code in tables["subject"].items()}
 
@@ -166,9 +164,8 @@ def evaluate_subjects(
         if any(s in ("Revoked", "Expired") for s in statuses):
             verdicts[name] = GATE_BLOCKED
             reasons = [s for s in statuses if s in ("Revoked", "Expired")]
-        elif (
-            any(s in ("Contested", "Unknown", "Superseded") for s in statuses)
-            or (code in flagged_subjects)
+        elif any(s in ("Contested", "Unknown", "Superseded") for s in statuses) or (
+            code in flagged_subjects
         ):
             verdicts[name] = GATE_REVIEW
             reasons = [s for s in statuses if s != "Verified"]
@@ -189,9 +186,7 @@ def evaluate_subjects(
         "subjects": verdicts,
         "detail": detail,
         "problems": problems,
-        "conflicts": [
-            {"a": c["a"], "b": c["b"], "subject": c["subject"]} for c in conflicts
-        ],
+        "conflicts": [{"a": c["a"], "b": c["b"], "subject": c["subject"]} for c in conflicts],
     }
 
 
