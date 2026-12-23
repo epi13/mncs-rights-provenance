@@ -1,4 +1,6 @@
-# Canonical rights and transition governance
+# Legacy scoped governance compatibility
+
+New work uses [exact relations](relations.md). Existing scope semantics are retained only for compatibility.
 
 `language/rights_governance.mncs` is the normative verdict algebra for
 explicit authority grants, accepted responsibilities, scoped coverage, and

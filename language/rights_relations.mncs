@@ -34,3 +34,53 @@ fn response(eligible: Verdict, coordination: Verdict) -> (result: Response) {
         },
     };
 }
+
+enum Phase { Proposed, Accepted, Released, Revoked, Completed }
+
+fn transition(before: Phase, after: Phase) -> (result: Verdict) {
+    return match before {
+        Phase.Proposed => match after {
+            Phase.Proposed => Verdict.Fail,
+            Phase.Accepted => Verdict.Pass,
+            Phase.Released => Verdict.Pass,
+            Phase.Revoked => Verdict.Pass,
+            Phase.Completed => Verdict.Fail,
+        },
+        Phase.Accepted => match after {
+            Phase.Proposed => Verdict.Fail,
+            Phase.Accepted => Verdict.Fail,
+            Phase.Released => Verdict.Pass,
+            Phase.Revoked => Verdict.Pass,
+            Phase.Completed => Verdict.Pass,
+        },
+        Phase.Released => Verdict.Fail,
+        Phase.Revoked => Verdict.Fail,
+        Phase.Completed => Verdict.Fail,
+    };
+}
+
+// Replacement requires continuity, independent acceptance and fresh rights.
+fn continuation(history: Verdict, acceptance: Verdict, rights: Verdict) -> (result: Verdict) {
+    return combine_verdict(history, combine_verdict(acceptance, rights));
+}
+
+fn reconcile(agreement: Verdict, freshness: Verdict, continuity: Verdict) -> (result: Verdict) {
+    return combine_verdict(agreement, combine_verdict(freshness, continuity));
+}
+
+// A new participant starts a distinct commitment on the same contribution.
+fn replacement(before: Phase, after: Phase) -> (result: Verdict) {
+    return match after {
+        Phase.Proposed => match before {
+            Phase.Released => Verdict.Pass,
+            Phase.Revoked => Verdict.Pass,
+            Phase.Proposed => Verdict.Fail,
+            Phase.Accepted => Verdict.Fail,
+            Phase.Completed => Verdict.Fail,
+        },
+        Phase.Accepted => Verdict.Fail,
+        Phase.Released => Verdict.Fail,
+        Phase.Revoked => Verdict.Fail,
+        Phase.Completed => Verdict.Fail,
+    };
+}

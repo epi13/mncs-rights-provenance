@@ -30,7 +30,12 @@ def test_corpus():
         (ROOT / "language/corpora/relations-corpus.json").read_text()
     )
     for fn, args, expected in generator["vectors"]():
-        assert getattr(r, fn)(*map(r.Verdict, args)).value == expected
+        assert (
+            getattr(r, fn)(
+                *map(r.Phase if fn in ("transition", "replacement") else r.Verdict, args)
+            ).value
+            == expected
+        )
     for values in product(r.Verdict, repeat=6):
         assert r.eligibility(*values) == (F if F in values else U if U in values else P)
 

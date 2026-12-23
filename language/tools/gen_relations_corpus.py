@@ -10,8 +10,13 @@ V = ("Pass", "Fail", "Unknown")
 R = ("Proceed", "Observe", "Coordinate", "Decline")
 
 
+S = ("Proposed", "Accepted", "Released", "Revoked", "Completed")
+
+
 def finite(value):
     kind, values = ("Verdict", V) if value in V else ("Response", R)
+    if value in S:
+        kind, values = "Phase", S
     name = f"{MODULE}::{kind}"
     return {
         "finite": {
@@ -23,6 +28,13 @@ def finite(value):
 
 
 def vectors():
+    for a, b in product(S, repeat=2):
+        ok = (a == "Proposed" and b in S[1:4]) or (a == "Accepted" and b in S[2:])
+        yield "transition", (a, b), "Pass" if ok else "Fail"
+        yield "replacement", (a, b), "Pass" if a in S[2:4] and b == "Proposed" else "Fail"
+    for fn in ("continuation", "reconcile"):
+        for args in product(V, repeat=3):
+            yield fn, args, "Fail" if "Fail" in args else "Unknown" if "Unknown" in args else "Pass"
     for a, b in product(V, repeat=2):
         yield "combine_verdict", (a, b), min((a, b), key=("Fail", "Unknown", "Pass").index)
         yield (

@@ -1,4 +1,4 @@
-"""Canonical rights, responsibilities, provenance, and verified transitions.
+"""Legacy rights, responsibilities, provenance, and verified transitions.
 
 This module is the single host mirror of the MNCS-language governance core.
 It composes scoped authority grants, explicit accepted responsibilities,

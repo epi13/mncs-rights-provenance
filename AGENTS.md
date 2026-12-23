@@ -51,7 +51,9 @@ defined once in MNCS-language and mirrored in host code, never the reverse:
   mirrored by `src/mncs_rights_provenance/relations.py` and checked by
   `language/tools/gen_relations_corpus.py`, `language/corpora/relations-corpus.json`,
   and `tests/test_relations.py`. See `docs/relations.md` for the provider contract.
-- `language/rights_governance.mncs` — explicit grant, responsibility,
+  Verified acquisition and replay live in `src/mncs_rights_provenance/continuity.py`
+  with lifecycle regressions in `tests/test_continuity.py`.
+- `language/rights_governance.mncs` — legacy compatibility for explicit grant, responsibility,
   scope-coverage, and verified-transition verdict lattice, mirrored by
   `src/mncs_rights_provenance/governance.py` and pinned by
   `language/tools/gen_governance_corpus.py`,

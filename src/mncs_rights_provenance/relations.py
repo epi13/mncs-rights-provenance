@@ -244,3 +244,39 @@ class Snapshot:
             tuple(findings),
             fresh,
         )
+
+
+class Phase(StrEnum):
+    PROPOSED = "Proposed"
+    ACCEPTED = "Accepted"
+    RELEASED = "Released"
+    REVOKED = "Revoked"
+    COMPLETED = "Completed"
+
+
+def transition(before: Phase, after: Phase) -> Verdict:
+    if type(before) is not Phase or type(after) is not Phase:
+        raise ValueError("invalid phase")
+    if before == Phase.PROPOSED and after in (Phase.ACCEPTED, Phase.RELEASED, Phase.REVOKED):
+        return Verdict.PASS
+    if before == Phase.ACCEPTED and after in (Phase.RELEASED, Phase.REVOKED, Phase.COMPLETED):
+        return Verdict.PASS
+    return Verdict.FAIL
+
+
+def continuation(history: Verdict, acceptance: Verdict, rights: Verdict) -> Verdict:
+    return combine_verdict(history, acceptance, rights)
+
+
+def reconcile(agreement: Verdict, freshness: Verdict, continuity: Verdict) -> Verdict:
+    return combine_verdict(agreement, freshness, continuity)
+
+
+def replacement(before: Phase, after: Phase) -> Verdict:
+    if type(before) is not Phase or type(after) is not Phase:
+        raise ValueError("invalid phase")
+    return (
+        Verdict.PASS
+        if before in (Phase.RELEASED, Phase.REVOKED) and after == Phase.PROPOSED
+        else Verdict.FAIL
+    )

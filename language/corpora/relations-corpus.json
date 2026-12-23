@@ -3,6 +3,4128 @@
  "name": "rights-relations-v1",
  "cases": [
   {
+   "id": "transition-Proposed-Proposed",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "transition"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Proposed",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Proposed",
+       "discriminant": 0
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "replacement-Proposed-Proposed",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "replacement"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Proposed",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Proposed",
+       "discriminant": 0
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "transition-Proposed-Accepted",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "transition"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Proposed",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Accepted",
+       "discriminant": 1
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+      "discriminant": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "replacement-Proposed-Accepted",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "replacement"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Proposed",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Accepted",
+       "discriminant": 1
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "transition-Proposed-Released",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "transition"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Proposed",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Released",
+       "discriminant": 2
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+      "discriminant": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "replacement-Proposed-Released",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "replacement"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Proposed",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Released",
+       "discriminant": 2
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "transition-Proposed-Revoked",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "transition"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Proposed",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Revoked",
+       "discriminant": 3
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+      "discriminant": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "replacement-Proposed-Revoked",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "replacement"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Proposed",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Revoked",
+       "discriminant": 3
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "transition-Proposed-Completed",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "transition"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Proposed",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Completed",
+       "discriminant": 4
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "replacement-Proposed-Completed",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "replacement"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Proposed",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Completed",
+       "discriminant": 4
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "transition-Accepted-Proposed",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "transition"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Accepted",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Proposed",
+       "discriminant": 0
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "replacement-Accepted-Proposed",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "replacement"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Accepted",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Proposed",
+       "discriminant": 0
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "transition-Accepted-Accepted",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "transition"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Accepted",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Accepted",
+       "discriminant": 1
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "replacement-Accepted-Accepted",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "replacement"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Accepted",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Accepted",
+       "discriminant": 1
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "transition-Accepted-Released",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "transition"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Accepted",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Released",
+       "discriminant": 2
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+      "discriminant": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "replacement-Accepted-Released",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "replacement"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Accepted",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Released",
+       "discriminant": 2
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "transition-Accepted-Revoked",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "transition"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Accepted",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Revoked",
+       "discriminant": 3
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+      "discriminant": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "replacement-Accepted-Revoked",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "replacement"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Accepted",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Revoked",
+       "discriminant": 3
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "transition-Accepted-Completed",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "transition"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Accepted",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Completed",
+       "discriminant": 4
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+      "discriminant": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "replacement-Accepted-Completed",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "replacement"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Accepted",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Completed",
+       "discriminant": 4
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "transition-Released-Proposed",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "transition"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Released",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Proposed",
+       "discriminant": 0
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "replacement-Released-Proposed",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "replacement"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Released",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Proposed",
+       "discriminant": 0
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+      "discriminant": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "transition-Released-Accepted",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "transition"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Released",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Accepted",
+       "discriminant": 1
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "replacement-Released-Accepted",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "replacement"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Released",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Accepted",
+       "discriminant": 1
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "transition-Released-Released",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "transition"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Released",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Released",
+       "discriminant": 2
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "replacement-Released-Released",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "replacement"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Released",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Released",
+       "discriminant": 2
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "transition-Released-Revoked",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "transition"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Released",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Revoked",
+       "discriminant": 3
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "replacement-Released-Revoked",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "replacement"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Released",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Revoked",
+       "discriminant": 3
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "transition-Released-Completed",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "transition"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Released",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Completed",
+       "discriminant": 4
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "replacement-Released-Completed",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "replacement"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Released",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Completed",
+       "discriminant": 4
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "transition-Revoked-Proposed",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "transition"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Revoked",
+       "discriminant": 3
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Proposed",
+       "discriminant": 0
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "replacement-Revoked-Proposed",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "replacement"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Revoked",
+       "discriminant": 3
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Proposed",
+       "discriminant": 0
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+      "discriminant": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "transition-Revoked-Accepted",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "transition"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Revoked",
+       "discriminant": 3
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Accepted",
+       "discriminant": 1
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "replacement-Revoked-Accepted",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "replacement"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Revoked",
+       "discriminant": 3
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Accepted",
+       "discriminant": 1
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "transition-Revoked-Released",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "transition"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Revoked",
+       "discriminant": 3
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Released",
+       "discriminant": 2
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "replacement-Revoked-Released",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "replacement"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Revoked",
+       "discriminant": 3
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Released",
+       "discriminant": 2
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "transition-Revoked-Revoked",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "transition"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Revoked",
+       "discriminant": 3
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Revoked",
+       "discriminant": 3
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "replacement-Revoked-Revoked",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "replacement"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Revoked",
+       "discriminant": 3
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Revoked",
+       "discriminant": 3
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "transition-Revoked-Completed",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "transition"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Revoked",
+       "discriminant": 3
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Completed",
+       "discriminant": 4
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "replacement-Revoked-Completed",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "replacement"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Revoked",
+       "discriminant": 3
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Completed",
+       "discriminant": 4
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "transition-Completed-Proposed",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "transition"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Completed",
+       "discriminant": 4
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Proposed",
+       "discriminant": 0
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "replacement-Completed-Proposed",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "replacement"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Completed",
+       "discriminant": 4
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Proposed",
+       "discriminant": 0
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "transition-Completed-Accepted",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "transition"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Completed",
+       "discriminant": 4
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Accepted",
+       "discriminant": 1
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "replacement-Completed-Accepted",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "replacement"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Completed",
+       "discriminant": 4
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Accepted",
+       "discriminant": 1
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "transition-Completed-Released",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "transition"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Completed",
+       "discriminant": 4
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Released",
+       "discriminant": 2
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "replacement-Completed-Released",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "replacement"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Completed",
+       "discriminant": 4
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Released",
+       "discriminant": 2
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "transition-Completed-Revoked",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "transition"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Completed",
+       "discriminant": 4
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Revoked",
+       "discriminant": 3
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "replacement-Completed-Revoked",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "replacement"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Completed",
+       "discriminant": 4
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Revoked",
+       "discriminant": 3
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "transition-Completed-Completed",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "transition"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Completed",
+       "discriminant": 4
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Completed",
+       "discriminant": 4
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "replacement-Completed-Completed",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "replacement"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Completed",
+       "discriminant": 4
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Phase",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Phase::Completed",
+       "discriminant": 4
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "continuation-Pass-Pass-Pass",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "continuation"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+      "discriminant": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "continuation-Pass-Pass-Fail",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "continuation"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "continuation-Pass-Pass-Unknown",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "continuation"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+      "discriminant": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "continuation-Pass-Fail-Pass",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "continuation"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "continuation-Pass-Fail-Fail",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "continuation"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "continuation-Pass-Fail-Unknown",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "continuation"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "continuation-Pass-Unknown-Pass",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "continuation"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+      "discriminant": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "continuation-Pass-Unknown-Fail",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "continuation"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "continuation-Pass-Unknown-Unknown",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "continuation"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+      "discriminant": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "continuation-Fail-Pass-Pass",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "continuation"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "continuation-Fail-Pass-Fail",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "continuation"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "continuation-Fail-Pass-Unknown",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "continuation"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "continuation-Fail-Fail-Pass",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "continuation"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "continuation-Fail-Fail-Fail",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "continuation"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "continuation-Fail-Fail-Unknown",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "continuation"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "continuation-Fail-Unknown-Pass",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "continuation"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "continuation-Fail-Unknown-Fail",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "continuation"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "continuation-Fail-Unknown-Unknown",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "continuation"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "continuation-Unknown-Pass-Pass",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "continuation"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+      "discriminant": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "continuation-Unknown-Pass-Fail",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "continuation"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "continuation-Unknown-Pass-Unknown",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "continuation"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+      "discriminant": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "continuation-Unknown-Fail-Pass",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "continuation"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "continuation-Unknown-Fail-Fail",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "continuation"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "continuation-Unknown-Fail-Unknown",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "continuation"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "continuation-Unknown-Unknown-Pass",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "continuation"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+      "discriminant": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "continuation-Unknown-Unknown-Fail",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "continuation"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "continuation-Unknown-Unknown-Unknown",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "continuation"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+      "discriminant": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "reconcile-Pass-Pass-Pass",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "reconcile"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+      "discriminant": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "reconcile-Pass-Pass-Fail",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "reconcile"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "reconcile-Pass-Pass-Unknown",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "reconcile"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+      "discriminant": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "reconcile-Pass-Fail-Pass",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "reconcile"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "reconcile-Pass-Fail-Fail",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "reconcile"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "reconcile-Pass-Fail-Unknown",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "reconcile"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "reconcile-Pass-Unknown-Pass",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "reconcile"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+      "discriminant": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "reconcile-Pass-Unknown-Fail",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "reconcile"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "reconcile-Pass-Unknown-Unknown",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "reconcile"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+      "discriminant": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "reconcile-Fail-Pass-Pass",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "reconcile"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "reconcile-Fail-Pass-Fail",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "reconcile"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "reconcile-Fail-Pass-Unknown",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "reconcile"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "reconcile-Fail-Fail-Pass",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "reconcile"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "reconcile-Fail-Fail-Fail",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "reconcile"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "reconcile-Fail-Fail-Unknown",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "reconcile"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "reconcile-Fail-Unknown-Pass",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "reconcile"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "reconcile-Fail-Unknown-Fail",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "reconcile"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "reconcile-Fail-Unknown-Unknown",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "reconcile"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "reconcile-Unknown-Pass-Pass",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "reconcile"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+      "discriminant": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "reconcile-Unknown-Pass-Fail",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "reconcile"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "reconcile-Unknown-Pass-Unknown",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "reconcile"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+      "discriminant": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "reconcile-Unknown-Fail-Pass",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "reconcile"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "reconcile-Unknown-Fail-Fail",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "reconcile"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "reconcile-Unknown-Fail-Unknown",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "reconcile"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "reconcile-Unknown-Unknown-Pass",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "reconcile"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+      "discriminant": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "reconcile-Unknown-Unknown-Fail",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "reconcile"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "reconcile-Unknown-Unknown-Unknown",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "reconcile"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+      "discriminant": 2
+     }
+    }
+   ]
+  },
+  {
    "id": "combine_verdict-Pass-Pass",
    "request": {
     "schema_version": "0.1",

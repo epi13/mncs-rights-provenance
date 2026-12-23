@@ -84,3 +84,62 @@ at most 65,536 rows and 32 observations per exact dimension. Construction
 sorts once for deterministic identity. Evaluation performs seven indexed
 lookups per effect. A provider must include conflicting evidence in each
 applicable partition. Reject incomplete partitions or mark them unknown.
+
+## Verified acquisition and distributed freshness
+
+Use `mncs_rights_provenance.continuity.acquire` at the provider boundary.
+The low-level Snapshot constructor remains a pure evaluator for trusted inputs.
+Never deserialize a caller's Acquisition as verification. Supply the policy,
+checkpoint, peer set, clock, age limit, evidence reader and verifier independently
+of the participant. The provider is responsible for obtaining complete observations.
+
+1. Pin a Head for the policy. Supply reports from 1–64 distinct configured peers.
+   Each report binds the peer, head and observation time. Only the checkpoint or
+   its direct successor with matching predecessor and policy qualifies.
+2. Verify each report against its content address and its exact statement.
+   Missing, stale or future reports leave freshness unknown. Forks and rollback
+   fail. Acquisition stops on either result. Reconcile divergent peers externally
+   by replaying agreed successors one generation at a time. No peer wins by rank.
+3. Fetch each evidence blob by SHA-256 reference and verify its bytes against
+   the exact observation statement, including policy, generation, validity,
+   participant, intent, effect, dimension, verdict and optional history tip.
+   Blobs are limited to 1 MiB. The reader must also bound transport reads.
+4. Use Acquisition.evaluate with a separately established current digest.
+   Its validity ends at the earliest report expiry or snapshot expiry.
+   Persist the newly agreed checkpoint atomically against the previous one
+   before relying on it. The library provides no persistence or peer transport.
+
+The built-in pinned_verifier freezes an independently supplied mapping from
+statement SHA-256 to evidence SHA-256. Establish pins from a separate verified
+source. Computing them from the unverified response would defeat this check.
+A provider may instead supply a verifier that authenticates the evidence and
+checks its semantics. Fetch failures propagate and cannot yield eligibility.
+Neither content identity nor a participant label authenticates a speaker.
+
+## Responsibility and contribution continuity
+
+Event.statement binds the participant, intent, effect, time, previous event
+digest, phase and immutable contribution digest. The verifier must establish
+the named participant's acceptance and the applicable basis for closure.
+Event.digest also commits to the evidence reference. replay checks up to
+4,096 linked events against an independently retained expected tip.
+
+A proposal can be accepted, released or revoked. Accepted commitments can
+complete, release or be revoked. Terminal commitments cannot be reopened.
+A different participant can start a new proposal after release or revocation.
+Completion closes this history. Participant disappearance alone changes nothing.
+A replacement preserves the original contribution and attribution. It receives
+no inherited right, acceptance or coordination reservation.
+
+For continuation, acquire observations bound to the accepted history tip.
+Call resume with that acquisition, the full event sequence, current tip,
+current snapshot digest, time, evidence reader and verifier. It returns a
+decision only after replay and independent evaluation of the incoming
+participant. A new contribution or revision requires a separate history.
+
+The native transition, replacement, continuation and reconcile functions
+define the verdicts. Host code obtains observations and validates links.
+Legacy scoped governance is available through the explicit governance module.
+Old package-level names emit a deprecation warning on explicit access and
+are excluded from wildcard imports. Existing legal and licensing records
+retain their original meanings.
