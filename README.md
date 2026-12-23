@@ -16,6 +16,9 @@ Declared capabilities (declarations do not establish execution health):
 Semantic sources and ownership: `.mncs/projections.json`.
 <!-- MNCS:generated:end -->
 
+For new operational decisions, see [exact effect relations](docs/relations.md).
+The older governance interface remains available for existing consumers.
+
 A working rights-and-provenance subsystem for the MNCS ecosystem: machine-native
 provenance evidence, rights manifests, contribution attestations, release-policy
 evaluation, and SPDX interoperability.

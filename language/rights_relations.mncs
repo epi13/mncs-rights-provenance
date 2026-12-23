@@ -1,0 +1,36 @@
+mncs 0.18;
+
+// Exact relation keys are resolved by the provider. Fold all matching
+// observations, then all effects. Missing dimensions start Unknown.
+module mncs.rights.relations.v01;
+
+enum Verdict { Pass, Fail, Unknown }
+enum Response { Proceed, Observe, Coordinate, Decline }
+
+fn combine_verdict(left: Verdict, right: Verdict) -> (result: Verdict) {
+    return match left {
+        Verdict.Pass => right,
+        Verdict.Unknown => match right {
+            Verdict.Pass => Verdict.Unknown,
+            Verdict.Unknown => Verdict.Unknown,
+            Verdict.Fail => Verdict.Fail,
+        },
+        Verdict.Fail => Verdict.Fail,
+    };
+}
+fn eligibility(right: Verdict, constraint: Verdict, responsibility: Verdict, obligation: Verdict, provenance: Verdict, integrity: Verdict) -> (result: Verdict) {
+    return combine_verdict(combine_verdict(right, constraint), combine_verdict(combine_verdict(responsibility, obligation), combine_verdict(provenance, integrity)));
+}
+
+// Coordination can delay work, never supply permission.
+fn response(eligible: Verdict, coordination: Verdict) -> (result: Response) {
+    return match eligible {
+        Verdict.Fail => Response.Decline,
+        Verdict.Unknown => Response.Observe,
+        Verdict.Pass => match coordination {
+            Verdict.Pass => Response.Proceed,
+            Verdict.Unknown => Response.Observe,
+            Verdict.Fail => Response.Coordinate,
+        },
+    };
+}

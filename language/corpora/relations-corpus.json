@@ -1,0 +1,1486 @@
+{
+ "schema_version": "0.1",
+ "name": "rights-relations-v1",
+ "cases": [
+  {
+   "id": "combine_verdict-Pass-Pass",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "combine_verdict"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+      "discriminant": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "response-Pass-Pass",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "response"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Response",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Response::Proceed",
+      "discriminant": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "combine_verdict-Pass-Fail",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "combine_verdict"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "response-Pass-Fail",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "response"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Response",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Response::Coordinate",
+      "discriminant": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "combine_verdict-Pass-Unknown",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "combine_verdict"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+      "discriminant": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "response-Pass-Unknown",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "response"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Response",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Response::Observe",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "combine_verdict-Fail-Pass",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "combine_verdict"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "response-Fail-Pass",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "response"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Response",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Response::Decline",
+      "discriminant": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "combine_verdict-Fail-Fail",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "combine_verdict"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "response-Fail-Fail",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "response"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Response",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Response::Decline",
+      "discriminant": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "combine_verdict-Fail-Unknown",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "combine_verdict"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "response-Fail-Unknown",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "response"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Response",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Response::Decline",
+      "discriminant": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "combine_verdict-Unknown-Pass",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "combine_verdict"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+      "discriminant": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "response-Unknown-Pass",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "response"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Response",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Response::Observe",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "combine_verdict-Unknown-Fail",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "combine_verdict"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "response-Unknown-Fail",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "response"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Response",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Response::Observe",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "combine_verdict-Unknown-Unknown",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "combine_verdict"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+      "discriminant": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "response-Unknown-Unknown",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "response"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Response",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Response::Observe",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "eligibility-Pass-Pass-Pass-Pass-Pass-Pass",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "eligibility"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+      "discriminant": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "eligibility-Fail-Pass-Pass-Pass-Pass-Pass",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "eligibility"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "eligibility-Unknown-Pass-Pass-Pass-Pass-Pass",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "eligibility"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+      "discriminant": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "eligibility-Pass-Fail-Pass-Pass-Pass-Pass",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "eligibility"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "eligibility-Pass-Unknown-Pass-Pass-Pass-Pass",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "eligibility"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+      "discriminant": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "eligibility-Pass-Pass-Fail-Pass-Pass-Pass",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "eligibility"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "eligibility-Pass-Pass-Unknown-Pass-Pass-Pass",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "eligibility"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+      "discriminant": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "eligibility-Pass-Pass-Pass-Fail-Pass-Pass",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "eligibility"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "eligibility-Pass-Pass-Pass-Unknown-Pass-Pass",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "eligibility"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+      "discriminant": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "eligibility-Pass-Pass-Pass-Pass-Fail-Pass",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "eligibility"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "eligibility-Pass-Pass-Pass-Pass-Unknown-Pass",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "eligibility"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+      "discriminant": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "eligibility-Pass-Pass-Pass-Pass-Pass-Fail",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "eligibility"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "eligibility-Pass-Pass-Pass-Pass-Pass-Unknown",
+   "request": {
+    "schema_version": "0.1",
+    "target": {
+     "module": "mncs.rights.relations.v01",
+     "function": "eligibility"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     }
+    ],
+    "step_budget": 4096
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.relations.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.relations.v01::Verdict::Unknown",
+      "discriminant": 2
+     }
+    }
+   ]
+  }
+ ]
+}

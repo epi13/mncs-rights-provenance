@@ -1,0 +1,246 @@
+"""Exact, non-transitive relations over verified provider observations.
+
+Requests cannot supply policy or select required dimensions. A snapshot is a
+trusted input, never a credential. Decisions describe proposed effects only.
+"""
+
+import json
+from collections.abc import Mapping
+from dataclasses import dataclass
+from enum import StrEnum
+from hashlib import sha256
+from types import MappingProxyType
+
+
+class Verdict(StrEnum):
+    PASS = "Pass"
+    FAIL = "Fail"
+    UNKNOWN = "Unknown"
+
+
+class Response(StrEnum):
+    PROCEED = "Proceed"
+    OBSERVE = "Observe"
+    COORDINATE = "Coordinate"
+    DECLINE = "Decline"
+
+
+DIMENSIONS = (
+    "right",
+    "constraint",
+    "responsibility",
+    "obligation",
+    "provenance",
+    "integrity",
+    "coordination",
+)
+
+
+def combine_verdict(*values: Verdict) -> Verdict:
+    if not values or any(type(v) is not Verdict for v in values):
+        raise ValueError("expected one or more verdicts")
+    if Verdict.FAIL in values:
+        return Verdict.FAIL
+    return Verdict.UNKNOWN if Verdict.UNKNOWN in values else Verdict.PASS
+
+
+def eligibility(
+    right: Verdict,
+    constraint: Verdict,
+    responsibility: Verdict,
+    obligation: Verdict,
+    provenance: Verdict,
+    integrity: Verdict,
+) -> Verdict:
+    return combine_verdict(right, constraint, responsibility, obligation, provenance, integrity)
+
+
+def response(eligible: Verdict, coordination: Verdict) -> Response:
+    if type(eligible) is not Verdict or type(coordination) is not Verdict:
+        raise ValueError("invalid verdict")
+    if eligible == Verdict.FAIL:
+        return Response.DECLINE
+    if eligible == Verdict.UNKNOWN or coordination == Verdict.UNKNOWN:
+        return Response.OBSERVE
+    return Response.COORDINATE if coordination == Verdict.FAIL else Response.PROCEED
+
+
+def _ids(*values: str) -> None:
+    for value in values:
+        if (
+            type(value) is not str
+            or not 1 <= len(value) <= 256
+            or not value.isprintable()
+            or value.strip() != value
+            or "*" in value
+        ):
+            raise ValueError("expected bounded exact identifier")
+
+
+def _time(value: int) -> None:
+    if type(value) is not int or not 0 <= value < 2**63:
+        raise ValueError("invalid time or generation")
+
+
+@dataclass(frozen=True, order=True, slots=True)
+class Effect:
+    resource: str
+    revision: str
+    kind: str
+
+    def __post_init__(self) -> None:
+        _ids(self.resource, self.revision, self.kind)
+
+
+@dataclass(frozen=True, slots=True)
+class Request:
+    participant: str
+    intent: str
+    effects: tuple[Effect, ...]
+
+    def __post_init__(self) -> None:
+        _ids(self.participant, self.intent)
+        if (
+            type(self.effects) is not tuple
+            or not 1 <= len(self.effects) <= 64
+            or any(type(e) is not Effect for e in self.effects)
+            or len(set(self.effects)) != len(self.effects)
+        ):
+            raise ValueError("expected 1..64 distinct effects")
+
+
+@dataclass(frozen=True, slots=True)
+class Relation:
+    participant: str
+    intent: str
+    effect: Effect
+    dimension: str
+    verdict: Verdict
+    evidence: str
+
+    def __post_init__(self) -> None:
+        _ids(self.participant, self.intent, self.dimension, self.evidence)
+        if (
+            type(self.effect) is not Effect
+            or self.dimension not in DIMENSIONS
+            or type(self.verdict) is not Verdict
+        ):
+            raise ValueError("invalid relation")
+
+
+@dataclass(frozen=True, slots=True)
+class Finding:
+    effect: Effect
+    dimension: str
+    verdict: Verdict
+    evidence: tuple[str, ...]
+
+
+@dataclass(frozen=True, slots=True)
+class Decision:
+    request: Request
+    snapshot: str
+    observed_at: int
+    eligible: Verdict
+    coordination: Verdict
+    outcome: Response
+    findings: tuple[Finding, ...]
+    freshness: Verdict
+
+
+Key = tuple[str, str, Effect, str]
+
+
+@dataclass(frozen=True, slots=True, init=False)
+class Snapshot:
+    policy: str
+    generation: int
+    start: int
+    end: int
+    digest: str
+    _index: Mapping[Key, Finding]
+
+    def __init__(
+        self, policy: str, generation: int, start: int, end: int, relations: tuple[Relation, ...]
+    ) -> None:
+        _ids(policy)
+        for value in (generation, start, end):
+            _time(value)
+        if start >= end or type(relations) is not tuple or len(relations) > 65536:
+            raise ValueError("invalid snapshot interval or size")
+        groups: dict[Key, list[Relation]] = {}
+        rows = []
+        for r in relations:
+            if type(r) is not Relation:
+                raise ValueError("invalid relation")
+            e = r.effect
+            key = (r.participant, r.intent, e, r.dimension)
+            group = groups.setdefault(key, [])
+            if len(group) >= 32:
+                raise ValueError("too many observations per relation")
+            group.append(r)
+            rows.append(
+                (
+                    r.participant,
+                    r.intent,
+                    e.resource,
+                    e.revision,
+                    e.kind,
+                    r.dimension,
+                    r.verdict.value,
+                    r.evidence,
+                )
+            )
+        index = {
+            k: Finding(
+                k[2],
+                k[3],
+                combine_verdict(*(r.verdict for r in group)),
+                tuple(sorted(r.evidence for r in group)),
+            )
+            for k, group in groups.items()
+        }
+        payload = json.dumps(
+            ["mncs.rights.relations/1", policy, generation, start, end, sorted(rows)],
+            separators=(",", ":"),
+        )
+        object.__setattr__(self, "digest", sha256(payload.encode()).hexdigest())
+        object.__setattr__(self, "_index", MappingProxyType(index))
+        object.__setattr__(self, "policy", policy)
+        object.__setattr__(self, "generation", generation)
+        object.__setattr__(self, "start", start)
+        object.__setattr__(self, "end", end)
+
+    def evaluate(self, request: Request, *, now: int, current_digest: str) -> Decision:
+        """Caller supplies time and independently selected current snapshot digest."""
+        _time(now)
+        _ids(current_digest)
+        if type(request) is not Request:
+            raise ValueError("invalid request")
+        fresh = (
+            Verdict.PASS
+            if self.start <= now < self.end and self.digest == current_digest
+            else Verdict.UNKNOWN
+        )
+        findings = []
+        eligible = fresh
+        coordination = Verdict.PASS
+        for e in sorted(request.effects):
+            checks = []
+            for dim in DIMENSIONS:
+                key = (request.participant, request.intent, e, dim)
+                finding = self._index.get(key, Finding(e, dim, Verdict.UNKNOWN, ()))
+                findings.append(finding)
+                checks.append(finding.verdict)
+            eligible = combine_verdict(eligible, eligibility(*checks[:-1]))
+            coordination = combine_verdict(coordination, checks[-1])
+        return Decision(
+            request,
+            self.digest,
+            now,
+            eligible,
+            coordination,
+            response(eligible, coordination),
+            tuple(findings),
+            fresh,
+        )

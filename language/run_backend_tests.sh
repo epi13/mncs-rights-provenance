@@ -66,10 +66,28 @@ for backend in research-bytecode portable-wasm; do
   if ! run "$ROOT/language/manifest_reference_consistency.mncs" "$backend" "$ROOT/language/corpora/manifest-reference-consistency-corpus.json" "$OUT/$backend-manifest-reference-consistency"; then STATUS=1; fi
   if ! run "$ROOT/language/source_license_status.mncs" "$backend" "$ROOT/language/corpora/source-license-status-corpus.json" "$OUT/$backend-source-license-status"; then STATUS=1; fi
   if ! run "$ROOT/language/rights_governance.mncs" "$backend" "$ROOT/language/corpora/governance-corpus.json" "$OUT/$backend-governance"; then STATUS=1; fi
+  if ! run "$ROOT/language/rights_relations.mncs" "$backend" "$ROOT/language/corpora/relations-corpus.json" "$OUT/$backend-relations"; then STATUS=1; fi
   if [ "$backend" = "research-bytecode" ]; then
     if ! run "$ROOT/language/rights_policy.mncs" "$backend" "$ROOT/language/corpora/gate-severities-corpus.json" "$OUT/$backend"; then STATUS=1; fi
   fi
 done
+
+echo "== cross-backend compare (exact relations)"
+python3 - "$OUT" "$ROOT/language/corpora/relations-corpus.json" <<'PY' || STATUS=1
+import json, sys
+from pathlib import Path
+expected = {c["id"] for c in json.loads(Path(sys.argv[2]).read_text())["cases"]}
+outputs = []
+for backend in ("research-bytecode", "portable-wasm"):
+    cases = json.loads((Path(sys.argv[1]) / (backend + "-relations/result.json")).read_text())["cases"]
+    values = {c["case_id"]: c["returned"] for c in cases}
+    if len(cases) != len(expected) or set(values) != expected or not expected:
+        raise SystemExit("incomplete relations corpus")
+    outputs.append(values)
+if outputs[0] != outputs[1]:
+    raise SystemExit("relations backend disagreement")
+print("   relations agreement", len(expected))
+PY
 
 echo "== cross-backend compare (governance verdicts)"
 python3 - <<PY || STATUS=1

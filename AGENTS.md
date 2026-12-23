@@ -47,6 +47,10 @@ defined once in MNCS-language and mirrored in host code, never the reverse:
   `language/corpora/manifest-reference-consistency-corpus.json`,
   `conformance/manifest-reference-consistency-golden-vectors.json`, and
   `tests/test_manifest_reference_consistency_core.py`.
+- `language/rights_relations.mncs` — exact effect relations and independent coordination,
+  mirrored by `src/mncs_rights_provenance/relations.py` and checked by
+  `language/tools/gen_relations_corpus.py`, `language/corpora/relations-corpus.json`,
+  and `tests/test_relations.py`. See `docs/relations.md` for the provider contract.
 - `language/rights_governance.mncs` — explicit grant, responsibility,
   scope-coverage, and verified-transition verdict lattice, mirrored by
   `src/mncs_rights_provenance/governance.py` and pinned by
