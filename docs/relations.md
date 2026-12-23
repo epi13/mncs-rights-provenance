@@ -143,3 +143,5 @@ Legacy scoped governance is available through the explicit governance module.
 Old package-level names emit a deprecation warning on explicit access and
 are excluded from wildcard imports. Existing legal and licensing records
 retain their original meanings.
+
+See [signed provider deployment](signed-provider.md) for transport, signature verification and durable checkpoints.

@@ -24,8 +24,9 @@ classifiers = [
 dependencies = []
 
 [project.optional-dependencies]
+provider = ["cryptography>=42"]
 schema = ["jsonschema>=4.21"]
-dev = ["jsonschema>=4.21", "pytest>=8", "ruff>=0.6", "mypy>=1.11"]
+dev = ["cryptography>=42", "jsonschema>=4.21", "pytest>=8", "ruff>=0.6", "mypy>=1.11"]
 
 [project.scripts]
 mncs-rp = "mncs_rights_provenance.cli:main"
