@@ -1,0 +1,166 @@
+mncs 0.18;
+
+// MNCS Rights & Provenance - normative explicit-governance core.
+//
+// Single source of truth for the verdict rules over explicit authority
+// grants, accepted responsibilities, scoped coverage, and verified
+// transitions. It is a decision algebra over facts established elsewhere:
+// it never invents a grant, infers responsibility from identity, or turns a
+// missing fact into permission. Fail dominates Unknown dominates Pass.
+//
+// Conceptual boundaries (load-bearing):
+// - Identity is not permission: a grant must name actor, action, scope,
+//   basis, time, and evidence.
+// - Assignment is not acceptance: a responsibility passes only after its
+//   explicit subject accepted it with evidence.
+// - A transition emits a receipt only when every required dimension passes.
+// - Denial, expiry, revocation, and supersession are final for the versioned
+//   decision; callers retain the full record instead of rewriting history.
+
+module mncs.rights.governance.v01;
+
+enum Verdict { Pass, Fail, Unknown }
+
+enum Truth { No, Yes }
+
+enum GrantState { Active, Pending, Expired, Revoked, Superseded, Incomplete }
+
+enum ResponsibilityState { Accepted, Proposed, Declined, Released, Revoked, Expired, Incomplete }
+
+enum ScopeKind { Workspace, Repository, Worktree, Project, Path, Artifact }
+
+fn combine_verdict(left: Verdict, right: Verdict) -> (result: Verdict) {
+    return match left {
+        Verdict.Pass => right,
+        Verdict.Unknown => match right {
+            Verdict.Pass => Verdict.Unknown,
+            Verdict.Unknown => Verdict.Unknown,
+            Verdict.Fail => Verdict.Fail,
+        },
+        Verdict.Fail => Verdict.Fail,
+    };
+}
+
+// Grant verdict. Terminal states and explicit mismatches are Fail (out of
+// scope is not uncertainty); pending, incomplete, or stale evidence is
+// Unknown; only an active matching allow grant passes. An active matching
+// deny is an explicit Fail and always dominates an allow.
+fn grant_verdict(state: GrantState, actor_matches: Truth, scope_matches: Truth, evidence_current: Truth, effect_deny: Truth) -> (result: Verdict) {
+    return match state {
+        GrantState.Revoked => Verdict.Fail,
+        GrantState.Expired => Verdict.Fail,
+        GrantState.Superseded => Verdict.Fail,
+        GrantState.Incomplete => Verdict.Unknown,
+        GrantState.Pending => Verdict.Unknown,
+        GrantState.Active => match actor_matches {
+            Truth.No => Verdict.Fail,
+            Truth.Yes => match scope_matches {
+                Truth.No => Verdict.Fail,
+                Truth.Yes => match evidence_current {
+                    Truth.No => Verdict.Unknown,
+                    Truth.Yes => match effect_deny {
+                        Truth.Yes => Verdict.Fail,
+                        Truth.No => Verdict.Pass,
+                    },
+                },
+            },
+        },
+    };
+}
+
+// Responsibility verdict. Acceptance by anyone other than the explicit
+// subject is incomplete at evaluation time (Unknown, never Pass). Declined,
+// released, revoked, and expired responsibilities are Fail. Only an
+// assigned-and-accepted matching responsibility for the actor and scope
+// passes; unaccepted proposals stay Unknown.
+fn responsibility_verdict(state: ResponsibilityState, actor_matches: Truth, scope_matches: Truth) -> (result: Verdict) {
+    return match state {
+        ResponsibilityState.Declined => Verdict.Fail,
+        ResponsibilityState.Released => Verdict.Fail,
+        ResponsibilityState.Revoked => Verdict.Fail,
+        ResponsibilityState.Expired => Verdict.Fail,
+        ResponsibilityState.Proposed => Verdict.Unknown,
+        ResponsibilityState.Incomplete => Verdict.Unknown,
+        ResponsibilityState.Accepted => match actor_matches {
+            Truth.No => Verdict.Fail,
+            Truth.Yes => match scope_matches {
+                Truth.No => Verdict.Fail,
+                Truth.Yes => Verdict.Pass,
+            },
+        },
+    };
+}
+
+// Scoped coverage by kind and explicit identity match. A workspace grant
+// covers every kind. A grant covers the same kind only when the caller
+// verified the relevant identity; repository covers narrower worktree,
+// project, and path scopes; worktree and project cover path scopes.
+// Unrelated kinds and mismatched identities are Fail, never Unknown.
+fn truth_verdict(value: Truth) -> (result: Verdict) {
+    return match value {
+        Truth.No => Verdict.Fail,
+        Truth.Yes => Verdict.Pass,
+    };
+}
+
+fn scope_level_verdict(grant_kind: ScopeKind, request_kind: ScopeKind, same_identity: Truth) -> (result: Verdict) {
+    return match grant_kind {
+        ScopeKind.Workspace => Verdict.Pass,
+        ScopeKind.Repository => match request_kind {
+            ScopeKind.Workspace => Verdict.Fail,
+            ScopeKind.Repository => truth_verdict(same_identity),
+            ScopeKind.Worktree => truth_verdict(same_identity),
+            ScopeKind.Project => truth_verdict(same_identity),
+            ScopeKind.Path => truth_verdict(same_identity),
+            ScopeKind.Artifact => Verdict.Fail,
+        },
+        ScopeKind.Worktree => match request_kind {
+            ScopeKind.Workspace => Verdict.Fail,
+            ScopeKind.Repository => Verdict.Fail,
+            ScopeKind.Worktree => truth_verdict(same_identity),
+            ScopeKind.Project => Verdict.Fail,
+            ScopeKind.Path => truth_verdict(same_identity),
+            ScopeKind.Artifact => Verdict.Fail,
+        },
+        ScopeKind.Project => match request_kind {
+            ScopeKind.Workspace => Verdict.Fail,
+            ScopeKind.Repository => Verdict.Fail,
+            ScopeKind.Worktree => Verdict.Fail,
+            ScopeKind.Project => truth_verdict(same_identity),
+            ScopeKind.Path => truth_verdict(same_identity),
+            ScopeKind.Artifact => Verdict.Fail,
+        },
+        ScopeKind.Path => match request_kind {
+            ScopeKind.Workspace => Verdict.Fail,
+            ScopeKind.Repository => Verdict.Fail,
+            ScopeKind.Worktree => Verdict.Fail,
+            ScopeKind.Project => Verdict.Fail,
+            ScopeKind.Path => truth_verdict(same_identity),
+            ScopeKind.Artifact => Verdict.Fail,
+        },
+        ScopeKind.Artifact => match request_kind {
+            ScopeKind.Workspace => Verdict.Fail,
+            ScopeKind.Repository => Verdict.Fail,
+            ScopeKind.Worktree => Verdict.Fail,
+            ScopeKind.Project => Verdict.Fail,
+            ScopeKind.Path => Verdict.Fail,
+            ScopeKind.Artifact => truth_verdict(same_identity),
+        },
+    };
+}
+
+// Transition fold. Every dimension must be a known verdict and every
+// required dimension must Pass. Responsibility is required unless an
+// explicit caller policy says otherwise; even then all other dimensions
+// still apply. Pass yields an authorization to emit a receipt, never a
+// historical rewrite.
+fn transition_verdict(authority: Verdict, responsibility: Verdict, provenance: Verdict, state_legal: Verdict, precondition: Verdict, evidence: Verdict, responsibility_required: Truth) -> (result: Verdict) {
+    let combined: Verdict = combine_verdict(authority, provenance);
+    let with_state: Verdict = combine_verdict(combined, state_legal);
+    let with_precondition: Verdict = combine_verdict(with_state, precondition);
+    let with_evidence: Verdict = combine_verdict(with_precondition, evidence);
+    return match responsibility_required {
+        Truth.Yes => combine_verdict(with_evidence, responsibility),
+        Truth.No => with_evidence,
+    };
+}

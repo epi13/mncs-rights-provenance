@@ -47,6 +47,14 @@ defined once in MNCS-language and mirrored in host code, never the reverse:
   `language/corpora/manifest-reference-consistency-corpus.json`,
   `conformance/manifest-reference-consistency-golden-vectors.json`, and
   `tests/test_manifest_reference_consistency_core.py`.
+- `language/rights_governance.mncs` — explicit grant, responsibility,
+  scope-coverage, and verified-transition verdict lattice, mirrored by
+  `src/mncs_rights_provenance/governance.py` and pinned by
+  `language/tools/gen_governance_corpus.py`,
+  `language/corpora/governance-corpus.json`,
+  `conformance/governance-golden-vectors.json`, and
+  `tests/test_governance.py`. It emits no legal conclusion and never infers
+  permission, assignment acceptance, or provenance from identity.
 - `language/rights_agent_governance.mncs` — versioned profile guidance
   vocabulary and supported field/value pairs; it grants no legal rights and
   is pinned against the host context mirror by

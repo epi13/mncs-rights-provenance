@@ -1,0 +1,647 @@
+{
+ "schema_version": "0.1",
+ "source_module": "mncs.rights.governance.v01",
+ "description": "Symbolic contract for the explicit-governance core; executable form in language/corpora/governance-corpus.json.",
+ "cases": [
+  {
+   "case_id": "grant-active-allow-pass",
+   "function": "grant_verdict",
+   "inputs": {
+    "args": [
+     "Active",
+     true,
+     true,
+     true,
+     false
+    ]
+   },
+   "output": "Pass"
+  },
+  {
+   "case_id": "grant-active-deny-fail",
+   "function": "grant_verdict",
+   "inputs": {
+    "args": [
+     "Active",
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "output": "Fail"
+  },
+  {
+   "case_id": "grant-actor-mismatch-fail",
+   "function": "grant_verdict",
+   "inputs": {
+    "args": [
+     "Active",
+     false,
+     true,
+     true,
+     false
+    ]
+   },
+   "output": "Fail"
+  },
+  {
+   "case_id": "grant-scope-mismatch-fail",
+   "function": "grant_verdict",
+   "inputs": {
+    "args": [
+     "Active",
+     true,
+     false,
+     true,
+     false
+    ]
+   },
+   "output": "Fail"
+  },
+  {
+   "case_id": "grant-evidence-missing-unknown",
+   "function": "grant_verdict",
+   "inputs": {
+    "args": [
+     "Active",
+     true,
+     true,
+     false,
+     false
+    ]
+   },
+   "output": "Unknown"
+  },
+  {
+   "case_id": "grant-pending-unknown",
+   "function": "grant_verdict",
+   "inputs": {
+    "args": [
+     "Pending",
+     true,
+     true,
+     true,
+     false
+    ]
+   },
+   "output": "Unknown"
+  },
+  {
+   "case_id": "grant-incomplete-unknown",
+   "function": "grant_verdict",
+   "inputs": {
+    "args": [
+     "Incomplete",
+     true,
+     true,
+     true,
+     false
+    ]
+   },
+   "output": "Unknown"
+  },
+  {
+   "case_id": "grant-revoked-fail",
+   "function": "grant_verdict",
+   "inputs": {
+    "args": [
+     "Revoked",
+     true,
+     true,
+     true,
+     false
+    ]
+   },
+   "output": "Fail"
+  },
+  {
+   "case_id": "grant-expired-fail",
+   "function": "grant_verdict",
+   "inputs": {
+    "args": [
+     "Expired",
+     true,
+     true,
+     true,
+     false
+    ]
+   },
+   "output": "Fail"
+  },
+  {
+   "case_id": "grant-superseded-fail",
+   "function": "grant_verdict",
+   "inputs": {
+    "args": [
+     "Superseded",
+     true,
+     true,
+     true,
+     false
+    ]
+   },
+   "output": "Fail"
+  },
+  {
+   "case_id": "grant-revoked-dominates-mismatch",
+   "function": "grant_verdict",
+   "inputs": {
+    "args": [
+     "Revoked",
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "output": "Fail"
+  },
+  {
+   "case_id": "grant-terminal-dominates-deny",
+   "function": "grant_verdict",
+   "inputs": {
+    "args": [
+     "Revoked",
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "output": "Fail"
+  },
+  {
+   "case_id": "responsibility-accepted-pass",
+   "function": "responsibility_verdict",
+   "inputs": {
+    "args": [
+     "Accepted",
+     true,
+     true
+    ]
+   },
+   "output": "Pass"
+  },
+  {
+   "case_id": "responsibility-actor-mismatch-fail",
+   "function": "responsibility_verdict",
+   "inputs": {
+    "args": [
+     "Accepted",
+     false,
+     true
+    ]
+   },
+   "output": "Fail"
+  },
+  {
+   "case_id": "responsibility-scope-mismatch-fail",
+   "function": "responsibility_verdict",
+   "inputs": {
+    "args": [
+     "Accepted",
+     true,
+     false
+    ]
+   },
+   "output": "Fail"
+  },
+  {
+   "case_id": "responsibility-proposed-unknown",
+   "function": "responsibility_verdict",
+   "inputs": {
+    "args": [
+     "Proposed",
+     true,
+     true
+    ]
+   },
+   "output": "Unknown"
+  },
+  {
+   "case_id": "responsibility-incomplete-unknown",
+   "function": "responsibility_verdict",
+   "inputs": {
+    "args": [
+     "Incomplete",
+     true,
+     true
+    ]
+   },
+   "output": "Unknown"
+  },
+  {
+   "case_id": "responsibility-declined-fail",
+   "function": "responsibility_verdict",
+   "inputs": {
+    "args": [
+     "Declined",
+     true,
+     true
+    ]
+   },
+   "output": "Fail"
+  },
+  {
+   "case_id": "responsibility-released-fail",
+   "function": "responsibility_verdict",
+   "inputs": {
+    "args": [
+     "Released",
+     true,
+     true
+    ]
+   },
+   "output": "Fail"
+  },
+  {
+   "case_id": "responsibility-revoked-fail",
+   "function": "responsibility_verdict",
+   "inputs": {
+    "args": [
+     "Revoked",
+     true,
+     true
+    ]
+   },
+   "output": "Fail"
+  },
+  {
+   "case_id": "responsibility-expired-fail",
+   "function": "responsibility_verdict",
+   "inputs": {
+    "args": [
+     "Expired",
+     true,
+     true
+    ]
+   },
+   "output": "Fail"
+  },
+  {
+   "case_id": "responsibility-revoked-dominates-mismatch",
+   "function": "responsibility_verdict",
+   "inputs": {
+    "args": [
+     "Revoked",
+     false,
+     false
+    ]
+   },
+   "output": "Fail"
+  },
+  {
+   "case_id": "scope-workspace-covers-artifact",
+   "function": "scope_level_verdict",
+   "inputs": {
+    "args": [
+     "Workspace",
+     "Artifact",
+     false
+    ]
+   },
+   "output": "Pass"
+  },
+  {
+   "case_id": "scope-repository-same-pass",
+   "function": "scope_level_verdict",
+   "inputs": {
+    "args": [
+     "Repository",
+     "Repository",
+     true
+    ]
+   },
+   "output": "Pass"
+  },
+  {
+   "case_id": "scope-repository-mismatch-fail",
+   "function": "scope_level_verdict",
+   "inputs": {
+    "args": [
+     "Repository",
+     "Repository",
+     false
+    ]
+   },
+   "output": "Fail"
+  },
+  {
+   "case_id": "scope-repository-covers-path",
+   "function": "scope_level_verdict",
+   "inputs": {
+    "args": [
+     "Repository",
+     "Path",
+     true
+    ]
+   },
+   "output": "Pass"
+  },
+  {
+   "case_id": "scope-repository-covers-worktree",
+   "function": "scope_level_verdict",
+   "inputs": {
+    "args": [
+     "Repository",
+     "Worktree",
+     true
+    ]
+   },
+   "output": "Pass"
+  },
+  {
+   "case_id": "scope-repository-covers-project",
+   "function": "scope_level_verdict",
+   "inputs": {
+    "args": [
+     "Repository",
+     "Project",
+     true
+    ]
+   },
+   "output": "Pass"
+  },
+  {
+   "case_id": "scope-worktree-covers-path",
+   "function": "scope_level_verdict",
+   "inputs": {
+    "args": [
+     "Worktree",
+     "Path",
+     true
+    ]
+   },
+   "output": "Pass"
+  },
+  {
+   "case_id": "scope-worktree-does-not-cover-repository",
+   "function": "scope_level_verdict",
+   "inputs": {
+    "args": [
+     "Worktree",
+     "Repository",
+     true
+    ]
+   },
+   "output": "Fail"
+  },
+  {
+   "case_id": "scope-project-covers-path",
+   "function": "scope_level_verdict",
+   "inputs": {
+    "args": [
+     "Project",
+     "Path",
+     true
+    ]
+   },
+   "output": "Pass"
+  },
+  {
+   "case_id": "scope-project-does-not-cover-worktree",
+   "function": "scope_level_verdict",
+   "inputs": {
+    "args": [
+     "Project",
+     "Worktree",
+     true
+    ]
+   },
+   "output": "Fail"
+  },
+  {
+   "case_id": "scope-path-same-pass",
+   "function": "scope_level_verdict",
+   "inputs": {
+    "args": [
+     "Path",
+     "Path",
+     true
+    ]
+   },
+   "output": "Pass"
+  },
+  {
+   "case_id": "scope-path-mismatch-fail",
+   "function": "scope_level_verdict",
+   "inputs": {
+    "args": [
+     "Path",
+     "Path",
+     false
+    ]
+   },
+   "output": "Fail"
+  },
+  {
+   "case_id": "scope-path-does-not-cover-repository",
+   "function": "scope_level_verdict",
+   "inputs": {
+    "args": [
+     "Path",
+     "Repository",
+     true
+    ]
+   },
+   "output": "Fail"
+  },
+  {
+   "case_id": "scope-artifact-same-pass",
+   "function": "scope_level_verdict",
+   "inputs": {
+    "args": [
+     "Artifact",
+     "Artifact",
+     true
+    ]
+   },
+   "output": "Pass"
+  },
+  {
+   "case_id": "scope-artifact-mismatch-fail",
+   "function": "scope_level_verdict",
+   "inputs": {
+    "args": [
+     "Artifact",
+     "Artifact",
+     false
+    ]
+   },
+   "output": "Fail"
+  },
+  {
+   "case_id": "scope-artifact-does-not-cover-path",
+   "function": "scope_level_verdict",
+   "inputs": {
+    "args": [
+     "Artifact",
+     "Path",
+     true
+    ]
+   },
+   "output": "Fail"
+  },
+  {
+   "case_id": "transition-all-pass",
+   "function": "transition_verdict",
+   "inputs": {
+    "args": [
+     "Pass",
+     "Pass",
+     "Pass",
+     "Pass",
+     "Pass",
+     "Pass",
+     true
+    ]
+   },
+   "output": "Pass"
+  },
+  {
+   "case_id": "transition-authority-fail",
+   "function": "transition_verdict",
+   "inputs": {
+    "args": [
+     "Fail",
+     "Pass",
+     "Pass",
+     "Pass",
+     "Pass",
+     "Pass",
+     true
+    ]
+   },
+   "output": "Fail"
+  },
+  {
+   "case_id": "transition-responsibility-fail",
+   "function": "transition_verdict",
+   "inputs": {
+    "args": [
+     "Pass",
+     "Fail",
+     "Pass",
+     "Pass",
+     "Pass",
+     "Pass",
+     true
+    ]
+   },
+   "output": "Fail"
+  },
+  {
+   "case_id": "transition-provenance-unknown",
+   "function": "transition_verdict",
+   "inputs": {
+    "args": [
+     "Pass",
+     "Pass",
+     "Unknown",
+     "Pass",
+     "Pass",
+     "Pass",
+     true
+    ]
+   },
+   "output": "Unknown"
+  },
+  {
+   "case_id": "transition-state-fail",
+   "function": "transition_verdict",
+   "inputs": {
+    "args": [
+     "Pass",
+     "Pass",
+     "Pass",
+     "Fail",
+     "Pass",
+     "Pass",
+     true
+    ]
+   },
+   "output": "Fail"
+  },
+  {
+   "case_id": "transition-precondition-unknown",
+   "function": "transition_verdict",
+   "inputs": {
+    "args": [
+     "Pass",
+     "Pass",
+     "Pass",
+     "Pass",
+     "Unknown",
+     "Pass",
+     true
+    ]
+   },
+   "output": "Unknown"
+  },
+  {
+   "case_id": "transition-evidence-fail",
+   "function": "transition_verdict",
+   "inputs": {
+    "args": [
+     "Pass",
+     "Pass",
+     "Pass",
+     "Pass",
+     "Pass",
+     "Fail",
+     true
+    ]
+   },
+   "output": "Fail"
+  },
+  {
+   "case_id": "transition-fail-beats-unknown",
+   "function": "transition_verdict",
+   "inputs": {
+    "args": [
+     "Unknown",
+     "Pass",
+     "Pass",
+     "Fail",
+     "Pass",
+     "Pass",
+     true
+    ]
+   },
+   "output": "Fail"
+  },
+  {
+   "case_id": "transition-responsibility-ignored-when-not-required",
+   "function": "transition_verdict",
+   "inputs": {
+    "args": [
+     "Pass",
+     "Fail",
+     "Pass",
+     "Pass",
+     "Pass",
+     "Pass",
+     false
+    ]
+   },
+   "output": "Pass"
+  },
+  {
+   "case_id": "transition-unknown-remains-when-not-required",
+   "function": "transition_verdict",
+   "inputs": {
+    "args": [
+     "Pass",
+     "Fail",
+     "Unknown",
+     "Pass",
+     "Pass",
+     "Pass",
+     false
+    ]
+   },
+   "output": "Unknown"
+  }
+ ]
+}
