@@ -1,0 +1,517 @@
+{
+  "schema_version": "mncs.rights-provenance.phase1-operational-scenarios/1",
+  "normative_core": "mncs.rights.relations.v01",
+  "purpose": "Machine-readable regression specification binding 11 ecosystem operational scenarios and 6 MNCS-Alpine non-Git/OS scenarios to exact-effect relational evaluation semantics.",
+  "scenarios": [
+    {
+      "id": "campaign-continuation",
+      "category": "ecosystem",
+      "description": "Incoming participant resumes an existing campaign contribution with fresh verified history, independent rights, and independent acceptance.",
+      "participant": "agent:session-b",
+      "intent": "continue-campaign-cmp-01",
+      "effects": [
+        {
+          "resource": "repo:mncs-rights-provenance:worktree:wt-01",
+          "revision": "git:90642b2",
+          "kind": "transform"
+        }
+      ],
+      "dimensions": {
+        "right": "Pass",
+        "constraint": "Pass",
+        "responsibility": "Pass",
+        "obligation": "Pass",
+        "provenance": "Pass",
+        "integrity": "Pass",
+        "coordination": "Pass"
+      },
+      "snapshot_fresh": true,
+      "expected_outcome": "Proceed",
+      "expected_eligibility": "Pass",
+      "invariants": [
+        "prior contribution provenance is preserved without granting inherited rights to the incoming participant",
+        "freshness and exact resource revision are bound at evaluation time"
+      ]
+    },
+    {
+      "id": "principal-succession-missing-acceptance",
+      "category": "ecosystem",
+      "description": "Replacement participant has rights and verified prior history, but has not yet recorded independent responsibility acceptance.",
+      "participant": "agent:successor-02",
+      "intent": "succeed-released-commitment",
+      "effects": [
+        {
+          "resource": "repo:mncs-rights-provenance:worktree:wt-01",
+          "revision": "git:90642b2",
+          "kind": "transform"
+        }
+      ],
+      "dimensions": {
+        "right": "Pass",
+        "constraint": "Pass",
+        "responsibility": "Unknown",
+        "obligation": "Pass",
+        "provenance": "Pass",
+        "integrity": "Pass",
+        "coordination": "Pass"
+      },
+      "snapshot_fresh": true,
+      "expected_outcome": "Observe",
+      "expected_eligibility": "Unknown",
+      "invariants": [
+        "replacement receives no inherited responsibility acceptance from the departed participant",
+        "uncertainty in responsibility prevents Proceed without fabricating Decline"
+      ]
+    },
+    {
+      "id": "abandoned-claim-coordination-conflict",
+      "category": "ecosystem",
+      "description": "Eligible participant attempts to mutate a shared checkout still held by an unretired or overlapping coordination reservation.",
+      "participant": "agent:session-c",
+      "intent": "reconcile-shared-main",
+      "effects": [
+        {
+          "resource": "repo:mncs-compiler:checkout:d1dd9f1594fb5962",
+          "revision": "git:b33b101",
+          "kind": "write"
+        }
+      ],
+      "dimensions": {
+        "right": "Pass",
+        "constraint": "Pass",
+        "responsibility": "Pass",
+        "obligation": "Pass",
+        "provenance": "Pass",
+        "integrity": "Pass",
+        "coordination": "Fail"
+      },
+      "snapshot_fresh": true,
+      "expected_outcome": "Coordinate",
+      "expected_eligibility": "Pass",
+      "invariants": [
+        "coordination failure delays work without revoking or denying participant rights",
+        "eligibility remains Pass while response is Coordinate"
+      ]
+    },
+    {
+      "id": "concurrent-isolated-worktrees",
+      "category": "ecosystem",
+      "description": "Two concurrent participants operate on distinct linked worktrees of the same repository with independent exact resource keys.",
+      "participant": "agent:rp-phase1-audit",
+      "intent": "audit-isolated-worktree",
+      "effects": [
+        {
+          "resource": "repo:mncs-rights-provenance:worktree:rp-phase1-audit-20261224",
+          "revision": "git:90642b2",
+          "kind": "write"
+        }
+      ],
+      "dimensions": {
+        "right": "Pass",
+        "constraint": "Pass",
+        "responsibility": "Pass",
+        "obligation": "Pass",
+        "provenance": "Pass",
+        "integrity": "Pass",
+        "coordination": "Pass"
+      },
+      "snapshot_fresh": true,
+      "expected_outcome": "Proceed",
+      "expected_eligibility": "Pass",
+      "invariants": [
+        "isolated worktrees do not require repository-wide exclusive locks",
+        "exact checkout identity prevents false contention with unrelated checkouts"
+      ]
+    },
+    {
+      "id": "checkout-eligibility-dirty-unattributed",
+      "category": "ecosystem",
+      "description": "Participant targets a shared checkout whose working tree fails state integrity due to unattributed dirty modifications.",
+      "participant": "agent:session-d",
+      "intent": "apply-remediation",
+      "effects": [
+        {
+          "resource": "repo:mncs-doctor:checkout:main",
+          "revision": "git:dirty-unattributed",
+          "kind": "write"
+        }
+      ],
+      "dimensions": {
+        "right": "Pass",
+        "constraint": "Pass",
+        "responsibility": "Pass",
+        "obligation": "Pass",
+        "provenance": "Pass",
+        "integrity": "Fail",
+        "coordination": "Pass"
+      },
+      "snapshot_fresh": true,
+      "expected_outcome": "Decline",
+      "expected_eligibility": "Fail",
+      "invariants": [
+        "integrity failure declines execution even when coordination is Pass",
+        "dirty working tree risk is captured intrinsically in integrity rather than procedural basis strings"
+      ]
+    },
+    {
+      "id": "resource-ownership-without-right",
+      "category": "ecosystem",
+      "description": "Participant targets a protected repository outside its authorized right scope despite clean coordination state.",
+      "participant": "agent:rp-phase1-audit",
+      "intent": "mutate-protected-repo",
+      "effects": [
+        {
+          "resource": "repo:mncs-language:checkout:main",
+          "revision": "git:6fc0a13",
+          "kind": "write"
+        }
+      ],
+      "dimensions": {
+        "right": "Fail",
+        "constraint": "Pass",
+        "responsibility": "Pass",
+        "obligation": "Pass",
+        "provenance": "Pass",
+        "integrity": "Pass",
+        "coordination": "Pass"
+      },
+      "snapshot_fresh": true,
+      "expected_outcome": "Decline",
+      "expected_eligibility": "Fail",
+      "invariants": [
+        "coordination readiness can never supply missing right",
+        "protected resource boundaries fail closed to Decline"
+      ]
+    },
+    {
+      "id": "artifact-lineage-unverified",
+      "category": "ecosystem",
+      "description": "Release candidate lacks verified contribution/derivation lineage evidence.",
+      "participant": "service:mncs-forge",
+      "intent": "select-release-candidate",
+      "effects": [
+        {
+          "resource": "artifact:cand-20261224",
+          "revision": "sha256:aaaabbbb",
+          "kind": "promote"
+        }
+      ],
+      "dimensions": {
+        "right": "Pass",
+        "constraint": "Pass",
+        "responsibility": "Pass",
+        "obligation": "Pass",
+        "provenance": "Unknown",
+        "integrity": "Pass",
+        "coordination": "Pass"
+      },
+      "snapshot_fresh": true,
+      "expected_outcome": "Observe",
+      "expected_eligibility": "Unknown",
+      "invariants": [
+        "missing provenance evidence stays explicitly Unknown (Observe)",
+        "uncertainty is never promoted to Pass"
+      ]
+    },
+    {
+      "id": "worker-delegation-independent-evaluation",
+      "category": "ecosystem",
+      "description": "Delegated Fabric worker is evaluated independently on its own rights, constraints, and obligations rather than inheriting the delegator's session.",
+      "participant": "worker:fabric-worker-03",
+      "intent": "execute-verification-job",
+      "effects": [
+        {
+          "resource": "job:verify-rp-corpus",
+          "revision": "sha256:11223344",
+          "kind": "execute"
+        }
+      ],
+      "dimensions": {
+        "right": "Pass",
+        "constraint": "Pass",
+        "responsibility": "Pass",
+        "obligation": "Pass",
+        "provenance": "Pass",
+        "integrity": "Pass",
+        "coordination": "Pass"
+      },
+      "snapshot_fresh": true,
+      "expected_outcome": "Proceed",
+      "expected_eligibility": "Pass",
+      "invariants": [
+        "delegation does not require a repository-wide claim when executing on an immutable job revision",
+        "worker authority is evaluated on the worker principal, not inherited from caller identity"
+      ]
+    },
+    {
+      "id": "capability-discovery-missing-binding-evidence",
+      "category": "ecosystem",
+      "description": "Provider capability declaration exists, but live execution health and native action classification are unverified (e.g., PATH mncs binary collision).",
+      "participant": "agent:rp-phase1-audit",
+      "intent": "classify-license-actions",
+      "effects": [
+        {
+          "resource": "capability:mncs-rights-provenance:license-actions",
+          "revision": "sha256:463feb47",
+          "kind": "execute"
+        }
+      ],
+      "dimensions": {
+        "right": "Pass",
+        "constraint": "Pass",
+        "responsibility": "Pass",
+        "obligation": "Unknown",
+        "provenance": "Pass",
+        "integrity": "Unknown",
+        "coordination": "Pass"
+      },
+      "snapshot_fresh": true,
+      "expected_outcome": "Observe",
+      "expected_eligibility": "Unknown",
+      "invariants": [
+        "declared capability presence does not establish execution health or native provenance",
+        "unverified native runtime degrades honestly to Observe"
+      ]
+    },
+    {
+      "id": "crash-recovery-stale-process-no-implicit-release",
+      "category": "ecosystem",
+      "description": "Original process crashed (e.g., EMFILE FD exhaustion); coordination remains Unknown until explicit replay or release is observed.",
+      "participant": "agent:replacement-pid-447978",
+      "intent": "recover-session-ses-f4f8",
+      "effects": [
+        {
+          "resource": "session:ses_f4f800e6cefd6628",
+          "revision": "evt:seq-42",
+          "kind": "resume"
+        }
+      ],
+      "dimensions": {
+        "right": "Pass",
+        "constraint": "Pass",
+        "responsibility": "Pass",
+        "obligation": "Pass",
+        "provenance": "Pass",
+        "integrity": "Pass",
+        "coordination": "Unknown"
+      },
+      "snapshot_fresh": true,
+      "expected_outcome": "Observe",
+      "expected_eligibility": "Pass",
+      "invariants": [
+        "participant disappearance alone does not release a commitment",
+        "eligible work with uncertain coordination returns Observe rather than Proceed"
+      ]
+    },
+    {
+      "id": "dependency-invalidation-stale-snapshot",
+      "category": "ecosystem",
+      "description": "All seven dimensions passed in a prior snapshot, but the current policy/dependency digest has advanced.",
+      "participant": "agent:session-e",
+      "intent": "publish-projected-doc",
+      "effects": [
+        {
+          "resource": "repo:mncs-rights-provenance:doc:README.md",
+          "revision": "sha256:562d4b13",
+          "kind": "write"
+        }
+      ],
+      "dimensions": {
+        "right": "Pass",
+        "constraint": "Pass",
+        "responsibility": "Pass",
+        "obligation": "Pass",
+        "provenance": "Pass",
+        "integrity": "Pass",
+        "coordination": "Pass"
+      },
+      "snapshot_fresh": false,
+      "expected_outcome": "Observe",
+      "expected_eligibility": "Unknown",
+      "invariants": [
+        "a stale snapshot degrades eligibility to Unknown and can never produce Proceed even when all historical observations passed",
+        "historical passing findings remain visible for replay and diagnosis"
+      ]
+    },
+    {
+      "id": "alpine-offline-boot-verification",
+      "category": "mncs-alpine",
+      "description": "Early Alpine guest boot before NTP/network verifies local signed boot manifest against pinned local checkpoint; peer freshness is Unknown.",
+      "participant": "machine:mx-20261220-2",
+      "intent": "boot-verify-local-root",
+      "effects": [
+        {
+          "resource": "image:qcow2:mx-20261220-2",
+          "revision": "sha256:6ecd0493",
+          "kind": "boot"
+        }
+      ],
+      "dimensions": {
+        "right": "Pass",
+        "constraint": "Pass",
+        "responsibility": "Pass",
+        "obligation": "Pass",
+        "provenance": "Pass",
+        "integrity": "Pass",
+        "coordination": "Pass"
+      },
+      "snapshot_fresh": true,
+      "expected_outcome": "Proceed",
+      "expected_eligibility": "Pass",
+      "invariants": [
+        "non-Git OS boot participants are representable as opaque participant/resource keys",
+        "Phase III/IV must support monotonic/local-root-pinned freshness when wall-clock NTP and online peers are unavailable"
+      ]
+    },
+    {
+      "id": "alpine-unapproved-artifact-transfer",
+      "category": "mncs-alpine",
+      "description": "Transfer of a Platform Python file into Alpine guest mx-20261220-1 when approval covered only the Stdlib archive (observed in mncs-alpine evidence 2026-12-20).",
+      "participant": "host:worker-03",
+      "intent": "transfer-platform-clock-provider",
+      "effects": [
+        {
+          "resource": "guest:mx-20261220-1:path:/opt/mncs/clock_observe.py",
+          "revision": "sha256:clock-provider-6121b",
+          "kind": "install"
+        }
+      ],
+      "dimensions": {
+        "right": "Fail",
+        "constraint": "Fail",
+        "responsibility": "Pass",
+        "obligation": "Pass",
+        "provenance": "Pass",
+        "integrity": "Pass",
+        "coordination": "Pass"
+      },
+      "snapshot_fresh": true,
+      "expected_outcome": "Decline",
+      "expected_eligibility": "Fail",
+      "invariants": [
+        "approval for one artifact (stdlib archive) never grants implicit right to transfer another artifact",
+        "exact-effect evaluation blocks scope creep without requiring ad-hoc prose rules"
+      ]
+    },
+    {
+      "id": "alpine-daemon-service-authority",
+      "category": "mncs-alpine",
+      "description": "Long-running resident MNCS service (mncs-service) performing an authorized read query on a pinned Store generation.",
+      "participant": "service:resident-query-svc:epoch-4",
+      "intent": "serve-store-index-query",
+      "effects": [
+        {
+          "resource": "store:canonical:generation",
+          "revision": "gen:171228",
+          "kind": "read"
+        }
+      ],
+      "dimensions": {
+        "right": "Pass",
+        "constraint": "Pass",
+        "responsibility": "Pass",
+        "obligation": "Pass",
+        "provenance": "Pass",
+        "integrity": "Pass",
+        "coordination": "Pass"
+      },
+      "snapshot_fresh": true,
+      "expected_outcome": "Proceed",
+      "expected_eligibility": "Pass",
+      "invariants": [
+        "daemons operate without AI-agent sessions or Git repositories",
+        "service epoch is bound into participant identity to prevent stale-instance aliasing"
+      ]
+    },
+    {
+      "id": "alpine-init-process-succession",
+      "category": "mncs-alpine",
+      "description": "OpenRC restarts a crashed daemon with a new (PID, start_marker); prior instance's coordination reservation is released before successor proceeds.",
+      "participant": "process:pid-9012:start-43659001",
+      "intent": "openrc-restart-platform-observer",
+      "effects": [
+        {
+          "resource": "service:mncs-platform-observer",
+          "revision": "epoch:5",
+          "kind": "supervise"
+        }
+      ],
+      "dimensions": {
+        "right": "Pass",
+        "constraint": "Pass",
+        "responsibility": "Pass",
+        "obligation": "Pass",
+        "provenance": "Pass",
+        "integrity": "Pass",
+        "coordination": "Pass"
+      },
+      "snapshot_fresh": true,
+      "expected_outcome": "Proceed",
+      "expected_eligibility": "Pass",
+      "invariants": [
+        "(PID, start_marker) prevents PID-reuse aliasing across restarts",
+        "process succession works deterministically without interactive agent handoff"
+      ]
+    },
+    {
+      "id": "alpine-device-hardware-access",
+      "category": "mncs-alpine",
+      "description": "Unapproved destructive block-device write (/dev/vda) during Alpine install without explicit operator constraint satisfaction.",
+      "participant": "process:alpine-installer",
+      "intent": "format-block-device",
+      "effects": [
+        {
+          "resource": "device:/dev/vda",
+          "revision": "wwn:virtio-disk-0",
+          "kind": "format"
+        }
+      ],
+      "dimensions": {
+        "right": "Pass",
+        "constraint": "Fail",
+        "responsibility": "Pass",
+        "obligation": "Pass",
+        "provenance": "Pass",
+        "integrity": "Pass",
+        "coordination": "Pass"
+      },
+      "snapshot_fresh": true,
+      "expected_outcome": "Decline",
+      "expected_eligibility": "Fail",
+      "invariants": [
+        "destructive hardware/device effects require explicit constraint/consent satisfaction",
+        "non-Git device resources fit directly into Effect(resource, revision, kind)"
+      ]
+    },
+    {
+      "id": "alpine-cross-host-substrate-misattribution",
+      "category": "mncs-alpine",
+      "description": "Host Fedora execution evidence is presented as native Alpine musl guest execution; provenance dimension fails.",
+      "participant": "worker:worker-03",
+      "intent": "attest-alpine-musl-native-run",
+      "effects": [
+        {
+          "resource": "binary:mncs-musl-x86_64",
+          "revision": "sha256:musl-bin-01",
+          "kind": "attest"
+        }
+      ],
+      "dimensions": {
+        "right": "Pass",
+        "constraint": "Pass",
+        "responsibility": "Pass",
+        "obligation": "Pass",
+        "provenance": "Fail",
+        "integrity": "Pass",
+        "coordination": "Pass"
+      },
+      "snapshot_fresh": true,
+      "expected_outcome": "Decline",
+      "expected_eligibility": "Fail",
+      "invariants": [
+        "host Fedora evidence cannot be misattributed as Alpine guest execution",
+        "provenance failure declines attestation regardless of worker rights"
+      ]
+    }
+  ]
+}

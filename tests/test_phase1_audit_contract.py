@@ -1,0 +1,146 @@
+"""Regression contract for Rights & Provenance Phase I relational audit deliverables."""
+
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+from mncs_rights_provenance.relations import (
+    DIMENSIONS,
+    Effect,
+    Relation,
+    Request,
+    Snapshot,
+    Verdict,
+)
+
+REPO = Path(__file__).resolve().parents[1]
+AUDIT_DOC = REPO / "docs" / "phase-1-relational-responsibility-audit.md"
+ROADMAP_DOC = REPO / "docs" / "relational-architecture-roadmap.md"
+AUDIT_SCRIPT = REPO / "scripts" / "audit_ecosystem_relations.py"
+AUDIT_EVIDENCE = REPO / "evidence" / "phase-1-relational-responsibility-audit-20261224.json"
+SCENARIOS_SPEC = REPO / "conformance" / "phase-1-operational-scenarios.json"
+
+
+def _load_scenarios() -> dict:
+    assert SCENARIOS_SPEC.is_file(), f"missing {SCENARIOS_SPEC}"
+    return json.loads(SCENARIOS_SPEC.read_text(encoding="utf-8"))
+
+
+def test_phase1_deliverables_exist_and_cover_required_sections():
+    for path in (AUDIT_DOC, ROADMAP_DOC, AUDIT_SCRIPT, AUDIT_EVIDENCE, SCENARIOS_SPEC):
+        assert path.is_file(), f"missing Phase I deliverable: {path}"
+
+    audit_text = AUDIT_DOC.read_text(encoding="utf-8")
+    for required_heading in (
+        "## 1. Ecosystem-Wide Inventory of Relational Responsibilities",
+        "## 2. Duplicated Implementations, Authority Conflicts & Fragmented Relationships",
+        "## 3. First-Principles Analysis of Procedural Restrictions & Simplification Opportunities",
+        "## 4. Native MNCS Inventory, Host Dependencies & Gen 9 Compiler Pressures",
+        "## 5. Relational Projection, Incremental Invalidation, Scalability & Distributed Requirements",
+        "## 6. Environmental Ambience, Participant Capability Independence & Autonomous Operation Baseline",
+        "## 7. Architectural Readiness for MNCS-Alpine",
+        "## 8. Remaining Uncertainties & Explicit Non-Goals",
+    ):
+        assert required_heading in audit_text, f"audit doc missing section: {required_heading}"
+
+    roadmap_text = ROADMAP_DOC.read_text(encoding="utf-8")
+    for phase in (
+        "## Phase II — Native MNCS Semantic Conversion",
+        "## Phase III — Relational Expression, Composition & Hierarchy Support",
+        "## Phase IV — Efficient Relational Projections & Incremental Invalidation",
+        "## Phase V — Consumer Integration & Elimination of Redundant Mechanisms",
+        "## Phase VI — Autonomous Operation, Verification & Ambience Measurement",
+        "## Concrete Gen 9 Compiler Pressure Checklist",
+        "## Fresh Participant Entry Checklist for Phase II",
+    ):
+        assert phase in roadmap_text, f"roadmap missing section: {phase}"
+
+
+def test_phase1_evidence_json_integrity_and_epistemic_boundaries():
+    data = json.loads(AUDIT_EVIDENCE.read_text(encoding="utf-8"))
+    assert data["schema_version"] == "mncs.rights-provenance.phase1-relational-audit/1"
+    assert data["observed_content_digest"].startswith("sha256:")
+    assert data["measurement_limits"], "evidence must record explicit measurement limits"
+    inv = data["observed"]["rights_provenance_inventory"]
+    assert inv["mncs_module_count"] >= 11
+    assert inv["python_module_count"] >= 34
+    assert data["observed"]["ecosystem_summary"]["total_mncs_family_dirs"] >= 50
+
+
+def test_audit_script_self_only_mode_is_deterministic():
+    proc1 = subprocess.run(
+        [sys.executable, str(AUDIT_SCRIPT), "--rp-root", str(REPO), "--self-only"],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    proc2 = subprocess.run(
+        [sys.executable, str(AUDIT_SCRIPT), "--rp-root", str(REPO), "--self-only"],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    d1 = json.loads(proc1.stdout)
+    d2 = json.loads(proc2.stdout)
+    assert d1["mode"] == "self-only"
+    assert d1["observed_content_digest"] == d2["observed_content_digest"]
+    assert d1["observed"]["rights_provenance_inventory"]["mncs_module_count"] == 11
+
+
+@pytest.mark.parametrize(
+    "scenario",
+    _load_scenarios()["scenarios"],
+    ids=lambda s: s["id"],
+)
+def test_operational_scenario_matches_relations_core(scenario: dict):
+    effects = tuple(
+        Effect(e["resource"], e["revision"], e["kind"]) for e in scenario["effects"]
+    )
+    request = Request(scenario["participant"], scenario["intent"], effects)
+
+    rows: list[Relation] = []
+    for effect in effects:
+        for dim in DIMENSIONS:
+            verdict = Verdict(scenario["dimensions"][dim])
+            rows.append(
+                Relation(
+                    participant=scenario["participant"],
+                    intent=scenario["intent"],
+                    effect=effect,
+                    dimension=dim,
+                    verdict=verdict,
+                    evidence=f"ev:{scenario['id']}:{dim}:{verdict.value.lower()}",
+                )
+            )
+
+    snapshot = Snapshot(
+        "phase1-audit-policy",
+        1,
+        100,
+        200,
+        tuple(rows),
+    )
+    current_digest = snapshot.digest if scenario["snapshot_fresh"] else ("0" * 64)
+    decision = snapshot.evaluate(request, now=150, current_digest=current_digest)
+
+    assert decision.outcome.value == scenario["expected_outcome"], (
+        f"{scenario['id']}: expected outcome {scenario['expected_outcome']}, got {decision.outcome}"
+    )
+    assert decision.eligible.value == scenario["expected_eligibility"], (
+        f"{scenario['id']}: expected eligibility {scenario['expected_eligibility']}, got {decision.eligible}"
+    )
+    if not scenario["snapshot_fresh"]:
+        assert decision.outcome.value != "Proceed", "stale snapshot must never produce Proceed"
+
+
+def test_operational_scenarios_cover_both_ecosystem_and_alpine():
+    scenarios = _load_scenarios()["scenarios"]
+    categories = {s["category"] for s in scenarios}
+    assert categories == {"ecosystem", "mncs-alpine"}
+    assert sum(1 for s in scenarios if s["category"] == "ecosystem") >= 11
+    assert sum(1 for s in scenarios if s["category"] == "mncs-alpine") >= 6

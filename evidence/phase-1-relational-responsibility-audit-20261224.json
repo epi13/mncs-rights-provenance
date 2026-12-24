@@ -1,0 +1,1101 @@
+{
+  "generated_at": "2026-12-24T05:04:16Z",
+  "measurement_limits": [
+    "Read-only static inspection and optional read-only Environment CLI queries; does not modify any repository or acquire claims.",
+    "Repository file counts exclude .git, .worktrees, target, .venv, and cache directories.",
+    "Explicit reference scans bound individual file reads to 512 KiB; larger generated artifacts are skipped.",
+    "Observed facts are separated from inferred deficiencies and proposed architectural improvements."
+  ],
+  "mode": "ecosystem",
+  "observed": {
+    "drift_probes": {
+      "evidence_schema_version_alignment": {
+        "commons_accepted_versions": [
+          "0.2.0"
+        ],
+        "forge_license_evidence_version": "0.3.0",
+        "mismatch_detected": true,
+        "status": "observed"
+      },
+      "path_mncs_binary_collision": {
+        "collision_detected": true,
+        "is_standard_validator_cli": true,
+        "resolved_path": "/home/epi13/.local/bin/mncs",
+        "status": "observed",
+        "supports_language_experiment_cmd": false
+      },
+      "rp_unretired_worktrees": {
+        "count": 37,
+        "sample": [
+          "ecosystem-convergence-20261216-rights-ci",
+          "luna-max-action-guidance-context-20261021",
+          "luna-max-agent-governance-native-20261022",
+          "luna-max-candidate-review-context-20261021",
+          "luna-max-context-governance-provenance-schema-20261021"
+        ],
+        "status": "observed"
+      },
+      "store_index_relationship_wire_format": {
+        "index_decodes_v1_80b": true,
+        "index_store_feed_source": "mncs-index/runner/mncs_index/store_feed.py",
+        "status": "observed",
+        "store_relationship_source": "mncs-store/src/store/relationship.mncs",
+        "store_uses_v2_172b": true
+      }
+    },
+    "ecosystem_summary": {
+      "git_repositories": 53,
+      "non_git_projects": [
+        "mncs-alpine"
+      ],
+      "not_referencing_rights_provenance_count": 37,
+      "referencing_rights_provenance_count": 17,
+      "total_mncs_family_dirs": 54,
+      "with_boundary_json_only": [
+        "mncs-learn",
+        "mncs-models"
+      ],
+      "with_native_mncs_files": 50,
+      "with_project_manifest": 51,
+      "with_python_files": 52,
+      "with_rights_manifest": [
+        "mncs-rights-provenance"
+      ],
+      "with_rust_files": 14
+    },
+    "environment_telemetry": {
+      "claims_summary": {
+        "generic_local_agent_count_in_page": 30,
+        "held_but_expired_in_page": 33,
+        "history_record_count": 3758,
+        "live_count": 2,
+        "missing_checkout_identity_in_page": 15,
+        "page_returned_count": 35,
+        "repository_casing_variants_detected": [
+          "MNCS-Commons",
+          "mncs-commons"
+        ],
+        "response_budget_truncated": true,
+        "total_claims": 148
+      },
+      "status": "observed",
+      "store_generation": 171228
+    },
+    "repositories": [
+      {
+        "has_boundary_json": false,
+        "has_environment_def": true,
+        "has_project_manifest": true,
+        "has_projections": true,
+        "has_rights_manifest": false,
+        "is_git": true,
+        "mncs_file_count": 29,
+        "name": "MNCS-Commons",
+        "python_file_count": 198,
+        "references_rights_provenance": true,
+        "rust_file_count": 0
+      },
+      {
+        "has_boundary_json": false,
+        "has_environment_def": false,
+        "has_project_manifest": true,
+        "has_projections": false,
+        "has_rights_manifest": false,
+        "is_git": true,
+        "mncs_file_count": 15,
+        "name": "RAVEL",
+        "python_file_count": 114,
+        "references_rights_provenance": false,
+        "rust_file_count": 29
+      },
+      {
+        "has_boundary_json": false,
+        "has_environment_def": false,
+        "has_project_manifest": true,
+        "has_projections": true,
+        "has_rights_manifest": false,
+        "is_git": true,
+        "mncs_file_count": 3,
+        "name": "machine-native-complexity-development-specification",
+        "python_file_count": 30,
+        "references_rights_provenance": true,
+        "rust_file_count": 0
+      },
+      {
+        "has_boundary_json": false,
+        "has_environment_def": false,
+        "has_project_manifest": true,
+        "has_projections": true,
+        "has_rights_manifest": false,
+        "is_git": true,
+        "mncs_file_count": 5,
+        "name": "machine-native-complexity-standard",
+        "python_file_count": 172,
+        "references_rights_provenance": true,
+        "rust_file_count": 7
+      },
+      {
+        "has_boundary_json": false,
+        "has_environment_def": false,
+        "has_project_manifest": true,
+        "has_projections": true,
+        "has_rights_manifest": false,
+        "is_git": true,
+        "mncs_file_count": 16,
+        "name": "mncs-actions",
+        "python_file_count": 74,
+        "references_rights_provenance": true,
+        "rust_file_count": 0
+      },
+      {
+        "has_boundary_json": false,
+        "has_environment_def": true,
+        "has_project_manifest": true,
+        "has_projections": true,
+        "has_rights_manifest": false,
+        "is_git": false,
+        "mncs_file_count": 5,
+        "name": "mncs-alpine",
+        "python_file_count": 5,
+        "references_rights_provenance": false,
+        "rust_file_count": 0
+      },
+      {
+        "has_boundary_json": false,
+        "has_environment_def": false,
+        "has_project_manifest": true,
+        "has_projections": false,
+        "has_rights_manifest": false,
+        "is_git": true,
+        "mncs_file_count": 6,
+        "name": "mncs-atlas",
+        "python_file_count": 82,
+        "references_rights_provenance": true,
+        "rust_file_count": 0
+      },
+      {
+        "has_boundary_json": false,
+        "has_environment_def": false,
+        "has_project_manifest": true,
+        "has_projections": true,
+        "has_rights_manifest": false,
+        "is_git": true,
+        "mncs_file_count": 12,
+        "name": "mncs-atomic",
+        "python_file_count": 2,
+        "references_rights_provenance": false,
+        "rust_file_count": 0
+      },
+      {
+        "has_boundary_json": false,
+        "has_environment_def": false,
+        "has_project_manifest": true,
+        "has_projections": true,
+        "has_rights_manifest": false,
+        "is_git": true,
+        "mncs_file_count": 12,
+        "name": "mncs-automation",
+        "python_file_count": 17,
+        "references_rights_provenance": true,
+        "rust_file_count": 0
+      },
+      {
+        "has_boundary_json": false,
+        "has_environment_def": false,
+        "has_project_manifest": true,
+        "has_projections": true,
+        "has_rights_manifest": false,
+        "is_git": true,
+        "mncs_file_count": 8,
+        "name": "mncs-cli",
+        "python_file_count": 1,
+        "references_rights_provenance": false,
+        "rust_file_count": 0
+      },
+      {
+        "has_boundary_json": false,
+        "has_environment_def": true,
+        "has_project_manifest": true,
+        "has_projections": true,
+        "has_rights_manifest": false,
+        "is_git": true,
+        "mncs_file_count": 4730,
+        "name": "mncs-compiler",
+        "python_file_count": 848,
+        "references_rights_provenance": true,
+        "rust_file_count": 3294
+      },
+      {
+        "has_boundary_json": false,
+        "has_environment_def": false,
+        "has_project_manifest": true,
+        "has_projections": true,
+        "has_rights_manifest": false,
+        "is_git": true,
+        "mncs_file_count": 8,
+        "name": "mncs-control",
+        "python_file_count": 2,
+        "references_rights_provenance": false,
+        "rust_file_count": 0
+      },
+      {
+        "has_boundary_json": false,
+        "has_environment_def": true,
+        "has_project_manifest": true,
+        "has_projections": true,
+        "has_rights_manifest": false,
+        "is_git": true,
+        "mncs_file_count": 0,
+        "name": "mncs-control-mcp",
+        "python_file_count": 76,
+        "references_rights_provenance": true,
+        "rust_file_count": 0
+      },
+      {
+        "has_boundary_json": false,
+        "has_environment_def": false,
+        "has_project_manifest": true,
+        "has_projections": true,
+        "has_rights_manifest": false,
+        "is_git": true,
+        "mncs_file_count": 14,
+        "name": "mncs-crypto",
+        "python_file_count": 3,
+        "references_rights_provenance": false,
+        "rust_file_count": 0
+      },
+      {
+        "has_boundary_json": false,
+        "has_environment_def": false,
+        "has_project_manifest": true,
+        "has_projections": true,
+        "has_rights_manifest": false,
+        "is_git": true,
+        "mncs_file_count": 9,
+        "name": "mncs-data",
+        "python_file_count": 1,
+        "references_rights_provenance": false,
+        "rust_file_count": 0
+      },
+      {
+        "has_boundary_json": false,
+        "has_environment_def": false,
+        "has_project_manifest": true,
+        "has_projections": true,
+        "has_rights_manifest": false,
+        "is_git": true,
+        "mncs_file_count": 4,
+        "name": "mncs-debug",
+        "python_file_count": 33,
+        "references_rights_provenance": false,
+        "rust_file_count": 0
+      },
+      {
+        "has_boundary_json": false,
+        "has_environment_def": true,
+        "has_project_manifest": true,
+        "has_projections": true,
+        "has_rights_manifest": false,
+        "is_git": true,
+        "mncs_file_count": 9,
+        "name": "mncs-doc",
+        "python_file_count": 9,
+        "references_rights_provenance": false,
+        "rust_file_count": 0
+      },
+      {
+        "has_boundary_json": false,
+        "has_environment_def": true,
+        "has_project_manifest": true,
+        "has_projections": true,
+        "has_rights_manifest": false,
+        "is_git": true,
+        "mncs_file_count": 36,
+        "name": "mncs-doctor",
+        "python_file_count": 6,
+        "references_rights_provenance": false,
+        "rust_file_count": 33
+      },
+      {
+        "has_boundary_json": false,
+        "has_environment_def": false,
+        "has_project_manifest": true,
+        "has_projections": true,
+        "has_rights_manifest": false,
+        "is_git": true,
+        "mncs_file_count": 57,
+        "name": "mncs-engine",
+        "python_file_count": 2,
+        "references_rights_provenance": false,
+        "rust_file_count": 0
+      },
+      {
+        "has_boundary_json": false,
+        "has_environment_def": true,
+        "has_project_manifest": true,
+        "has_projections": true,
+        "has_rights_manifest": false,
+        "is_git": true,
+        "mncs_file_count": 9,
+        "name": "mncs-environment",
+        "python_file_count": 146,
+        "references_rights_provenance": true,
+        "rust_file_count": 0
+      },
+      {
+        "has_boundary_json": false,
+        "has_environment_def": false,
+        "has_project_manifest": true,
+        "has_projections": true,
+        "has_rights_manifest": false,
+        "is_git": true,
+        "mncs_file_count": 10,
+        "name": "mncs-fabric",
+        "python_file_count": 250,
+        "references_rights_provenance": true,
+        "rust_file_count": 0
+      },
+      {
+        "has_boundary_json": false,
+        "has_environment_def": false,
+        "has_project_manifest": false,
+        "has_projections": false,
+        "has_rights_manifest": false,
+        "is_git": true,
+        "mncs_file_count": 0,
+        "name": "mncs-fabric-lazy-bundle",
+        "python_file_count": 75,
+        "references_rights_provenance": false,
+        "rust_file_count": 0
+      },
+      {
+        "has_boundary_json": false,
+        "has_environment_def": false,
+        "has_project_manifest": true,
+        "has_projections": true,
+        "has_rights_manifest": false,
+        "is_git": true,
+        "mncs_file_count": 14,
+        "name": "mncs-fem",
+        "python_file_count": 2,
+        "references_rights_provenance": false,
+        "rust_file_count": 0
+      },
+      {
+        "has_boundary_json": false,
+        "has_environment_def": false,
+        "has_project_manifest": true,
+        "has_projections": true,
+        "has_rights_manifest": false,
+        "is_git": true,
+        "mncs_file_count": 18,
+        "name": "mncs-fluid",
+        "python_file_count": 2,
+        "references_rights_provenance": false,
+        "rust_file_count": 0
+      },
+      {
+        "has_boundary_json": false,
+        "has_environment_def": true,
+        "has_project_manifest": true,
+        "has_projections": true,
+        "has_rights_manifest": false,
+        "is_git": true,
+        "mncs_file_count": 22,
+        "name": "mncs-forge",
+        "python_file_count": 10581,
+        "references_rights_provenance": true,
+        "rust_file_count": 0
+      },
+      {
+        "has_boundary_json": false,
+        "has_environment_def": false,
+        "has_project_manifest": true,
+        "has_projections": true,
+        "has_rights_manifest": false,
+        "is_git": true,
+        "mncs_file_count": 5,
+        "name": "mncs-geometry",
+        "python_file_count": 1,
+        "references_rights_provenance": false,
+        "rust_file_count": 0
+      },
+      {
+        "has_boundary_json": false,
+        "has_environment_def": false,
+        "has_project_manifest": true,
+        "has_projections": true,
+        "has_rights_manifest": false,
+        "is_git": true,
+        "mncs_file_count": 15,
+        "name": "mncs-harness",
+        "python_file_count": 107,
+        "references_rights_provenance": true,
+        "rust_file_count": 0
+      },
+      {
+        "has_boundary_json": false,
+        "has_environment_def": true,
+        "has_project_manifest": true,
+        "has_projections": true,
+        "has_rights_manifest": false,
+        "is_git": true,
+        "mncs_file_count": 17,
+        "name": "mncs-index",
+        "python_file_count": 41,
+        "references_rights_provenance": true,
+        "rust_file_count": 0
+      },
+      {
+        "has_boundary_json": false,
+        "has_environment_def": false,
+        "has_project_manifest": true,
+        "has_projections": true,
+        "has_rights_manifest": false,
+        "is_git": true,
+        "mncs_file_count": 20,
+        "name": "mncs-ingest",
+        "python_file_count": 0,
+        "references_rights_provenance": false,
+        "rust_file_count": 30
+      },
+      {
+        "has_boundary_json": false,
+        "has_environment_def": true,
+        "has_project_manifest": true,
+        "has_projections": true,
+        "has_rights_manifest": false,
+        "is_git": true,
+        "mncs_file_count": 10,
+        "name": "mncs-lab",
+        "python_file_count": 12,
+        "references_rights_provenance": false,
+        "rust_file_count": 0
+      },
+      {
+        "has_boundary_json": false,
+        "has_environment_def": true,
+        "has_project_manifest": true,
+        "has_projections": true,
+        "has_rights_manifest": false,
+        "is_git": true,
+        "mncs_file_count": 276,
+        "name": "mncs-language",
+        "python_file_count": 41,
+        "references_rights_provenance": false,
+        "rust_file_count": 200
+      },
+      {
+        "has_boundary_json": false,
+        "has_environment_def": true,
+        "has_project_manifest": true,
+        "has_projections": true,
+        "has_rights_manifest": false,
+        "is_git": true,
+        "mncs_file_count": 26,
+        "name": "mncs-language-service",
+        "python_file_count": 2,
+        "references_rights_provenance": false,
+        "rust_file_count": 58
+      },
+      {
+        "has_boundary_json": true,
+        "has_environment_def": false,
+        "has_project_manifest": false,
+        "has_projections": false,
+        "has_rights_manifest": false,
+        "is_git": true,
+        "mncs_file_count": 3,
+        "name": "mncs-learn",
+        "python_file_count": 14,
+        "references_rights_provenance": false,
+        "rust_file_count": 0
+      },
+      {
+        "has_boundary_json": false,
+        "has_environment_def": false,
+        "has_project_manifest": true,
+        "has_projections": true,
+        "has_rights_manifest": false,
+        "is_git": true,
+        "mncs_file_count": 5,
+        "name": "mncs-lineage",
+        "python_file_count": 7,
+        "references_rights_provenance": false,
+        "rust_file_count": 0
+      },
+      {
+        "has_boundary_json": false,
+        "has_environment_def": false,
+        "has_project_manifest": true,
+        "has_projections": true,
+        "has_rights_manifest": false,
+        "is_git": true,
+        "mncs_file_count": 44,
+        "name": "mncs-math",
+        "python_file_count": 23,
+        "references_rights_provenance": false,
+        "rust_file_count": 0
+      },
+      {
+        "has_boundary_json": false,
+        "has_environment_def": false,
+        "has_project_manifest": true,
+        "has_projections": true,
+        "has_rights_manifest": false,
+        "is_git": true,
+        "mncs_file_count": 18,
+        "name": "mncs-media",
+        "python_file_count": 3,
+        "references_rights_provenance": false,
+        "rust_file_count": 0
+      },
+      {
+        "has_boundary_json": false,
+        "has_environment_def": false,
+        "has_project_manifest": true,
+        "has_projections": true,
+        "has_rights_manifest": false,
+        "is_git": true,
+        "mncs_file_count": 9,
+        "name": "mncs-memory",
+        "python_file_count": 12,
+        "references_rights_provenance": false,
+        "rust_file_count": 12
+      },
+      {
+        "has_boundary_json": true,
+        "has_environment_def": false,
+        "has_project_manifest": false,
+        "has_projections": false,
+        "has_rights_manifest": false,
+        "is_git": true,
+        "mncs_file_count": 26,
+        "name": "mncs-models",
+        "python_file_count": 2,
+        "references_rights_provenance": true,
+        "rust_file_count": 0
+      },
+      {
+        "has_boundary_json": false,
+        "has_environment_def": false,
+        "has_project_manifest": true,
+        "has_projections": true,
+        "has_rights_manifest": false,
+        "is_git": true,
+        "mncs_file_count": 35,
+        "name": "mncs-numerics",
+        "python_file_count": 5,
+        "references_rights_provenance": false,
+        "rust_file_count": 0
+      },
+      {
+        "has_boundary_json": false,
+        "has_environment_def": false,
+        "has_project_manifest": true,
+        "has_projections": true,
+        "has_rights_manifest": false,
+        "is_git": true,
+        "mncs_file_count": 14,
+        "name": "mncs-physics",
+        "python_file_count": 2,
+        "references_rights_provenance": false,
+        "rust_file_count": 0
+      },
+      {
+        "has_boundary_json": false,
+        "has_environment_def": true,
+        "has_project_manifest": true,
+        "has_projections": true,
+        "has_rights_manifest": false,
+        "is_git": true,
+        "mncs_file_count": 0,
+        "name": "mncs-platform",
+        "python_file_count": 4,
+        "references_rights_provenance": false,
+        "rust_file_count": 0
+      },
+      {
+        "has_boundary_json": false,
+        "has_environment_def": false,
+        "has_project_manifest": true,
+        "has_projections": true,
+        "has_rights_manifest": false,
+        "is_git": true,
+        "mncs_file_count": 0,
+        "name": "mncs-reference-studies",
+        "python_file_count": 114,
+        "references_rights_provenance": false,
+        "rust_file_count": 4
+      },
+      {
+        "has_boundary_json": false,
+        "has_environment_def": true,
+        "has_project_manifest": true,
+        "has_projections": true,
+        "has_rights_manifest": true,
+        "is_git": true,
+        "mncs_file_count": 13,
+        "name": "mncs-rights-provenance",
+        "python_file_count": 85,
+        "references_rights_provenance": true,
+        "rust_file_count": 0
+      },
+      {
+        "has_boundary_json": false,
+        "has_environment_def": false,
+        "has_project_manifest": true,
+        "has_projections": true,
+        "has_rights_manifest": false,
+        "is_git": true,
+        "mncs_file_count": 22,
+        "name": "mncs-service",
+        "python_file_count": 5,
+        "references_rights_provenance": false,
+        "rust_file_count": 0
+      },
+      {
+        "has_boundary_json": false,
+        "has_environment_def": true,
+        "has_project_manifest": true,
+        "has_projections": true,
+        "has_rights_manifest": false,
+        "is_git": true,
+        "mncs_file_count": 14,
+        "name": "mncs-signal",
+        "python_file_count": 4,
+        "references_rights_provenance": false,
+        "rust_file_count": 0
+      },
+      {
+        "has_boundary_json": false,
+        "has_environment_def": true,
+        "has_project_manifest": true,
+        "has_projections": true,
+        "has_rights_manifest": false,
+        "is_git": true,
+        "mncs_file_count": 98,
+        "name": "mncs-stdlib",
+        "python_file_count": 28,
+        "references_rights_provenance": false,
+        "rust_file_count": 2
+      },
+      {
+        "has_boundary_json": false,
+        "has_environment_def": true,
+        "has_project_manifest": true,
+        "has_projections": true,
+        "has_rights_manifest": false,
+        "is_git": true,
+        "mncs_file_count": 26,
+        "name": "mncs-store",
+        "python_file_count": 36,
+        "references_rights_provenance": false,
+        "rust_file_count": 0
+      },
+      {
+        "has_boundary_json": false,
+        "has_environment_def": false,
+        "has_project_manifest": true,
+        "has_projections": true,
+        "has_rights_manifest": false,
+        "is_git": true,
+        "mncs_file_count": 1,
+        "name": "mncs-system-monitor",
+        "python_file_count": 0,
+        "references_rights_provenance": false,
+        "rust_file_count": 16
+      },
+      {
+        "has_boundary_json": false,
+        "has_environment_def": true,
+        "has_project_manifest": true,
+        "has_projections": true,
+        "has_rights_manifest": false,
+        "is_git": true,
+        "mncs_file_count": 53,
+        "name": "mncs-test",
+        "python_file_count": 39,
+        "references_rights_provenance": false,
+        "rust_file_count": 0
+      },
+      {
+        "has_boundary_json": false,
+        "has_environment_def": false,
+        "has_project_manifest": true,
+        "has_projections": true,
+        "has_rights_manifest": false,
+        "is_git": true,
+        "mncs_file_count": 18,
+        "name": "mncs-tui",
+        "python_file_count": 1,
+        "references_rights_provenance": false,
+        "rust_file_count": 2
+      },
+      {
+        "has_boundary_json": false,
+        "has_environment_def": false,
+        "has_project_manifest": true,
+        "has_projections": true,
+        "has_rights_manifest": false,
+        "is_git": true,
+        "mncs_file_count": 19,
+        "name": "mncs-ui",
+        "python_file_count": 2,
+        "references_rights_provenance": false,
+        "rust_file_count": 0
+      },
+      {
+        "has_boundary_json": false,
+        "has_environment_def": false,
+        "has_project_manifest": true,
+        "has_projections": true,
+        "has_rights_manifest": false,
+        "is_git": true,
+        "mncs_file_count": 5,
+        "name": "mncs-validator-rs",
+        "python_file_count": 56,
+        "references_rights_provenance": true,
+        "rust_file_count": 12
+      },
+      {
+        "has_boundary_json": true,
+        "has_environment_def": true,
+        "has_project_manifest": true,
+        "has_projections": true,
+        "has_rights_manifest": false,
+        "is_git": true,
+        "mncs_file_count": 9,
+        "name": "mncs-vm",
+        "python_file_count": 5,
+        "references_rights_provenance": true,
+        "rust_file_count": 38
+      },
+      {
+        "has_boundary_json": false,
+        "has_environment_def": false,
+        "has_project_manifest": true,
+        "has_projections": true,
+        "has_rights_manifest": false,
+        "is_git": true,
+        "mncs_file_count": 19,
+        "name": "mncs-web",
+        "python_file_count": 15,
+        "references_rights_provenance": false,
+        "rust_file_count": 0
+      }
+    ],
+    "rights_provenance_inventory": {
+      "mncs_module_count": 11,
+      "mncs_modules": [
+        {
+          "executed_at_runtime": false,
+          "lines": 58,
+          "module": "mncs.rights.check_projection.v01",
+          "path": "language/check_projection.mncs",
+          "profile": "0.6"
+        },
+        {
+          "executed_at_runtime": false,
+          "lines": 108,
+          "module": "mncs.rights.implementation_lineage.v01",
+          "path": "language/implementation_lineage.mncs",
+          "profile": "0.18"
+        },
+        {
+          "executed_at_runtime": false,
+          "lines": 45,
+          "module": "mncs.rights.manifest_reference_consistency.v01",
+          "path": "language/manifest_reference_consistency.mncs",
+          "profile": "0.18"
+        },
+        {
+          "executed_at_runtime": false,
+          "lines": 108,
+          "module": "mncs.rights.pressure.v01",
+          "path": "language/pressure_provenance.mncs",
+          "profile": "0.6"
+        },
+        {
+          "executed_at_runtime": false,
+          "lines": 290,
+          "module": "mncs.rights.agent_governance.v01",
+          "path": "language/rights_agent_governance.mncs",
+          "profile": "0.18"
+        },
+        {
+          "executed_at_runtime": false,
+          "lines": 225,
+          "module": "mncs.rights.claims.v01",
+          "path": "language/rights_claims.mncs",
+          "profile": "0.18"
+        },
+        {
+          "executed_at_runtime": false,
+          "lines": 166,
+          "module": "mncs.rights.governance.v01",
+          "path": "language/rights_governance.mncs",
+          "profile": "0.18"
+        },
+        {
+          "executed_at_runtime": true,
+          "lines": 61,
+          "module": "mncs.rights.license_actions.v01",
+          "path": "language/rights_license_actions.mncs",
+          "profile": "0.18"
+        },
+        {
+          "executed_at_runtime": false,
+          "lines": 334,
+          "module": "mncs.rights.policy.v01",
+          "path": "language/rights_policy.mncs",
+          "profile": "0.6"
+        },
+        {
+          "executed_at_runtime": false,
+          "lines": 86,
+          "module": "mncs.rights.relations.v01",
+          "path": "language/rights_relations.mncs",
+          "profile": "0.18"
+        },
+        {
+          "executed_at_runtime": false,
+          "lines": 30,
+          "module": "mncs.rights.source_license_status.v01",
+          "path": "language/source_license_status.mncs",
+          "profile": "0.6"
+        }
+      ],
+      "mncs_runtime_executed_count": 1,
+      "mncs_total_lines": 1511,
+      "python_category_counts": {
+        "cli-model-projection-glue": 6,
+        "host-mirror": 4,
+        "host-mirror+glue": 1,
+        "host-mirror+host-only-semantic": 6,
+        "host-mirror+projection-glue": 2,
+        "host-only-semantic": 10,
+        "io-crypto-transport-adapter": 5
+      },
+      "python_category_lines": {
+        "cli-model-projection-glue": 1820,
+        "host-mirror": 539,
+        "host-mirror+glue": 176,
+        "host-mirror+host-only-semantic": 3069,
+        "host-mirror+projection-glue": 1463,
+        "host-only-semantic": 3938,
+        "io-crypto-transport-adapter": 1348
+      },
+      "python_module_count": 34,
+      "python_modules": [
+        {
+          "category": "cli-model-projection-glue",
+          "lines": 229,
+          "path": "src/mncs_rights_provenance/__init__.py",
+          "related_mncs_core": null
+        },
+        {
+          "category": "host-mirror+projection-glue",
+          "lines": 1024,
+          "path": "src/mncs_rights_provenance/agent_context.py",
+          "related_mncs_core": "language/rights_agent_governance.mncs"
+        },
+        {
+          "category": "host-only-semantic",
+          "lines": 739,
+          "path": "src/mncs_rights_provenance/artifact_binding.py",
+          "related_mncs_core": "language/manifest_reference_consistency.mncs"
+        },
+        {
+          "category": "host-mirror+glue",
+          "lines": 176,
+          "path": "src/mncs_rights_provenance/authority.py",
+          "related_mncs_core": "language/pressure_provenance.mncs"
+        },
+        {
+          "category": "host-only-semantic",
+          "lines": 61,
+          "path": "src/mncs_rights_provenance/canonical.py",
+          "related_mncs_core": null
+        },
+        {
+          "category": "host-mirror+projection-glue",
+          "lines": 439,
+          "path": "src/mncs_rights_provenance/check_projection.py",
+          "related_mncs_core": "language/check_projection.mncs"
+        },
+        {
+          "category": "host-mirror+host-only-semantic",
+          "lines": 485,
+          "path": "src/mncs_rights_provenance/claims.py",
+          "related_mncs_core": "language/rights_claims.mncs"
+        },
+        {
+          "category": "cli-model-projection-glue",
+          "lines": 865,
+          "path": "src/mncs_rights_provenance/cli.py",
+          "related_mncs_core": null
+        },
+        {
+          "category": "io-crypto-transport-adapter",
+          "lines": 273,
+          "path": "src/mncs_rights_provenance/compiler_adapter.py",
+          "related_mncs_core": null
+        },
+        {
+          "category": "cli-model-projection-glue",
+          "lines": 27,
+          "path": "src/mncs_rights_provenance/context_identity.py",
+          "related_mncs_core": null
+        },
+        {
+          "category": "host-only-semantic",
+          "lines": 278,
+          "path": "src/mncs_rights_provenance/continuity.py",
+          "related_mncs_core": "language/rights_relations.mncs"
+        },
+        {
+          "category": "host-only-semantic",
+          "lines": 120,
+          "path": "src/mncs_rights_provenance/evidence.py",
+          "related_mncs_core": null
+        },
+        {
+          "category": "io-crypto-transport-adapter",
+          "lines": 189,
+          "path": "src/mncs_rights_provenance/forge_adapter.py",
+          "related_mncs_core": null
+        },
+        {
+          "category": "host-mirror",
+          "lines": 168,
+          "path": "src/mncs_rights_provenance/gates.py",
+          "related_mncs_core": "language/rights_policy.mncs"
+        },
+        {
+          "category": "host-mirror+host-only-semantic",
+          "lines": 1292,
+          "path": "src/mncs_rights_provenance/governance.py",
+          "related_mncs_core": "language/rights_governance.mncs"
+        },
+        {
+          "category": "host-only-semantic",
+          "lines": 70,
+          "path": "src/mncs_rights_provenance/graph.py",
+          "related_mncs_core": null
+        },
+        {
+          "category": "host-only-semantic",
+          "lines": 200,
+          "path": "src/mncs_rights_provenance/host_gate.py",
+          "related_mncs_core": null
+        },
+        {
+          "category": "host-mirror+host-only-semantic",
+          "lines": 260,
+          "path": "src/mncs_rights_provenance/implementation_lineage.py",
+          "related_mncs_core": "language/implementation_lineage.mncs"
+        },
+        {
+          "category": "io-crypto-transport-adapter",
+          "lines": 331,
+          "path": "src/mncs_rights_provenance/license_action_runtime.py",
+          "related_mncs_core": "language/rights_license_actions.mncs"
+        },
+        {
+          "category": "host-only-semantic",
+          "lines": 701,
+          "path": "src/mncs_rights_provenance/license_resolution.py",
+          "related_mncs_core": "language/rights_license_actions.mncs"
+        },
+        {
+          "category": "host-mirror+host-only-semantic",
+          "lines": 526,
+          "path": "src/mncs_rights_provenance/lineage.py",
+          "related_mncs_core": "language/pressure_provenance.mncs"
+        },
+        {
+          "category": "io-crypto-transport-adapter",
+          "lines": 379,
+          "path": "src/mncs_rights_provenance/manifest.py",
+          "related_mncs_core": null
+        },
+        {
+          "category": "cli-model-projection-glue",
+          "lines": 373,
+          "path": "src/mncs_rights_provenance/manifest_action_guidance.py",
+          "related_mncs_core": null
+        },
+        {
+          "category": "host-mirror",
+          "lines": 38,
+          "path": "src/mncs_rights_provenance/manifest_reference_consistency.py",
+          "related_mncs_core": "language/manifest_reference_consistency.mncs"
+        },
+        {
+          "category": "cli-model-projection-glue",
+          "lines": 214,
+          "path": "src/mncs_rights_provenance/model.py",
+          "related_mncs_core": null
+        },
+        {
+          "category": "cli-model-projection-glue",
+          "lines": 112,
+          "path": "src/mncs_rights_provenance/participant.py",
+          "related_mncs_core": null
+        },
+        {
+          "category": "host-mirror",
+          "lines": 173,
+          "path": "src/mncs_rights_provenance/policy.py",
+          "related_mncs_core": "language/rights_policy.mncs"
+        },
+        {
+          "category": "host-only-semantic",
+          "lines": 287,
+          "path": "src/mncs_rights_provenance/policy_diagnostics.py",
+          "related_mncs_core": null
+        },
+        {
+          "category": "host-mirror+host-only-semantic",
+          "lines": 224,
+          "path": "src/mncs_rights_provenance/policy_input.py",
+          "related_mncs_core": "language/source_license_status.mncs"
+        },
+        {
+          "category": "host-mirror",
+          "lines": 160,
+          "path": "src/mncs_rights_provenance/promotion.py",
+          "related_mncs_core": "language/pressure_provenance.mncs"
+        },
+        {
+          "category": "io-crypto-transport-adapter",
+          "lines": 176,
+          "path": "src/mncs_rights_provenance/provider.py",
+          "related_mncs_core": null
+        },
+        {
+          "category": "host-mirror+host-only-semantic",
+          "lines": 282,
+          "path": "src/mncs_rights_provenance/relations.py",
+          "related_mncs_core": "language/rights_relations.mncs"
+        },
+        {
+          "category": "host-only-semantic",
+          "lines": 361,
+          "path": "src/mncs_rights_provenance/spdx.py",
+          "related_mncs_core": null
+        },
+        {
+          "category": "host-only-semantic",
+          "lines": 1121,
+          "path": "src/mncs_rights_provenance/validation.py",
+          "related_mncs_core": null
+        }
+      ],
+      "python_total_lines": 12353
+    }
+  },
+  "observed_content_digest": "sha256:10e831340fbad1031c9d9dd51873accf0108cf28d601f6f1ee9a656c287a4278",
+  "schema_version": "mncs.rights-provenance.phase1-relational-audit/1"
+}

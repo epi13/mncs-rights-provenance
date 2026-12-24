@@ -105,3 +105,15 @@ executable envelope"), branch `feat/backend-family-expansion`.
   functional update, bounded integer types, strict `&&`/`||`, and the
   `experiment run/compare` harness all behaved correctly and are load-bearing
   for this subsystem.
+
+## Re-verification addendum (2026-12-24, Phase I Audit against `mncs-language@6fc0a13`, Profile `0.19`)
+
+Direct source re-verification during the Phase I Ecosystem-Wide Relational Responsibility Audit established:
+
+- **LF-1 — RESOLVED upstream:** `mncs-language/crates/mncs-codegen/src/wasm.rs:1364-1372, 1740-1755` now carries typed `MarshalTy::BareFinite { type_identity, variants }` inside `MarshalTy::Record` and reconstructs exact finite identities. The exclusion in `language/run_backend_tests.sh:70-72` is stale and ready to be re-tested and removed in Phase II.
+- **LF-2 — PARTIALLY RESOLVED (integers only); OPEN for enums:** `crates/mncs-syntax/src/source.rs:4507-4514` added `_ =>` for scalar integer subjects only; finite/enum subjects still lack wildcard arms (tracked in Commons `MNCS-LANG-7EE649AA6711`).
+- **LF-3 — STILL OPEN:** No module-level `const` item exists in `source.rs`.
+- **LF-4 — RESOLVED upstream:** `source.rs:4415-4422, 4497-4506` (`HARNESS-PRESSURE-013`) now parses and elaborates `true`/`false` match arms.
+- **LF-5 — RESOLVED upstream:** `crates/mncs-codegen/src/matrix.rs:89-183` marks Profiles `0.1–0.7`, `0.9–0.11`, and `0.14–0.15` (including records and payload sums) realized across all five backends (`research-bytecode`, `portable-wasm`, `c11`, `llvm-ir`, `cranelift`).
+- **LF-7 — OPEN as architectural pressure:** Set/graph traversal and dynamic key indexing remain host-side (tracked in Commons `MNCS-LANG-3125AEBBC1C3`).
+- **Gen 9 compiler/language/VM/stdlib pressures** (`P-GEN9-LANG-01..03`, `P-GEN9-STDLIB-01`, `P-GEN9-VM-01..02`, `P-GEN9-COMP-01`, `P-ENV-TOOL-01`) are documented in [`docs/phase-1-relational-responsibility-audit.md`](phase-1-relational-responsibility-audit.md) and [`docs/relational-architecture-roadmap.md`](relational-architecture-roadmap.md).

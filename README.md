@@ -18,6 +18,7 @@ Semantic sources and ownership: `.mncs/projections.json`.
 
 For new operational decisions, see [exact effect relations](docs/relations.md).
 The older governance interface remains available for existing consumers.
+For the ecosystem-wide relational responsibility audit and post-Gen-8 roadmap (Phases II–VI), see [Phase I Relational Responsibility Audit](docs/phase-1-relational-responsibility-audit.md) and [Relational Architecture Roadmap](docs/relational-architecture-roadmap.md).
 
 A working rights-and-provenance subsystem for the MNCS ecosystem: machine-native
 provenance evidence, rights manifests, contribution attestations, release-policy
