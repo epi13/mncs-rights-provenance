@@ -215,3 +215,17 @@ def test_peer_boundary():
     assert agreement(peers, reports | {"p0": replace(report, head=replace(head, generation=2))}) == r.Verdict.FAIL
     with pytest.raises(ValueError):
         agreement(peers + ("p64",), reports)
+
+
+def test_local_connection(local, monkeypatch):
+    from mncs_rights_provenance.attenuation import Connection, Refused
+
+    conn = Connection(local.config, peer=Q.participant, ceiling=Q, lifetime_ns=10**10)
+    handle = conn.issue("one", Q, lifetime_ns=10**9)
+    assert conn.redeem(handle, "one", Q).boot_epoch == "boot-a"
+    handle = conn.issue("two", Q, lifetime_ns=10**9)
+    monkeypatch.setattr(provider.boot_clock, "sample", lambda: c.BootSample("boot-b", 10))
+    with pytest.raises(ValueError, match="boot"):
+        conn.redeem(handle, "two", Q)
+    with pytest.raises(Refused):
+        conn.redeem(handle, "two", Q)

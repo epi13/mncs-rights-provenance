@@ -156,3 +156,6 @@ bounded delegation traversal, including input limits and VM qualification.
 
 See [Phase III-C](phase-III-C.md) for separate peer-quorum and local-root
 freshness bases, signed boot-scoped evidence and checkpoint replay.
+
+See [Phase III-D](phase-III-D.md) for connection-scoped authority, exact
+request attenuation, one-use redemption and revocation on close.

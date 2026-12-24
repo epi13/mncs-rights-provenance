@@ -61,6 +61,8 @@ RP_PYTHON_CATEGORIES: dict[str, tuple[str, str]] = {
     "policy_diagnostics.py": ("host-only-semantic", ""),
     "evidence.py": ("host-only-semantic", ""),
     "manifest.py": ("io-crypto-transport-adapter", ""),
+    "attenuation.py": ("host-mirror+glue", "language/rights_attenuation.mncs"),
+    "_gen8_attenuation.py": ("generated-projection", "language/rights_attenuation.mncs"),
     "provider.py": ("io-crypto-transport-adapter", ""),
     "license_action_runtime.py": ("io-crypto-transport-adapter", "language/rights_license_actions.mncs"),
     "compiler_adapter.py": ("io-crypto-transport-adapter", ""),

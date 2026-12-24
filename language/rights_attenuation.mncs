@@ -1,0 +1,28 @@
+mncs 0.18;
+
+// A live, exact request can only narrow a verified connection ceiling.
+// A stale view requires new evidence. Coordination remains independent.
+module mncs.rights.attenuation.v01;
+
+enum Truth { No, Yes }
+enum Response { Proceed, Observe, Coordinate, Decline }
+
+fn attenuate(bound: Truth, live: Truth, current: Truth, decision: Response) -> (result: Response) {
+    let fresh: Response = match current {
+        Truth.Yes => decision,
+        Truth.No => match decision {
+            Response.Decline => Response.Decline,
+            Response.Proceed => Response.Observe,
+            Response.Observe => Response.Observe,
+            Response.Coordinate => Response.Observe,
+        },
+    };
+    let active: Response = match live {
+        Truth.No => Response.Decline,
+        Truth.Yes => fresh,
+    };
+    return match bound {
+        Truth.No => Response.Decline,
+        Truth.Yes => active,
+    };
+}

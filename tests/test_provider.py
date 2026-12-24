@@ -1,4 +1,5 @@
 import json
+from itertools import product
 import time
 from dataclasses import asdict, replace
 from hashlib import sha256
@@ -28,11 +29,11 @@ def fixture(root, request):
     def publish(gen, prev, fail=None):
         evidence = {}
         rows = []
-        for dim in r.DIMENSIONS:
+        for effect, dim in product(request.effects, r.DIMENSIONS):
             row = r.Relation(
                 request.participant,
                 request.intent,
-                request.effects[0],
+                effect,
                 dim,
                 r.Verdict.FAIL if dim == fail else r.Verdict.PASS,
                 "pending",
@@ -120,3 +121,21 @@ def test_no_implicit_reset(tmp_path):
     (tmp_path / "state.db").unlink()
     with pytest.raises(sqlite3.OperationalError):
         provider.evaluate(config, req)
+
+
+def test_connection_subset_and_signed_successor(tmp_path):
+    import pytest
+    from mncs_rights_provenance.attenuation import Connection, Refused
+
+    ceiling = r.Request("peer:a", "inspect", (r.Effect("image:a", "1", "read"),
+                                            r.Effect("image:b", "1", "read")))
+    one = replace(ceiling, effects=ceiling.effects[:1])
+    config, publish, head = fixture(tmp_path, ceiling)
+    conn = Connection(config, peer="peer:a", ceiling=ceiling, lifetime_ns=10**10)
+    first = conn.issue("first", one, lifetime_ns=10**9)
+    assert conn.redeem(first, "first", one).request == one
+    second = conn.issue("second", one, lifetime_ns=10**9)
+    publish(2, head.digest, "right")
+    with pytest.raises(Refused) as error:
+        conn.redeem(second, "second", one)
+    assert error.value.outcome == r.Response.DECLINE
