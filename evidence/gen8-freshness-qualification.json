@@ -1,0 +1,19 @@
+{
+  "generation": "gen8_839a18e71119",
+  "compiler_sha256": "3d7af717132881f77f85c34464d258d8c5c01aa7ddf40add3a2ffe798641734f",
+  "vm_sha256": "e8e71aae56f730cfb028839d420a4107acdd5eda470f8efcbc748a14bd577530",
+  "modules": {
+    "freshness": {
+      "source_sha256": "95ad357267ee952b77ba3e44f3fc31458a32ada79da617cc67d6a8a66c505136",
+      "corpus_sha256": "3526fa7c4a911273b4d47e43bc565e44b0aedbd5c4acc811f87eb81201823967",
+      "functions": {
+        "freshness": {
+          "inputs": 162,
+          "cases": 162,
+          "artifact_sha256": "455beb27a8562e2adb5e7ad8193855df9cf0242577f4957be0c8d8b1d872c608"
+        }
+      }
+    }
+  },
+  "tables_sha256": "5a92a24b43ed42c194090352854aadcae6f1f8af860789e87bbc27ab76b2d490"
+}

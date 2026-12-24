@@ -153,3 +153,6 @@ hierarchy view. Exact snapshots never infer delegation from resource names.
 
 See [Phase III-B](phase-III-B.md) for optional native key interning and
 bounded delegation traversal, including input limits and VM qualification.
+
+See [Phase III-C](phase-III-C.md) for separate peer-quorum and local-root
+freshness bases, signed boot-scoped evidence and checkpoint replay.

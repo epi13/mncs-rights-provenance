@@ -3,9 +3,10 @@
 import json
 import re
 from collections.abc import Callable, Mapping
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from hashlib import sha256
 
+from ._finite import lookup
 from .relations import (
     Decision,
     Effect,
@@ -18,7 +19,6 @@ from .relations import (
     _ids,
     _time,
     continuation,
-    reconcile,
     replacement,
     transition,
 )
@@ -85,6 +85,22 @@ def report_statement(peer: str, report: Report) -> bytes:
     return _encode("replica", [peer, asdict(report.head), report.observed])
 
 
+PEER_QUORUM = "peer-quorum"
+LOCAL_ROOT = "local-root-monotonic"
+
+
+def _freshness(basis, candidate, checkpoint, epoch, window, evidence):
+    if candidate == checkpoint:
+        link = "Pinned"
+    elif (candidate.policy == checkpoint.policy
+          and candidate.generation == checkpoint.generation + 1
+          and candidate.previous == checkpoint.digest):
+        link = "Successor"
+    else:
+        link = "Broken"
+    return Verdict(lookup("freshness.freshness", basis, link, epoch, window, evidence.value))
+
+
 def agreement(
     candidate: Head,
     checkpoint: Head,
@@ -103,11 +119,6 @@ def agreement(
     _ids(*peers)
     if set(reports) - set(peers):
         raise ValueError("unexpected replica")
-    linked = candidate == checkpoint or (
-        candidate.policy == checkpoint.policy
-        and candidate.generation == checkpoint.generation + 1
-        and candidate.previous == checkpoint.digest
-    )
     same = P
     fresh = P
     for peer in peers:
@@ -121,7 +132,8 @@ def agreement(
             same = F
         if not 0 <= now - report.observed <= max_age:
             fresh = U
-    return reconcile(same, fresh, P if linked else F)
+    window = "Current" if fresh == P else "Outside"
+    return _freshness("PeerQuorum", candidate, checkpoint, "Wall", window, same)
 
 
 @dataclass(frozen=True, slots=True)
@@ -134,7 +146,8 @@ class Acquisition:
     def evaluate(self, request: Request, now: int, current_digest: str) -> Decision:
         if not self.since <= now < self.until:
             raise ValueError("replica observations stale")
-        return self.snapshot.evaluate(request, now=now, current_digest=current_digest)
+        result = self.snapshot.evaluate(request, now=now, current_digest=current_digest)
+        return replace(result, freshness_basis=PEER_QUORUM)
 
 
 def acquire(
@@ -246,15 +259,21 @@ def replay(
 def resume(
     events: tuple[Event, ...],
     expected: str,
-    snapshot: Acquisition,
+    snapshot: Acquisition | LocalAcquisition,
     current_digest: str,
-    now: int,
+    now: int | BootSample,
     fetch: Fetch,
     verify: Verify,
 ) -> Decision:
-    if type(snapshot) is not Acquisition or snapshot.tip != expected:
+    if type(snapshot) not in (Acquisition, LocalAcquisition) or snapshot.tip != expected:
         raise ValueError("unbound history")
-    tip = replay(events, expected, now, fetch, verify)
+    if type(snapshot) is LocalAcquisition:
+        snapshot.check(now, current_digest)
+        def check_event(statement, data):
+            return verify(local_statement(now.epoch, statement), data)
+        tip = replay(events, expected, now.ticks, fetch, check_event)
+    else:
+        tip = replay(events, expected, now, fetch, verify)
     request = Request(tip.participant, tip.intent, (tip.effect,))
     decision = snapshot.evaluate(request, now=now, current_digest=current_digest)
     accepted = P if tip.phase == Phase.ACCEPTED else U if tip.phase == Phase.PROPOSED else F
@@ -276,3 +295,79 @@ def pinned_verifier(bindings: Mapping[str, str]) -> Verify:
         return pins.get(sha256(statement).hexdigest()) == sha256(data).hexdigest()
 
     return verify
+
+
+@dataclass(frozen=True, slots=True)
+class BootSample:
+    """Provider-owned boot identity and elapsed nanoseconds, including suspend."""
+    epoch: str
+    ticks: int
+
+    def __post_init__(self):
+        _ids(self.epoch)
+        _time(self.ticks)
+
+
+def local_statement(epoch: str, statement: bytes) -> bytes:
+    """Domain-separate observation and commitment signatures from wall time."""
+    _ids(epoch)
+    return _encode(LOCAL_ROOT, [epoch, json.loads(statement)])
+
+
+def local_head_statement(epoch: str, head: Head, tip: str | None = None) -> bytes:
+    """The root authenticates the complete snapshot, predecessor and optional history."""
+    if tip is not None:
+        _digest(tip)
+    return local_statement(epoch, _encode("local-head", [asdict(head), tip]))
+
+
+def local_freshness(candidate: Head, checkpoint: Head, floor: BootSample,
+                    sample: BootSample, start: int, end: int) -> Verdict:
+    """Call only for an independently authenticated candidate and pinned root."""
+    _time(start)
+    _time(end)
+    if start >= end:
+        raise ValueError("invalid monotonic interval")
+    epoch = "SameBoot" if sample.epoch == floor.epoch else "ChangedBoot"
+    window = "Current" if start <= sample.ticks < end else "Outside"
+    if sample.ticks < floor.ticks:
+        window = "Reversed"
+    return _freshness("LocalRootMonotonic", candidate, checkpoint, epoch, window, P)
+
+
+@dataclass(frozen=True, slots=True)
+class LocalAcquisition:
+    """A boot-scoped acquisition cannot be used with a wall-clock timestamp."""
+    snapshot: Snapshot
+    tip: str | None
+    floor: BootSample
+
+    def check(self, sample: BootSample, current_digest: str) -> None:
+        if (type(sample) is not BootSample or self.floor.epoch != sample.epoch
+                or not self.floor.ticks <= sample.ticks < self.snapshot.end
+                or current_digest != self.snapshot.digest):
+            raise ValueError("stale or unbound local acquisition")
+
+    def evaluate(self, request: Request, now: BootSample, current_digest: str) -> Decision:
+        self.check(now, current_digest)
+        result = self.snapshot.evaluate(request, now=now.ticks, current_digest=current_digest)
+        return replace(result, freshness_basis=LOCAL_ROOT, boot_epoch=now.epoch)
+
+
+def acquire_local(
+    candidate: Head, checkpoint: Head, rows: tuple[Relation, ...], *,
+    floor: BootSample, sample: BootSample, start: int, end: int,
+    root_evidence: str, fetch: Fetch, verify_root: Verify, verify: Verify,
+    tip: str | None = None,
+) -> LocalAcquisition:
+    """Verify the local root and every row. The provider persists and rechecks the boot floor."""
+    if local_freshness(candidate, checkpoint, floor, sample, start, end) != P:
+        raise ValueError("local checkpoint, boot epoch or monotonic interval mismatch")
+    snap = Snapshot(candidate.policy, candidate.generation, start, end, rows)
+    if snap.digest != candidate.digest:
+        raise ValueError("local snapshot mismatch")
+    _check(root_evidence, local_head_statement(sample.epoch, candidate, tip), fetch, verify_root)
+    for row in rows:
+        statement = observation(row, candidate.policy, candidate.generation, start, end, tip)
+        _check(row.evidence, local_statement(sample.epoch, statement), fetch, verify)
+    return LocalAcquisition(snap, tip, sample)

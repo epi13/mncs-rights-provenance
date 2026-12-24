@@ -1,4 +1,6 @@
 # Signed relational provider
+The default basis is `peer-quorum`. For independently provisioned offline operation,
+see [local root provisioning](phase-III-C.md). The settings below describe peer mode.
 
 Install the Rights package with the provider extra in the interpreter used by
 Control and Environment. Keep provider configuration, checkpoint storage and

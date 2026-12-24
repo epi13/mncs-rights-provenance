@@ -148,6 +148,8 @@ class Decision:
     outcome: Response
     findings: tuple[Finding, ...]
     freshness: Verdict
+    freshness_basis: str | None = None
+    boot_epoch: str | None = None
 
 
 Key = tuple[str, str, Effect, str]

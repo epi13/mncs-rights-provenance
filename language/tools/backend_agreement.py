@@ -21,6 +21,7 @@ CORPORA = (
     ('rights_relations', 'relations'),
     ('rights_hierarchy', 'hierarchy'),
     ('rights_index', 'index'),
+    ('rights_freshness', 'freshness'),
 )
 BACKENDS = ("research-bytecode", "portable-wasm")
 

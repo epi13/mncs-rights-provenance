@@ -84,7 +84,9 @@ def test_provider(tmp_path):
 
     request = r.Request("agent", "task", (r.Effect("repo", "r1", "write"),))
     config, publish, anchor = fixture(tmp_path, request)
-    assert provider.evaluate(config, request).outcome == r.Response.PROCEED
+    result = provider.evaluate(config, request)
+    assert result.outcome == r.Response.PROCEED
+    assert (result.freshness_basis, result.boot_epoch) == (c.PEER_QUORUM, None)
     publish(2, anchor.digest, "right")
     assert provider.evaluate(config, request).outcome == r.Response.DECLINE
     publish(1, None)

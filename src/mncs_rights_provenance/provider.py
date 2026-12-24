@@ -13,7 +13,7 @@ from urllib.request import Request as URLRequest
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 
-from . import continuity as c
+from . import boot_clock, continuity as c
 from .relations import Decision, Effect, Phase, Relation, Request, Verdict, _time
 
 LIMIT = 8 * 1024 * 1024
@@ -45,15 +45,44 @@ def key(value: str) -> Ed25519PublicKey:
     return Ed25519PublicKey.from_public_bytes(bytes.fromhex(value))
 
 
+def _basis(cfg):
+    basis = cfg.get("basis", c.PEER_QUORUM)
+    if basis not in (c.LOCAL_ROOT, c.PEER_QUORUM):
+        raise ValueError("unknown freshness basis")
+    if basis == c.LOCAL_ROOT:
+        if "peers" in cfg or "max_age" in cfg or not Path(cfg["bundle"]).is_absolute():
+            raise ValueError("local basis requires a local bundle and no peer settings")
+        root, evidence = key(cfg["root_key"]), key(cfg["evidence_key"])
+        if root.public_bytes_raw() == evidence.public_bytes_raw():
+            raise ValueError("independent local keys required")
+    elif "root_key" in cfg or "boot_epoch" in cfg:
+        raise ValueError("mixed freshness settings")
+    return basis
+
+
 def initialize(config: Path) -> None:
     """One-time provisioning from the independently verified operator checkpoint."""
+    if not Path(config).is_absolute():
+        raise ValueError("absolute local config path required")
     cfg = read(str(config))
     anchor = c.Head(**cfg["anchor"])
     db = Path(cfg["database"])
     if not db.is_absolute():
         raise ValueError("absolute checkpoint path required")
+    local = _basis(cfg) == c.LOCAL_ROOT
+    if local:
+        initial = boot_clock.sample()
+        if initial.epoch != cfg["boot_epoch"]:
+            raise ValueError("boot epoch mismatch")
     db.touch(mode=0o600, exist_ok=False)
     with closing(sqlite3.connect(db)) as conn, conn:
+        if local:
+            conn.execute("CREATE TABLE local_checkpoint(policy TEXT PRIMARY KEY, head TEXT, "
+                         "epoch TEXT, ticks INTEGER, root TEXT, signer TEXT)")
+            conn.execute("INSERT INTO local_checkpoint VALUES (?,?,?,?,?,?)",
+                         (anchor.policy, json.dumps(cfg["anchor"], sort_keys=True), initial.epoch,
+                          initial.ticks, cfg["root_key"], cfg["evidence_key"]))
+            return
         conn.execute(
             "CREATE TABLE checkpoint(policy TEXT PRIMARY KEY, head TEXT, observed INTEGER)"
         )
@@ -65,7 +94,11 @@ def initialize(config: Path) -> None:
 
 def evaluate(config: Path, request: Request) -> Decision:
     """Only the operator supplies config, including bootstrap head and public keys."""
+    if not Path(config).is_absolute():
+        raise ValueError("absolute local config path required")
     cfg = read(str(config))
+    if _basis(cfg) == c.LOCAL_ROOT:
+        return _evaluate_local(cfg, request)
     peers = cfg["peers"]
     if not 1 <= len(peers) <= 64:
         raise ValueError("invalid replica count")
@@ -79,17 +112,7 @@ def evaluate(config: Path, request: Request) -> Decision:
         raise ValueError("absolute checkpoint path required")
     bundle = read(cfg["bundle"])
     candidate = c.Head(**bundle["head"])
-    rows = tuple(
-        Relation(
-            r["participant"],
-            r["intent"],
-            Effect(**r["effect"]),
-            r["dimension"],
-            Verdict(r["verdict"]),
-            r["evidence"],
-        )
-        for r in bundle["rows"]
-    )
+    rows = _rows(bundle)
     reports = {}
     blobs = {ref: bytes.fromhex(sig) for ref, sig in bundle["evidence"].items()}
     for peer, settings in peers.items():
@@ -146,31 +169,128 @@ def evaluate(config: Path, request: Request) -> Decision:
         )
         # A rejected continuation cannot restore superseded rights.
         conn.commit()
-        if acquired.tip is not None:
-            history = tuple(
-                c.Event(
-                    e["participant"],
-                    e["intent"],
-                    Effect(**e["effect"]),
-                    Phase(e["phase"]),
-                    e["at"],
-                    e["previous"],
-                    e["contribution"],
-                    e["evidence"],
-                )
-                for e in bundle["events"]
+        return _decide(bundle, request, acquired, candidate, checked, blobs, verify)
+
+
+def _rows(bundle):
+    return tuple(
+        Relation(
+            r["participant"],
+            r["intent"],
+            Effect(**r["effect"]),
+            r["dimension"],
+            Verdict(r["verdict"]),
+            r["evidence"],
+        )
+        for r in bundle["rows"]
+    )
+
+
+def _decide(bundle, request, acquired, candidate, checked, blobs, verify):
+    if acquired.tip is not None:
+        history = tuple(
+            c.Event(
+                e["participant"],
+                e["intent"],
+                Effect(**e["effect"]),
+                Phase(e["phase"]),
+                e["at"],
+                e["previous"],
+                e["contribution"],
+                e["evidence"],
             )
-            if not history or request != Request(
-                history[-1].participant, history[-1].intent, (history[-1].effect,)
-            ):
-                raise ValueError("history does not match operation")
-            return c.resume(
-                history,
-                acquired.tip,
-                acquired,
-                candidate.digest,
-                checked,
-                blobs.__getitem__,
-                verify,
-            )
-        return acquired.evaluate(request, checked, candidate.digest)
+            for e in bundle["events"]
+        )
+        if not history or request != Request(
+            history[-1].participant, history[-1].intent, (history[-1].effect,)
+        ):
+            raise ValueError("history does not match operation")
+        return c.resume(
+            history,
+            acquired.tip,
+            acquired,
+            candidate.digest,
+            checked,
+            blobs.__getitem__,
+            verify,
+        )
+    return acquired.evaluate(request, checked, candidate.digest)
+
+
+def _signature_verifier(signer):
+    def verify(statement, signature):
+        try:
+            signer.verify(signature, statement)
+            return True
+        except InvalidSignature:
+            return False
+    return verify
+
+
+def _evaluate_local(cfg: dict, request: Request) -> Decision:
+    anchor = c.Head(**cfg["anchor"])
+    db = Path(cfg["database"])
+    if not db.is_absolute():
+        raise ValueError("absolute checkpoint path required")
+    bundle = read(cfg["bundle"])
+    candidate = c.Head(**bundle["head"])
+    rows = _rows(bundle)
+    blobs = {ref: bytes.fromhex(sig) for ref, sig in bundle["evidence"].items()}
+    verify_root = _signature_verifier(key(cfg["root_key"]))
+    verify = _signature_verifier(key(cfg["evidence_key"]))
+    with closing(sqlite3.connect(db.as_uri() + "?mode=rw", uri=True, timeout=5)) as conn, conn:
+        conn.execute("BEGIN IMMEDIATE")
+        record = conn.execute(
+            "SELECT head,epoch,ticks,root,signer FROM local_checkpoint WHERE policy=?",
+            (anchor.policy,),
+        ).fetchone()
+        if not record or record[3:] != (cfg["root_key"], cfg["evidence_key"]):
+            raise ValueError("unprovisioned local root or changed evidence signer")
+        checkpoint = c.Head(**json.loads(record[0]))
+        if checkpoint.generation < anchor.generation or (
+            checkpoint.generation == anchor.generation and checkpoint != anchor
+        ):
+            raise ValueError("local checkpoint predates configured anchor")
+        floor = c.BootSample(record[1], record[2])
+        if floor.epoch != cfg["boot_epoch"]:
+            raise ValueError("configured boot epoch mismatch")
+        sample = boot_clock.sample()
+        if sample.epoch != floor.epoch or sample.ticks < floor.ticks:
+            raise ValueError("boot changed or monotonic clock rollback")
+        if sample.ticks >= bundle["end"]:
+            # Observe expiry durably even when no acquisition can be returned.
+            conn.execute("UPDATE local_checkpoint SET ticks=? WHERE policy=?", (sample.ticks, anchor.policy))
+            conn.commit()
+            raise ValueError("expired local observation")
+        acquired = c.acquire_local(
+            candidate, checkpoint, rows, floor=floor, sample=sample,
+            start=bundle["start"], end=bundle["end"], tip=bundle.get("tip"),
+            root_evidence=bundle["root_evidence"], fetch=blobs.__getitem__,
+            verify_root=verify_root, verify=verify,
+        )
+        checked = boot_clock.sample()
+        if c.local_freshness(candidate, checkpoint, sample, checked,
+                             bundle["start"], bundle["end"]) != c.P:
+            if checked.epoch == sample.epoch and checked.ticks >= sample.ticks:
+                conn.execute("UPDATE local_checkpoint SET ticks=? WHERE policy=?", (checked.ticks, anchor.policy))
+                conn.commit()
+            raise ValueError("local observation expired or clock changed during verification")
+        conn.execute("UPDATE local_checkpoint SET head=?, ticks=? WHERE policy=?",
+                     (json.dumps(bundle["head"], sort_keys=True), checked.ticks, anchor.policy))
+        # Commit a verified successor even when the requested continuation is rejected.
+        conn.commit()
+
+        decision = _decide(bundle, request, acquired, candidate, checked, blobs, verify)
+        conn.execute("BEGIN IMMEDIATE")
+        head, ticks = conn.execute("SELECT head,ticks FROM local_checkpoint WHERE policy=?",
+                                   (anchor.policy,)).fetchone()
+        final = boot_clock.sample()
+        if (c.Head(**json.loads(head)) != candidate or final.ticks < ticks
+                or c.local_freshness(candidate, candidate, checked, final,
+                                     bundle["start"], bundle["end"]) != c.P):
+            if final.epoch == floor.epoch and final.ticks >= ticks:
+                conn.execute("UPDATE local_checkpoint SET ticks=? WHERE policy=?", (final.ticks, anchor.policy))
+                conn.commit()
+            raise ValueError("local checkpoint or clock changed during evaluation")
+        conn.execute("UPDATE local_checkpoint SET ticks=? WHERE policy=?", (final.ticks, anchor.policy))
+        return decision

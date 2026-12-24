@@ -1,0 +1,46 @@
+mncs 0.18;
+
+// A provider selects the basis independently of the request. Missing or
+// out-of-window observations never authorize work. Forks, clock reversal
+// and crossing trust domains are explicit failures.
+module mncs.rights.freshness.v01;
+
+enum Basis { PeerQuorum, LocalRootMonotonic }
+enum Link { Pinned, Successor, Broken }
+enum Epoch { Wall, SameBoot, ChangedBoot }
+enum Window { Current, Outside, Reversed }
+enum Verdict { Pass, Fail, Unknown }
+
+fn freshness(basis: Basis, link: Link, epoch: Epoch, window: Window, evidence: Verdict) -> (result: Verdict) {
+    let bound: Verdict = match basis {
+        Basis.PeerQuorum => match epoch {
+            Epoch.Wall => Verdict.Pass,
+            Epoch.SameBoot => Verdict.Fail,
+            Epoch.ChangedBoot => Verdict.Fail,
+        },
+        Basis.LocalRootMonotonic => match epoch {
+            Epoch.Wall => Verdict.Fail,
+            Epoch.SameBoot => Verdict.Pass,
+            Epoch.ChangedBoot => Verdict.Fail,
+        },
+    };
+    let current: Verdict = match window {
+        Window.Reversed => Verdict.Fail,
+        Window.Current => evidence,
+        Window.Outside => match evidence {
+            Verdict.Fail => Verdict.Fail,
+            Verdict.Unknown => Verdict.Unknown,
+            Verdict.Pass => Verdict.Unknown,
+        },
+    };
+    let checked: Verdict = match bound {
+        Verdict.Pass => current,
+        Verdict.Unknown => Verdict.Unknown,
+        Verdict.Fail => Verdict.Fail,
+    };
+    return match link {
+        Link.Pinned => checked,
+        Link.Successor => checked,
+        Link.Broken => Verdict.Fail,
+    };
+}
