@@ -38,6 +38,7 @@ from __future__ import annotations
 import json
 from typing import Any
 
+from ._finite import lookup, truth
 from .policy_diagnostics import (
     POLICY_DIAGNOSTIC_GATE_BY_CODE,
     POLICY_DIAGNOSTIC_SCHEMA_VERSION,
@@ -47,6 +48,10 @@ CHECK_RESULT_SCHEMA_VERSION = "mncs.check-result/1"
 MAX_RIGHTS_DIAGNOSTIC_COUNT = 8
 MAX_RIGHTS_DIAGNOSTIC_BYTES = 64 * 1024
 
+_OUTCOME_NAMES = {
+    "pass": "Pass", "blocked": "Blocked", "invalid": "Invalid", "unknown": "Unknown",
+    "pass-with-findings": "PassWithFindings", "review-required": "ReviewRequired",
+}
 PASS_OUTCOMES = frozenset({"pass"})
 FAIL_OUTCOMES = frozenset({"blocked", "invalid"})
 UNKNOWN_OUTCOMES = frozenset({"pass-with-findings", "review-required", "unknown"})
@@ -253,23 +258,19 @@ def classify_report(report: Any) -> tuple[str | None, list[str], str | None]:
         return None, [], "rights report claims pass for a structurally invalid manifest"
     if normalized == "invalid" and structural_valid is True:
         return None, [], "rights report claims invalid for a structurally valid manifest"
-    if normalized in PASS_OUTCOMES:
-        verdict = "PASS"
-    elif normalized in FAIL_OUTCOMES:
-        verdict = "FAIL"
-    else:
-        verdict = "UNKNOWN"
-        if normalized not in UNKNOWN_OUTCOMES:
-            unresolved.append(
-                f"rights outcome {outcome!r} unrecognized; treated as UNKNOWN (vocabulary drift)"
-            )
+    variant = _OUTCOME_NAMES.get(normalized, "Unrecognized")
+    claim = lookup("check_projection.project_outcome", variant)
+    verdict = lookup("check_projection.apply_binding", claim, truth(identity_matches is not False))
+    if variant == "Unrecognized":
+        unresolved.append(
+            f"rights outcome {outcome!r} unrecognized; treated as UNKNOWN (vocabulary drift)"
+        )
     if identity_matches is False:
-        if verdict == "PASS":
-            verdict = "FAIL"
+        if verdict != claim:
             unresolved.append("manifest identity mismatch: binding failure downgrades pass to FAIL")
         else:
             unresolved.append("manifest identity mismatch")
-    return verdict, unresolved, None
+    return verdict.upper(), unresolved, None
 
 
 def _project_policy_diagnostics(

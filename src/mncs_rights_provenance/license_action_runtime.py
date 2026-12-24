@@ -19,6 +19,9 @@ from importlib.resources import files
 from pathlib import Path
 from typing import Any
 
+from ._finite import lookup
+from ._gen8_boundaries import ACTION_SOURCE
+
 MODULE = "mncs.rights.license_actions.v01"
 _SOURCE_NAME = "rights_license_actions.mncs"
 _MAX_SOURCE_BYTES = 64 * 1024
@@ -363,4 +366,13 @@ def classify_action_relation(action: str, condition_id: str) -> str:
     """Return the native relation string for one indexed condition and action."""
     if action not in _ACTION_VARIANTS or condition_id not in _CONDITION_VARIANTS:
         raise NativeActionRuntimeError("action or condition has no MNCS finite-value binding")
+    backend = os.environ.get("MNCS_RP_ACTION_BACKEND", "live")
+    if backend == "gen8":
+        if hashlib.sha256(_source_bytes()).hexdigest() != ACTION_SOURCE:
+            raise NativeActionRuntimeError("packaged action source differs from Gen 8 qualification")
+        relation = lookup("license_actions.action_relation", _ACTION_VARIANTS[action][0],
+                          _CONDITION_VARIANTS[condition_id][0])
+        return _RELATION_VARIANTS[relation][0]
+    if backend != "live":
+        raise NativeActionRuntimeError("unsupported MNCS action backend")
     return _cached_relations()[(action, condition_id)]

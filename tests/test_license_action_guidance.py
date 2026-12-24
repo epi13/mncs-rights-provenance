@@ -20,6 +20,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def _native_runtime_configured() -> bool:
+    if os.environ.get("MNCS_RP_ACTION_BACKEND") == "gen8":
+        return True
     selected = os.environ.get("MNCS_BIN") or os.environ.get("MNCS")
     return bool(selected and (Path(selected).is_file() or shutil.which(selected)))
 
@@ -173,6 +175,7 @@ def test_unknown_license_and_exception_remain_unresolved() -> None:
 
 
 def test_missing_native_runtime_fails_closed_without_host_classification(monkeypatch) -> None:
+    monkeypatch.delenv("MNCS_RP_ACTION_BACKEND", raising=False)
     monkeypatch.delenv("MNCS_BIN", raising=False)
     monkeypatch.delenv("MNCS", raising=False)
 

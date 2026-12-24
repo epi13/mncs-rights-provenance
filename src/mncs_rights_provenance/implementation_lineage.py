@@ -10,6 +10,8 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 from typing import Any
 
+from ._finite import BOUNDARIES, lookup
+
 SCHEMA_VERSION = "mncs.rights-provenance.implementation-lineage/0.1.0"
 EXTENSION_KEY = "mncs-rights:implementation-lineage"
 MAX_COMPONENTS = 64
@@ -50,7 +52,7 @@ def implementation_component_status(
     has_evidence: int,
     has_verified_verifier: int,
 ) -> str:
-    """Host mirror of ``implementation_component_status`` in the MNCS core."""
+    """Gen 8 projection of ``implementation_component_status`` in the MNCS core."""
     values = (representation, origin, evidence_state, has_evidence, has_verified_verifier)
     if any(not isinstance(value, int) or isinstance(value, bool) for value in values):
         return "Invalid"
@@ -62,34 +64,20 @@ def implementation_component_status(
         return "Invalid"
     if has_evidence not in (0, 1) or has_verified_verifier not in (0, 1):
         return "Invalid"
-    if EVIDENCE_STATE_ORDER[evidence_state] == "unavailable":
-        if (
-            REPRESENTATION_ORDER[representation] == "unknown"
-            and ORIGIN_ORDER[origin] == "unknown"
-            and has_evidence == 0
-        ):
-            return "Unknown"
-        return "Invalid"
-    if has_evidence == 0:
-        return "Invalid"
-    if (
-        EVIDENCE_STATE_ORDER[evidence_state] == "verified-attestation"
-        and has_verified_verifier == 0
-    ):
-        return "Invalid"
-    if REPRESENTATION_ORDER[representation] == "unknown" and ORIGIN_ORDER[origin] == "unknown":
-        return "Unknown"
-    return "Known"
+    key = "implementation_lineage.implementation_component_status"
+    domains = BOUNDARIES[key][0]
+    return lookup(key, domains[0][representation], domains[1][origin], domains[2][evidence_state],
+                  has_evidence, has_verified_verifier)
 
 
 def implementation_lineage_status(known_components: int, total_components: int) -> str:
-    """Host mirror of the bounded aggregate status in the MNCS core."""
+    """Gen 8 projection of the bounded aggregate status in the MNCS core."""
     values = (known_components, total_components)
     if any(not isinstance(value, int) or isinstance(value, bool) or value < 0 for value in values):
         return "Invalid"
-    if known_components > total_components:
-        return "Invalid"
-    return "Unknown" if known_components == 0 else "Partial"
+    # Preserve known > total and known == 0 using representative counts.
+    return lookup("implementation_lineage.implementation_lineage_status",
+                  int(known_components != 0), int(total_components >= known_components))
 
 
 def _text(value: Any, label: str, limit: int) -> str:

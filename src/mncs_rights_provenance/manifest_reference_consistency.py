@@ -1,6 +1,8 @@
-"""Host mirror of the normative manifest-reference consistency core."""
+"""Gen 8 projection of the normative manifest-reference consistency core."""
 
 from __future__ import annotations
+
+from ._finite import lookup
 
 
 def repeated_reference_metadata_conflict(
@@ -24,15 +26,13 @@ def repeated_reference_metadata_conflict(
     )
     if any(type(value) is not int or value < 0 for value in values):
         raise ValueError("comparison flags must be non-negative integers")
-    if any(value > 1 for value in values):
-        return 2
-    if same_reference == 0:
-        return 0
-    return int(any(value == 0 for value in values[1:]))
+    return lookup("manifest_reference_consistency.repeated_reference_metadata_conflict",
+                  *(min(value, 2) for value in values))
 
 
 def compatibility_review_required(distinct_declaration_count: int) -> int:
     """Return 1 only when more than one distinct declaration is present."""
     if type(distinct_declaration_count) is not int or not 0 <= distinct_declaration_count < 2**64:
         raise ValueError("distinct declaration count must be a u64 integer")
-    return int(distinct_declaration_count > 1)
+    return lookup("manifest_reference_consistency.compatibility_review_required",
+                  min(distinct_declaration_count, 2))

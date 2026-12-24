@@ -1,9 +1,10 @@
 """Index the exhaustive, row-major Gen 8 projection. No host policy fallback."""
+from ._gen8_boundaries import TABLES as BOUNDARIES
 from ._gen8_decisions import TABLES as DECISIONS
 from ._gen8_finite import TABLES as FINITE
 from ._gen8_tables import TABLES as CORE
 
-TABLES = CORE | FINITE | DECISIONS
+TABLES = CORE | FINITE | DECISIONS | BOUNDARIES
 
 
 def truth(value: bool) -> str:

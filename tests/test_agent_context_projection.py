@@ -24,6 +24,8 @@ PROFILE_ID = "mncs-rights-provenance/native-open@0.1.0"
 
 
 def _native_runtime_configured() -> bool:
+    if os.environ.get("MNCS_RP_ACTION_BACKEND") == "gen8":
+        return True
     selected = os.environ.get("MNCS_BIN") or os.environ.get("MNCS")
     return bool(selected and (Path(selected).is_file() or shutil.which(selected)))
 

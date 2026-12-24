@@ -1,0 +1,73 @@
+{
+  "generation": "gen8_839a18e71119",
+  "compiler_sha256": "3d7af717132881f77f85c34464d258d8c5c01aa7ddf40add3a2ffe798641734f",
+  "vm_sha256": "e8e71aae56f730cfb028839d420a4107acdd5eda470f8efcbc748a14bd577530",
+  "modules": {
+    "implementation_lineage": {
+      "source": "implementation_lineage.mncs",
+      "sha256": "e8f51aefa7f59875ad2b311c6784deff2d28e123658ecb36970483d560971749",
+      "functions": {
+        "implementation_component_status": {
+          "rows": 720,
+          "cases": 14,
+          "artifact": "88a635d2a27d7f8d7206a817ab15ba51969d7c27a827eac84e2b31769a3fb166"
+        },
+        "implementation_lineage_status": {
+          "rows": 4,
+          "cases": 4,
+          "artifact": "727121c3bf6eb24b2cb4719a6a710d655e7732d282ddad237608e28512d74f64"
+        }
+      },
+      "corpus": "implementation-lineage-corpus.json",
+      "corpus_sha256": "96327f4c66d657a4af0ea6ec8f4ae55688cc167928fcf28573802a3f2dc99249"
+    },
+    "manifest_reference_consistency": {
+      "source": "manifest_reference_consistency.mncs",
+      "sha256": "38965913084f819ef79745c8cc3c268c70c72e28e770a77534f50a8a9e360cb4",
+      "functions": {
+        "repeated_reference_metadata_conflict": {
+          "rows": 2187,
+          "cases": 9,
+          "artifact": "9bd55c4f6b1d261f909bbb1f1bf01890ca585a1706117b8bc207a25c8947001d"
+        },
+        "compatibility_review_required": {
+          "rows": 3,
+          "cases": 4,
+          "artifact": "83b49b24feca2119b7bfa9895ec0771e9f6ef1bc9aebf5959bb6515369058116"
+        }
+      },
+      "corpus": "manifest-reference-consistency-corpus.json",
+      "corpus_sha256": "ee79806766e2bf3848e38a004800d077e6de36393ec86af3611c3dc2194adce4"
+    },
+    "check_projection": {
+      "source": "check_projection.mncs",
+      "sha256": "a792a3714dae100e76debce71c79c19a7f1d550f4c1993b735bcef1b508ed588",
+      "functions": {
+        "project_outcome": {
+          "rows": 7,
+          "cases": 0,
+          "artifact": "326933ac2d10fc1e9080ecf6e16f36f85f3ae9c3d98cbb79cb52c78211bc0b74"
+        },
+        "apply_binding": {
+          "rows": 6,
+          "cases": 0,
+          "artifact": "1a86a158e8de08e74c132b90726810fe24bc85ce8530cdde55fd61b08918d575"
+        }
+      }
+    },
+    "license_actions": {
+      "source": "rights_license_actions.mncs",
+      "sha256": "eb56103d80cb160b398a6054a55eabb23d4128531725aa85d22706fd5b82f849",
+      "functions": {
+        "action_relation": {
+          "rows": 22,
+          "cases": 22,
+          "artifact": "438c78738c655ee03eddeff5c8f7d234854aac40b40562d7bd31add60ebd7ad7"
+        }
+      },
+      "corpus": "license-action-guidance-corpus.json",
+      "corpus_sha256": "ec50271a26616669125055e3b41ff2432705faa664e9d620ccca4feb88d8d37a"
+    }
+  },
+  "tables_sha256": "bcc4ba991e1e30a235293b138388fb6d6bd71c0019c58de2d5303639786d8f7c"
+}
