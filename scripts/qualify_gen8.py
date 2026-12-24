@@ -52,35 +52,39 @@ def finite(module, kind, variants, index):
                        "discriminant": index}}
 
 
-def enumerate_inputs(data, module):
-    # Only the two closed, payload-free enum cores are supported.
+def enumerate_inputs(data, module, exclude=()):
+    # Only closed, payload-free enum cores are supported.
     text = re.sub(r"//.*", "", data.decode())
-    enums = {kind: [v.strip() for v in body.split(",")]
+    enums = {kind: [v.strip() for v in body.rstrip().removesuffix(",").split(",")]
              for kind, body in re.findall(r"enum (\w+)\s*\{([^}]+)\}", text)}
     signatures = re.findall(r"fn (\w+)\(([^)]*)\) -> \(result: (\w+)\)", text)
     if len(signatures) != len(re.findall(r"\bfn\s+", text)):
         raise ValueError("unsupported function signature")
     for fn, params, result in signatures:
-        kinds = [p.split(":")[1].strip() for p in params.split(",")]
+        if fn in exclude:
+            continue
+        kinds = [p.split(":")[1].strip() for p in params.rstrip().removesuffix(",").split(",")]
         domains = [enums[k] for k in kinds]
         vectors = [[finite(module, k, vs, i) for i in range(len(vs))]
                    for k, vs in zip(kinds, domains)]
         yield fn, domains, result, enums[result], list(itertools.product(*vectors))
 
 
-def qualify(folder, compiler, name, tables):
-    source = ROOT / "language" / f"rights_{name}.mncs"
-    corpus = ROOT / "language/corpora" / f"{name}-corpus.json"
+def qualify(folder, compiler, name, tables, *, source_name=None, corpus_name=None, exclude=()):
+    source = ROOT / "language" / (source_name or f"rights_{name}.mncs")
+    corpus = ROOT / "language/corpora" / f"{corpus_name or name}-corpus.json"
     module = f"mncs.rights.{name}.v01"
     groups = {}
     for case in json.loads(corpus.read_text())["cases"]:
         target = case["request"]["target"]
         if target["module"] != module:
             raise ValueError(target)
+        if target["function"] in exclude:
+            continue
         groups.setdefault(target["function"], []).append(case)
     data = source.read_bytes()
     signatures = {}
-    for fn, domains, result, variants, vectors in enumerate_inputs(data, module):
+    for fn, domains, result, variants, vectors in enumerate_inputs(data, module, exclude):
         signatures[fn] = domains, result, variants, vectors
         groups.setdefault(fn, [])
     args = hosted._build_project_args([("00_" + source.name, source, data)], 0, stride=1024)
@@ -101,6 +105,8 @@ def qualify(folder, compiler, name, tables):
         artifact.write_text(json.dumps(sealed, sort_keys=True, separators=(",", ":")))
         subprocess.run([VM, "admit", "--artifact", artifact], check=True, stdout=subprocess.DEVNULL)
         domains, result, variants, vectors = signatures[fn]
+        if len(variants) > 10:
+            raise ValueError("projection requires single-digit indices")
         probes = [call(str(i), module, fn, args, 20_000_000) for i, args in enumerate(vectors)]
         actual = batch(folder, artifact, probes + [
             call(c["id"], module, fn, c["request"]["arguments"], 20_000_000) for c in cases])

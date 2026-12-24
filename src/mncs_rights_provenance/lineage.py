@@ -13,6 +13,8 @@ from collections.abc import Mapping
 from dataclasses import dataclass, field
 from typing import Any
 
+from ._finite import lookup, truth
+
 from .artifact_binding import validate_native_artifact_binding
 from .authority import (
     AuthorityClaim,
@@ -26,9 +28,6 @@ from .implementation_lineage import (
     normalize_implementation_lineage,
 )
 from .promotion import (
-    VERDICT_FAIL,
-    VERDICT_PASS,
-    VERDICT_UNKNOWN,
     PromotionInputs,
     promotion_inputs_from_dict,
 )
@@ -195,16 +194,13 @@ def lineage_verdict(
     evidence_bound: bool,
     tamper_detected: bool,
 ) -> str:
-    """Normative lineage-completeness verdict (mirrors the MNCS-language core).
+    """Normative lineage-completeness verdict (Gen 8 projection).
 
     Tampering is FAIL. Anything missing is UNKNOWN — a lineage record never
     passes on partial evidence, and missing fields are never invented.
     """
-    if tamper_detected:
-        return VERDICT_FAIL
-    if has_changeset and has_derivation and has_producer and evidence_bound:
-        return VERDICT_PASS
-    return VERDICT_UNKNOWN
+    return lookup("pressure.lineage_verdict", truth(has_changeset), truth(has_derivation),
+                  truth(has_producer), truth(evidence_bound), truth(tamper_detected)).lower()
 
 
 def lineage_record_from_dict(value: Mapping[str, Any]) -> LineageRecord:

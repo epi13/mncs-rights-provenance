@@ -1,5 +1,12 @@
 """Index the exhaustive, row-major Gen 8 projection. No host policy fallback."""
-from ._gen8_tables import TABLES
+from ._gen8_finite import TABLES as FINITE
+from ._gen8_tables import TABLES as CORE
+
+TABLES = CORE | FINITE
+
+
+def truth(value: bool) -> str:
+    return "Yes" if value else "No"
 
 
 def lookup(key, *args):

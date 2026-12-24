@@ -12,6 +12,8 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Any
 
+from ._finite import lookup
+
 from .policy_diagnostics import collect_source_license_evidence
 
 ORIGIN_CODES = {
@@ -189,21 +191,27 @@ POLICY_INPUT_VERSION = "0.3.1"
 
 
 def _classify_source_license_status(status: str, *, evidence_verified: bool) -> str:
-    """Mirror the normative MNCS source-license evidence classifier.
+    """Project the normative MNCS source-license evidence classifier.
 
     ``evidence_verified`` must come from a trusted verifier outside the
     manifest. The manifest adapter intentionally always passes ``False``:
     confidence labels and evidence references are declarations, not proof.
     """
 
-    if not evidence_verified:
-        return "unverified"
+    variant = {
+        "compatible": "Compatible",
+        "incompatible": "Incompatible",
+        "not-applicable": "NotApplicable",
+    }.get(status, "Unknown")
+    result = lookup("source_license_status.classify_source_license_status", variant,
+                    "Verified" if evidence_verified else "Unverified")
     return {
-        "compatible": "verified-compatible",
-        "incompatible": "verified-incompatible",
-        "unknown": "verified-unknown",
-        "not-applicable": "verified-not-applicable",
-    }.get(status, "verified-unknown")
+        "Unverified": "unverified",
+        "VerifiedCompatible": "verified-compatible",
+        "VerifiedIncompatible": "verified-incompatible",
+        "VerifiedUnknown": "verified-unknown",
+        "VerifiedNotApplicable": "verified-not-applicable",
+    }[result]
 
 
 __all__ = [

@@ -13,7 +13,9 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Any
 
-from .promotion import VERDICT_FAIL, VERDICT_PASS, VERDICT_UNKNOWN, VERDICTS
+from ._finite import lookup, truth
+
+from .promotion import VERDICT_UNKNOWN, VERDICTS
 
 ACTOR_TYPES = frozenset({"human", "model", "agent", "tool", "organization", "unknown"})
 
@@ -103,19 +105,14 @@ class AuthorityClaim:
 def authority_verdict(
     *, scope_matches: bool, evidence_present: bool, approval_present: bool
 ) -> str:
-    """Normative scoped-authority verdict (mirrors the MNCS-language core).
+    """Normative scoped-authority verdict (Gen 8 projection).
 
     - scope mismatch is FAIL (explicitly out of scope);
     - missing evidence or approval is UNKNOWN, never PASS;
     - PASS requires scope match plus present evidence and approval basis.
     """
-    if not scope_matches:
-        return VERDICT_FAIL
-    if not evidence_present:
-        return VERDICT_UNKNOWN
-    if not approval_present:
-        return VERDICT_UNKNOWN
-    return VERDICT_PASS
+    return lookup("pressure.authority_verdict", truth(scope_matches),
+                  truth(evidence_present), truth(approval_present)).lower()
 
 
 def actor_ref_from_dict(value: Mapping[str, Any]) -> ActorRef:

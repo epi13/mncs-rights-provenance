@@ -7,7 +7,7 @@ per-dimension breakdown alongside the summary.
 
 The normative semantics live in MNCS-language
 (``language/pressure_provenance.mncs``, module ``mncs.rights.pressure.v01``);
-this module mirrors them and is pinned by
+this module folds the generated binary verdict projection and is pinned by
 ``conformance/pressure-golden-vectors.json``.
 """
 
@@ -16,6 +16,8 @@ from __future__ import annotations
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 from typing import Any
+
+from ._finite import lookup
 
 VERDICT_PASS = "pass"
 VERDICT_FAIL = "fail"
@@ -34,21 +36,12 @@ DIMENSIONS = (
     "policy",
 )
 
-_RANK = {VERDICT_PASS: 0, VERDICT_UNKNOWN: 1, VERDICT_FAIL: 2}
-_NAME_BY_RANK = {rank: name for name, rank in _RANK.items()}
-
-
 def combine_verdict(left: str, right: str) -> str:
-    """Combine two tri-state verdicts: FAIL dominates UNKNOWN dominates PASS."""
-    try:
-        left_rank = _RANK[left]
-    except KeyError:
-        raise ValueError(f"invalid verdict: {left!r}") from None
-    try:
-        right_rank = _RANK[right]
-    except KeyError:
-        raise ValueError(f"invalid verdict: {right!r}") from None
-    return _NAME_BY_RANK[max(left_rank, right_rank)]
+    """Combine two verdicts using the Gen 8 pressure projection."""
+    for value in (left, right):
+        if value not in VERDICTS:
+            raise ValueError(f"invalid verdict: {value!r}")
+    return lookup("pressure.combine_verdict", left.capitalize(), right.capitalize()).lower()
 
 
 @dataclass(frozen=True)
