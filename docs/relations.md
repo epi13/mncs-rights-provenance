@@ -145,3 +145,8 @@ are excluded from wildcard imports. Existing legal and licensing records
 retain their original meanings.
 
 See [signed provider deployment](signed-provider.md) for transport, signature verification and durable checkpoints.
+
+## Explicit scope delegation
+
+See [Phase III-A](phase-III-A.md) for the separate, provider-verified
+hierarchy view. Exact snapshots never infer delegation from resource names.

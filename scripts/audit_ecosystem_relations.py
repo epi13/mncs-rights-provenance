@@ -39,6 +39,8 @@ RP_PYTHON_CATEGORIES: dict[str, tuple[str, str]] = {
     "lineage.py": ("host-mirror+host-only-semantic", "language/pressure_provenance.mncs"),
     "claims.py": ("host-mirror+host-only-semantic", "language/rights_claims.mncs"),
     "governance.py": ("host-mirror+host-only-semantic", "language/rights_governance.mncs"),
+    "hierarchy.py": ("host-mirror+host-only-semantic", "language/rights_hierarchy.mncs"),
+    "_gen8_hierarchy.py": ("generated-projection", "language/rights_hierarchy.mncs"),
     "relations.py": ("host-mirror+host-only-semantic", "language/rights_relations.mncs"),
     "implementation_lineage.py": ("host-mirror+host-only-semantic", "language/implementation_lineage.mncs"),
     "manifest_reference_consistency.py": ("host-mirror", "language/manifest_reference_consistency.mncs"),

@@ -2,9 +2,10 @@
 from ._gen8_boundaries import TABLES as BOUNDARIES
 from ._gen8_decisions import TABLES as DECISIONS
 from ._gen8_finite import TABLES as FINITE
+from ._gen8_hierarchy import TABLES as HIERARCHY
 from ._gen8_tables import TABLES as CORE
 
-TABLES = CORE | FINITE | DECISIONS | BOUNDARIES
+TABLES = CORE | FINITE | DECISIONS | BOUNDARIES | HIERARCHY
 
 
 def truth(value: bool) -> str:

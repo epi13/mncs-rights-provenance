@@ -17,7 +17,10 @@ from ._finite import lookup, truth
 
 from .promotion import VERDICT_UNKNOWN, VERDICTS
 
-ACTOR_TYPES = frozenset({"human", "model", "agent", "tool", "organization", "unknown"})
+ACTOR_TYPES = frozenset({
+    "human", "model", "agent", "tool", "organization", "unknown",
+    "daemon", "process", "init", "machine", "package_manager",
+})
 
 ACTOR_CLASSES = frozenset(
     {

@@ -224,28 +224,24 @@ class Snapshot:
             if self.start <= now < self.end and self.digest == current_digest
             else Verdict.UNKNOWN
         )
-        findings = []
-        eligible = fresh
-        coordination = Verdict.PASS
-        for e in sorted(request.effects):
-            checks = []
-            for dim in DIMENSIONS:
-                key = (request.participant, request.intent, e, dim)
-                finding = self._index.get(key, Finding(e, dim, Verdict.UNKNOWN, ()))
-                findings.append(finding)
-                checks.append(finding.verdict)
-            eligible = combine_verdict(eligible, eligibility(*checks[:-1]))
-            coordination = combine_verdict(coordination, checks[-1])
-        return Decision(
-            request,
-            self.digest,
-            now,
-            eligible,
-            coordination,
-            response(eligible, coordination),
-            tuple(findings),
-            fresh,
-        )
+        groups = tuple(self._facts(request, effect) for effect in sorted(request.effects))
+        return _decision(request, self.digest, now, fresh, groups)
+
+    def _facts(self, request: Request, effect: Effect) -> tuple[Finding, ...]:
+        prefix = (request.participant, request.intent, effect)
+        return tuple(self._index.get((*prefix, dim), Finding(effect, dim, Verdict.UNKNOWN, ()))
+                     for dim in DIMENSIONS)
+
+
+def _decision(request: Request, digest: str, now: int, fresh: Verdict,
+              groups: tuple[tuple[Finding, ...], ...]) -> Decision:
+    """Apply the same atomic fold to exact and explicitly delegated effects."""
+    eligible, coordination = fresh, Verdict.PASS
+    for facts in groups:
+        eligible = combine_verdict(eligible, eligibility(*(f.verdict for f in facts[:-1])))
+        coordination = combine_verdict(coordination, facts[-1].verdict)
+    return Decision(request, digest, now, eligible, coordination, response(eligible, coordination),
+                    tuple(f for facts in groups for f in facts), fresh)
 
 
 class Phase(StrEnum):

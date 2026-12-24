@@ -1,0 +1,31 @@
+mncs 0.18;
+
+// Only explicit, provider-verified delegation composes. An absent local
+// observation differs from an explicit Unknown. No edge grants authority
+// without an eligible parent. Local evidence can only narrow this path.
+module mncs.rights.hierarchy.v01;
+
+enum Verdict { Pass, Fail, Unknown }
+enum LocalRight { Absent, Pass, Fail, Unknown }
+
+fn delegated_right(parent: Verdict, edge: Verdict, local: LocalRight) -> (result: Verdict) {
+    let chain: Verdict = match parent {
+        Verdict.Fail => Verdict.Fail,
+        Verdict.Unknown => match edge {
+            Verdict.Fail => Verdict.Fail,
+            Verdict.Pass => Verdict.Unknown,
+            Verdict.Unknown => Verdict.Unknown,
+        },
+        Verdict.Pass => edge,
+    };
+    return match local {
+        LocalRight.Absent => chain,
+        LocalRight.Pass => chain,
+        LocalRight.Fail => Verdict.Fail,
+        LocalRight.Unknown => match chain {
+            Verdict.Fail => Verdict.Fail,
+            Verdict.Pass => Verdict.Unknown,
+            Verdict.Unknown => Verdict.Unknown,
+        },
+    };
+}

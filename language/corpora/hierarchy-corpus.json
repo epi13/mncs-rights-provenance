@@ -1,0 +1,1554 @@
+{
+ "schema_version": "0.1",
+ "name": "rights-hierarchy-v1",
+ "cases": [
+  {
+   "id": "Pass-Pass-Absent",
+   "request": {
+    "schema_version": "0.1",
+    "step_budget": 4096,
+    "target": {
+     "module": "mncs.rights.hierarchy.v01",
+     "function": "delegated_right"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::LocalRight",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::LocalRight::Absent",
+       "discriminant": 0
+      }
+     }
+    ]
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Pass",
+      "discriminant": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "Pass-Pass-Pass",
+   "request": {
+    "schema_version": "0.1",
+    "step_budget": 4096,
+    "target": {
+     "module": "mncs.rights.hierarchy.v01",
+     "function": "delegated_right"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::LocalRight",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::LocalRight::Pass",
+       "discriminant": 1
+      }
+     }
+    ]
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Pass",
+      "discriminant": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "Pass-Pass-Fail",
+   "request": {
+    "schema_version": "0.1",
+    "step_budget": 4096,
+    "target": {
+     "module": "mncs.rights.hierarchy.v01",
+     "function": "delegated_right"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::LocalRight",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::LocalRight::Fail",
+       "discriminant": 2
+      }
+     }
+    ]
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "Pass-Pass-Unknown",
+   "request": {
+    "schema_version": "0.1",
+    "step_budget": 4096,
+    "target": {
+     "module": "mncs.rights.hierarchy.v01",
+     "function": "delegated_right"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::LocalRight",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::LocalRight::Unknown",
+       "discriminant": 3
+      }
+     }
+    ]
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Unknown",
+      "discriminant": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Pass-Fail-Absent",
+   "request": {
+    "schema_version": "0.1",
+    "step_budget": 4096,
+    "target": {
+     "module": "mncs.rights.hierarchy.v01",
+     "function": "delegated_right"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::LocalRight",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::LocalRight::Absent",
+       "discriminant": 0
+      }
+     }
+    ]
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "Pass-Fail-Pass",
+   "request": {
+    "schema_version": "0.1",
+    "step_budget": 4096,
+    "target": {
+     "module": "mncs.rights.hierarchy.v01",
+     "function": "delegated_right"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::LocalRight",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::LocalRight::Pass",
+       "discriminant": 1
+      }
+     }
+    ]
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "Pass-Fail-Fail",
+   "request": {
+    "schema_version": "0.1",
+    "step_budget": 4096,
+    "target": {
+     "module": "mncs.rights.hierarchy.v01",
+     "function": "delegated_right"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::LocalRight",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::LocalRight::Fail",
+       "discriminant": 2
+      }
+     }
+    ]
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "Pass-Fail-Unknown",
+   "request": {
+    "schema_version": "0.1",
+    "step_budget": 4096,
+    "target": {
+     "module": "mncs.rights.hierarchy.v01",
+     "function": "delegated_right"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::LocalRight",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::LocalRight::Unknown",
+       "discriminant": 3
+      }
+     }
+    ]
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "Pass-Unknown-Absent",
+   "request": {
+    "schema_version": "0.1",
+    "step_budget": 4096,
+    "target": {
+     "module": "mncs.rights.hierarchy.v01",
+     "function": "delegated_right"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::LocalRight",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::LocalRight::Absent",
+       "discriminant": 0
+      }
+     }
+    ]
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Unknown",
+      "discriminant": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Pass-Unknown-Pass",
+   "request": {
+    "schema_version": "0.1",
+    "step_budget": 4096,
+    "target": {
+     "module": "mncs.rights.hierarchy.v01",
+     "function": "delegated_right"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::LocalRight",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::LocalRight::Pass",
+       "discriminant": 1
+      }
+     }
+    ]
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Unknown",
+      "discriminant": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Pass-Unknown-Fail",
+   "request": {
+    "schema_version": "0.1",
+    "step_budget": 4096,
+    "target": {
+     "module": "mncs.rights.hierarchy.v01",
+     "function": "delegated_right"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::LocalRight",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::LocalRight::Fail",
+       "discriminant": 2
+      }
+     }
+    ]
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "Pass-Unknown-Unknown",
+   "request": {
+    "schema_version": "0.1",
+    "step_budget": 4096,
+    "target": {
+     "module": "mncs.rights.hierarchy.v01",
+     "function": "delegated_right"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::LocalRight",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::LocalRight::Unknown",
+       "discriminant": 3
+      }
+     }
+    ]
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Unknown",
+      "discriminant": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Fail-Pass-Absent",
+   "request": {
+    "schema_version": "0.1",
+    "step_budget": 4096,
+    "target": {
+     "module": "mncs.rights.hierarchy.v01",
+     "function": "delegated_right"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::LocalRight",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::LocalRight::Absent",
+       "discriminant": 0
+      }
+     }
+    ]
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "Fail-Pass-Pass",
+   "request": {
+    "schema_version": "0.1",
+    "step_budget": 4096,
+    "target": {
+     "module": "mncs.rights.hierarchy.v01",
+     "function": "delegated_right"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::LocalRight",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::LocalRight::Pass",
+       "discriminant": 1
+      }
+     }
+    ]
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "Fail-Pass-Fail",
+   "request": {
+    "schema_version": "0.1",
+    "step_budget": 4096,
+    "target": {
+     "module": "mncs.rights.hierarchy.v01",
+     "function": "delegated_right"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::LocalRight",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::LocalRight::Fail",
+       "discriminant": 2
+      }
+     }
+    ]
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "Fail-Pass-Unknown",
+   "request": {
+    "schema_version": "0.1",
+    "step_budget": 4096,
+    "target": {
+     "module": "mncs.rights.hierarchy.v01",
+     "function": "delegated_right"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::LocalRight",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::LocalRight::Unknown",
+       "discriminant": 3
+      }
+     }
+    ]
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "Fail-Fail-Absent",
+   "request": {
+    "schema_version": "0.1",
+    "step_budget": 4096,
+    "target": {
+     "module": "mncs.rights.hierarchy.v01",
+     "function": "delegated_right"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::LocalRight",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::LocalRight::Absent",
+       "discriminant": 0
+      }
+     }
+    ]
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "Fail-Fail-Pass",
+   "request": {
+    "schema_version": "0.1",
+    "step_budget": 4096,
+    "target": {
+     "module": "mncs.rights.hierarchy.v01",
+     "function": "delegated_right"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::LocalRight",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::LocalRight::Pass",
+       "discriminant": 1
+      }
+     }
+    ]
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "Fail-Fail-Fail",
+   "request": {
+    "schema_version": "0.1",
+    "step_budget": 4096,
+    "target": {
+     "module": "mncs.rights.hierarchy.v01",
+     "function": "delegated_right"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::LocalRight",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::LocalRight::Fail",
+       "discriminant": 2
+      }
+     }
+    ]
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "Fail-Fail-Unknown",
+   "request": {
+    "schema_version": "0.1",
+    "step_budget": 4096,
+    "target": {
+     "module": "mncs.rights.hierarchy.v01",
+     "function": "delegated_right"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::LocalRight",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::LocalRight::Unknown",
+       "discriminant": 3
+      }
+     }
+    ]
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "Fail-Unknown-Absent",
+   "request": {
+    "schema_version": "0.1",
+    "step_budget": 4096,
+    "target": {
+     "module": "mncs.rights.hierarchy.v01",
+     "function": "delegated_right"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::LocalRight",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::LocalRight::Absent",
+       "discriminant": 0
+      }
+     }
+    ]
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "Fail-Unknown-Pass",
+   "request": {
+    "schema_version": "0.1",
+    "step_budget": 4096,
+    "target": {
+     "module": "mncs.rights.hierarchy.v01",
+     "function": "delegated_right"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::LocalRight",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::LocalRight::Pass",
+       "discriminant": 1
+      }
+     }
+    ]
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "Fail-Unknown-Fail",
+   "request": {
+    "schema_version": "0.1",
+    "step_budget": 4096,
+    "target": {
+     "module": "mncs.rights.hierarchy.v01",
+     "function": "delegated_right"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::LocalRight",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::LocalRight::Fail",
+       "discriminant": 2
+      }
+     }
+    ]
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "Fail-Unknown-Unknown",
+   "request": {
+    "schema_version": "0.1",
+    "step_budget": 4096,
+    "target": {
+     "module": "mncs.rights.hierarchy.v01",
+     "function": "delegated_right"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::LocalRight",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::LocalRight::Unknown",
+       "discriminant": 3
+      }
+     }
+    ]
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "Unknown-Pass-Absent",
+   "request": {
+    "schema_version": "0.1",
+    "step_budget": 4096,
+    "target": {
+     "module": "mncs.rights.hierarchy.v01",
+     "function": "delegated_right"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::LocalRight",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::LocalRight::Absent",
+       "discriminant": 0
+      }
+     }
+    ]
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Unknown",
+      "discriminant": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Unknown-Pass-Pass",
+   "request": {
+    "schema_version": "0.1",
+    "step_budget": 4096,
+    "target": {
+     "module": "mncs.rights.hierarchy.v01",
+     "function": "delegated_right"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::LocalRight",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::LocalRight::Pass",
+       "discriminant": 1
+      }
+     }
+    ]
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Unknown",
+      "discriminant": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Unknown-Pass-Fail",
+   "request": {
+    "schema_version": "0.1",
+    "step_budget": 4096,
+    "target": {
+     "module": "mncs.rights.hierarchy.v01",
+     "function": "delegated_right"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::LocalRight",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::LocalRight::Fail",
+       "discriminant": 2
+      }
+     }
+    ]
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "Unknown-Pass-Unknown",
+   "request": {
+    "schema_version": "0.1",
+    "step_budget": 4096,
+    "target": {
+     "module": "mncs.rights.hierarchy.v01",
+     "function": "delegated_right"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Pass",
+       "discriminant": 0
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::LocalRight",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::LocalRight::Unknown",
+       "discriminant": 3
+      }
+     }
+    ]
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Unknown",
+      "discriminant": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Unknown-Fail-Absent",
+   "request": {
+    "schema_version": "0.1",
+    "step_budget": 4096,
+    "target": {
+     "module": "mncs.rights.hierarchy.v01",
+     "function": "delegated_right"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::LocalRight",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::LocalRight::Absent",
+       "discriminant": 0
+      }
+     }
+    ]
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "Unknown-Fail-Pass",
+   "request": {
+    "schema_version": "0.1",
+    "step_budget": 4096,
+    "target": {
+     "module": "mncs.rights.hierarchy.v01",
+     "function": "delegated_right"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::LocalRight",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::LocalRight::Pass",
+       "discriminant": 1
+      }
+     }
+    ]
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "Unknown-Fail-Fail",
+   "request": {
+    "schema_version": "0.1",
+    "step_budget": 4096,
+    "target": {
+     "module": "mncs.rights.hierarchy.v01",
+     "function": "delegated_right"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::LocalRight",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::LocalRight::Fail",
+       "discriminant": 2
+      }
+     }
+    ]
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "Unknown-Fail-Unknown",
+   "request": {
+    "schema_version": "0.1",
+    "step_budget": 4096,
+    "target": {
+     "module": "mncs.rights.hierarchy.v01",
+     "function": "delegated_right"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Fail",
+       "discriminant": 1
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::LocalRight",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::LocalRight::Unknown",
+       "discriminant": 3
+      }
+     }
+    ]
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "Unknown-Unknown-Absent",
+   "request": {
+    "schema_version": "0.1",
+    "step_budget": 4096,
+    "target": {
+     "module": "mncs.rights.hierarchy.v01",
+     "function": "delegated_right"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::LocalRight",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::LocalRight::Absent",
+       "discriminant": 0
+      }
+     }
+    ]
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Unknown",
+      "discriminant": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Unknown-Unknown-Pass",
+   "request": {
+    "schema_version": "0.1",
+    "step_budget": 4096,
+    "target": {
+     "module": "mncs.rights.hierarchy.v01",
+     "function": "delegated_right"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::LocalRight",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::LocalRight::Pass",
+       "discriminant": 1
+      }
+     }
+    ]
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Unknown",
+      "discriminant": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Unknown-Unknown-Fail",
+   "request": {
+    "schema_version": "0.1",
+    "step_budget": 4096,
+    "target": {
+     "module": "mncs.rights.hierarchy.v01",
+     "function": "delegated_right"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::LocalRight",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::LocalRight::Fail",
+       "discriminant": 2
+      }
+     }
+    ]
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Fail",
+      "discriminant": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "Unknown-Unknown-Unknown",
+   "request": {
+    "schema_version": "0.1",
+    "step_budget": 4096,
+    "target": {
+     "module": "mncs.rights.hierarchy.v01",
+     "function": "delegated_right"
+    },
+    "arguments": [
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Unknown",
+       "discriminant": 2
+      }
+     },
+     {
+      "finite": {
+       "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::LocalRight",
+       "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::LocalRight::Unknown",
+       "discriminant": 3
+      }
+     }
+    ]
+   },
+   "expected": [
+    {
+     "finite": {
+      "type_identity": "mncs:0.2:finite-type:mncs.rights.hierarchy.v01::Verdict",
+      "variant_identity": "mncs:0.2:finite-variant:mncs.rights.hierarchy.v01::Verdict::Unknown",
+      "discriminant": 2
+     }
+    }
+   ]
+  }
+ ]
+}

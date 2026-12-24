@@ -19,6 +19,7 @@ CORPORA = (
     ('source_license_status', 'source-license-status'),
     ('rights_governance', 'governance'),
     ('rights_relations', 'relations'),
+    ('rights_hierarchy', 'hierarchy'),
 )
 BACKENDS = ("research-bytecode", "portable-wasm")
 

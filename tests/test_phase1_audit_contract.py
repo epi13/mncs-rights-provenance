@@ -89,7 +89,11 @@ def test_audit_script_self_only_mode_is_deterministic():
     d2 = json.loads(proc2.stdout)
     assert d1["mode"] == "self-only"
     assert d1["observed_content_digest"] == d2["observed_content_digest"]
-    assert d1["observed"]["rights_provenance_inventory"]["mncs_module_count"] == 11
+    inventory = d1["observed"]["rights_provenance_inventory"]
+    paths = {str(p.relative_to(REPO)) for p in (REPO / "language").glob("*.mncs")}
+    assert "language/rights_hierarchy.mncs" in paths
+    assert inventory["mncs_module_count"] == len(paths)
+    assert {row["path"] for row in inventory["mncs_modules"]} == paths
 
 
 @pytest.mark.parametrize(
