@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 from language.tools.gen_action_guidance_corpus import build
 
+from mncs_rights_provenance.license_action_runtime import NativeActionRuntimeError, _selected_binary
 from mncs_rights_provenance.license_resolution import license_action_guidance
 
 CORPUS = ROOT / "language" / "corpora" / "license-action-guidance-corpus.json"
@@ -56,13 +57,25 @@ HOST_RELATION_TO_CORE = {
 
 
 def mncs_bin() -> str:
-    override = os.environ.get("MNCS_BIN")
-    if override and Path(override).is_file():
-        return override
-    found = shutil.which("mncs")
-    if found:
-        return found
-    pytest.skip("no mncs binary (MNCS_BIN or PATH)")
+    return str(_selected_binary()[0])
+
+
+def test_language_cli_selection(tmp_path, monkeypatch):
+    validator = tmp_path / "standard" / "mncs"
+    language = tmp_path / "language" / "mncs"
+    for path, help_text in [(validator, "offline validator"), (language, "mncs experiment run")]:
+        path.parent.mkdir()
+        path.write_text(f"#!/bin/sh\necho '{help_text}'\n")
+        path.chmod(0o755)
+    monkeypatch.setenv("MNCS", "mncs")
+    monkeypatch.delenv("MNCS_BIN", raising=False)
+    monkeypatch.setenv("PATH", str(validator.parent))
+    with pytest.raises(NativeActionRuntimeError, match="MNCS_BIN"):
+        _selected_binary()
+    monkeypatch.setenv("PATH", os.pathsep.join(map(str, [validator.parent, language.parent])))
+    assert _selected_binary()[0] == language.resolve()
+    monkeypatch.setenv("MNCS_BIN", str(validator))
+    assert _selected_binary()[0] == validator.resolve()
 
 
 def native_runtime_configured() -> bool:

@@ -3,14 +3,14 @@
 from __future__ import annotations
 
 import json
-import os
-import shutil
 import subprocess
 import tempfile
 from copy import deepcopy
 from pathlib import Path
 
 import pytest
+
+from experiment_runner import experiment_runner
 
 from mncs_rights_provenance import governance as host
 
@@ -72,33 +72,13 @@ def test_host_mirror_matches_every_normative_golden_vector() -> None:
         assert _host_vector(vector) == vector["output"].lower(), case["id"]
 
 
-def _mncs_binary() -> str:
-    override = os.environ.get("MNCS_BIN")
-    if override and Path(override).is_file():
-        return override
-    candidates = []
-    found = shutil.which("mncs")
-    if found:
-        candidates.append(found)
-    sibling = ROOT.parent / "mncs-language" / "target" / "release" / "mncs"
-    if sibling.is_file():
-        candidates.append(str(sibling))
-    for candidate in candidates:
-        probe = subprocess.run(
-            [candidate, "experiment", "run"], check=False, capture_output=True, text=True, timeout=15
-        )
-        if probe.returncode == 0 or "invalid choice: 'experiment'" not in probe.stderr:
-            return candidate
-    pytest.skip("no MNCS experiment runner (MNCS_BIN, PATH, or sibling target)")
-
-
 @pytest.mark.parametrize("backend", ["research-bytecode", "portable-wasm"])
 def test_native_corpus_agreement(backend: str) -> None:
     with tempfile.TemporaryDirectory(prefix="mncs-governance-") as temporary:
         output = Path(temporary) / "out"
         proc = subprocess.run(
             [
-                _mncs_binary(),
+                experiment_runner(),
                 "experiment",
                 "run",
                 str(PROGRAM),

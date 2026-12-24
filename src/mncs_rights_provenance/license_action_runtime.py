@@ -14,6 +14,7 @@ import shutil
 import subprocess
 import tempfile
 import threading
+from functools import lru_cache
 from importlib.resources import files
 from pathlib import Path
 from typing import Any
@@ -98,13 +99,47 @@ def native_action_contract_inputs() -> dict[str, Any]:
     }
 
 
+@lru_cache(maxsize=16)
+def _supports_experiment(path: Path, identity: tuple[int, ...]) -> bool:
+    # Include executable metadata in the cache key so rebuilds trigger a probe.
+    try:
+        probe = subprocess.run(
+            [str(path), "--help"], stdin=subprocess.DEVNULL,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=3,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+    return b"experiment run" in probe.stdout
+
+
+def _language_binary_on_path() -> Path:
+    # The offline validator also installs an executable named mncs.
+    for directory in os.get_exec_path():
+        if not os.path.isabs(directory):
+            continue
+        located = shutil.which("mncs", path=directory)
+        if located:
+            path = Path(located)
+            try:
+                info = path.stat()
+                identity = (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns)
+                if _supports_experiment(path, identity):
+                    return path
+            except OSError:
+                continue
+    raise NativeActionRuntimeError(
+        "no mncs language CLI supporting experiment run on PATH; "
+        "set MNCS_BIN to the language executable path"
+    )
+
+
 def _selected_binary() -> tuple[Path, tuple[Any, ...]]:
     selected = os.environ.get("MNCS_BIN") or os.environ.get("MNCS")
     if not selected:
         raise NativeActionRuntimeError(
             "native MNCS runtime is unavailable; set MNCS_BIN or MNCS to its executable path"
         )
-    candidate = Path(selected).expanduser()
+    candidate = _language_binary_on_path() if selected == "mncs" else Path(selected).expanduser()
     if not candidate.is_file() and candidate.parent == Path("."):
         located = shutil.which(selected)
         if located:

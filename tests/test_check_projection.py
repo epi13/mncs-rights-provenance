@@ -571,9 +571,9 @@ def test_mncs_projection_arms_match_host():
 
 
 def test_mncs_projection_compiles_clean():
-    binary = os.environ.get("MNCS_BIN")
-    if not binary:
-        pytest.skip("MNCS_BIN not set")
+    from experiment_runner import experiment_runner
+
+    binary = experiment_runner()
     proc = subprocess.run(
         [binary, "source-study", str(ROOT / "language" / "check_projection.mncs")],
         capture_output=True,
@@ -581,6 +581,7 @@ def test_mncs_projection_compiles_clean():
         cwd=str(ROOT),
         check=False,
     )
+    assert proc.returncode == 0, proc.stderr
     document = json.loads(proc.stdout)
     diags = document.get("diagnostics", [])
     assert diags == [], diags

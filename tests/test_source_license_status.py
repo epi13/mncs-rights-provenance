@@ -3,13 +3,13 @@
 from __future__ import annotations
 
 import json
-import os
-import shutil
 import subprocess
 import tempfile
 from pathlib import Path
 
 import pytest
+
+from experiment_runner import experiment_runner
 
 from mncs_rights_provenance.cli import main as cli_main
 from mncs_rights_provenance.manifest import compute_manifest_identity
@@ -53,33 +53,12 @@ def test_host_mirror_matches_every_normative_golden_vector() -> None:
         assert actual == vector["assessment"], vector["case_id"]
 
 
-def _mncs_binary() -> str:
-    override = os.environ.get("MNCS_BIN")
-    binary = override if override and Path(override).is_file() else shutil.which("mncs")
-    if not binary:
-        pytest.skip("no MNCS experiment runner (MNCS_BIN or PATH)")
-    probe = subprocess.run(
-        [binary, "experiment", "run"],
-        capture_output=True,
-        text=True,
-        timeout=15,
-        check=False,
-    )
-    runner_signals = (
-        "--backend is required",
-        "experiment plan/run requires an MNCS source path",
-    )
-    if probe.returncode != 0 and not any(signal in probe.stderr for signal in runner_signals):
-        pytest.skip("configured mncs command does not provide the experiment runner")
-    return binary
-
-
 def _run(backend: str) -> list[dict]:
     with tempfile.TemporaryDirectory(prefix="mncs-source-license-status-") as temporary:
         output = Path(temporary) / "output"
         process = subprocess.run(
             [
-                _mncs_binary(),
+                experiment_runner(),
                 "experiment",
                 "run",
                 str(PROGRAM),

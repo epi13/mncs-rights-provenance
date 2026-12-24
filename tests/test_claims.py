@@ -15,14 +15,14 @@ toolchain executes the committed corpus with every expectation met.
 from __future__ import annotations
 
 import json
-import os
-import shutil
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
 
 import pytest
+
+from experiment_runner import experiment_runner
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "language" / "tools"))
@@ -55,16 +55,6 @@ STATUSES = (
 )
 
 
-def mncs_bin() -> str:
-    override = os.environ.get("MNCS_BIN")
-    if override and Path(override).is_file():
-        return override
-    found = shutil.which("mncs")
-    if found:
-        return found
-    pytest.skip("no mncs binary (MNCS_BIN or PATH)")
-
-
 def load_corpus() -> dict:
     return json.loads(CORPUS.read_text())
 
@@ -81,7 +71,7 @@ def run_cases(cases: list[dict], backend: str, strict: bool = True) -> list[dict
         corpus_path.write_text(json.dumps(doc))
         proc = subprocess.run(
             [
-                mncs_bin(),
+                experiment_runner(),
                 "experiment",
                 "run",
                 str(PROGRAM),

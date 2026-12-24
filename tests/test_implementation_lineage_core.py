@@ -3,13 +3,13 @@
 from __future__ import annotations
 
 import json
-import os
-import shutil
 import subprocess
 import tempfile
 from pathlib import Path
 
 import pytest
+
+from experiment_runner import experiment_runner
 
 from mncs_rights_provenance.implementation_lineage import (
     implementation_component_status,
@@ -60,29 +60,12 @@ def test_host_mirror_matches_every_normative_golden_vector() -> None:
         assert case["expected"][0]["finite"]["variant_identity"].endswith(f"::{vector['output']}")
 
 
-def _mncs_binary() -> str:
-    override = os.environ.get("MNCS_BIN")
-    binary = override if override and Path(override).is_file() else shutil.which("mncs")
-    if not binary:
-        pytest.skip("no MNCS experiment runner (MNCS_BIN or PATH)")
-    probe = subprocess.run(
-        [binary, "experiment", "run"], check=False, capture_output=True, text=True, timeout=15
-    )
-    runner_signals = (
-        "--backend is required",
-        "experiment plan/run requires an MNCS source path",
-    )
-    if probe.returncode != 0 and not any(signal in probe.stderr for signal in runner_signals):
-        pytest.skip("configured mncs command does not provide the experiment runner")
-    return binary
-
-
 def _run(backend: str) -> list[dict]:
     with tempfile.TemporaryDirectory(prefix="mncs-implementation-lineage-") as temporary:
         output = Path(temporary) / "output"
         process = subprocess.run(
             [
-                _mncs_binary(),
+                experiment_runner(),
                 "experiment",
                 "run",
                 str(PROGRAM),
