@@ -148,3 +148,28 @@ def test_operational_scenarios_cover_both_ecosystem_and_alpine():
     assert categories == {"ecosystem", "mncs-alpine"}
     assert sum(1 for s in scenarios if s["category"] == "ecosystem") >= 11
     assert sum(1 for s in scenarios if s["category"] == "mncs-alpine") >= 6
+
+
+def test_wire_probe_distinguishes_legacy_from_dual_reader(tmp_path):
+    from scripts.audit_ecosystem_relations import probe_drift_invariants
+
+    store = tmp_path / "mncs-store/src/store"
+    store.mkdir(parents=True)
+    (store / "relationship.mncs").write_text("fn validate_exact(view: [byte; 172]) { if view[2] != 2 {} }")
+    feed = tmp_path / "mncs-index/runner/mncs_index/store_feed.py"
+    feed.parent.mkdir(parents=True)
+    key = "store_index_relationship_wire_format"
+    legacy = r'LEGACY_RELATION_SIZE = 80; old = b"MR\x01\x00"'
+    feed.write_text(legacy + r' # RELATION_SIZE = 172; new = b"MR\x02\x00"')
+    assert probe_drift_invariants(tmp_path)[key]["index_v1_only"]
+    feed.write_text(legacy + r'''
+RELATION_SIZE = 172
+new = b"MR\x02\x00"
+PROJECTION_SIZE = 132
+pj = b"PJ\x01\x00"
+''')
+    probe = probe_drift_invariants(tmp_path)[key]
+    assert probe["index_decodes_v1_80b"] and probe["index_decodes_v2_172b"]
+    assert not probe["index_v1_only"]
+    assert probe["index_decodes_projection_v1_132b"]
+    assert probe["store_uses_projection_v1_132b"] is None

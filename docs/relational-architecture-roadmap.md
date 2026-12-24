@@ -67,8 +67,9 @@
 
 ## Phase IV — Efficient Relational Projections & Incremental Invalidation
 
-1. **Unify Store & Index Relational Wire Format:**
-   - Migrate `mncs-index/runner/mncs_index/store_feed.py` from legacy v1 80-byte `MR\x01\x00` to `mncs-store`'s canonical v2 172-byte `MR\x02\x00` (`relation_type` 32 B + metadata roots) and `PJ\x01\x00` `ProjectionState`.
+1. **IV-A — Store and Index wire compatibility (complete at the adapter boundary)**
+   - Index 98a78d9 reads legacy MR v1 and typed MR v2 with metadata roots. Index 57c5f7f adds PJ v1 projection state replay and lookup. Its Store projection tests exercise the native relationship encoder and projection corpus.
+   - Feed coverage and producer verification remain separate. Callers supply receipts. Live subscription and dependency invalidation remain downstream work. The ecosystem audit reports structural signatures separately for each format.
 2. **Dependency-Keyed Incremental Invalidation (`P-GEN9-VM-02`):**
    - Partition relational snapshots by working set (retaining `<= 65,536` rows/partition) and bind each projected view to exact input content/generation digests (`PJ\x01\x00`).
    - Replace full-registry folding (currently ~10.5 s in `mncs-language-service` `family_context.rs` and ~1,064 s cold in `mncs-index` subprocess storms) with incremental per-partition invalidation over in-process/retained VM sessions.

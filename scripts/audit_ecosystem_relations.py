@@ -16,6 +16,7 @@ fabricates missing facts: unavailable probes are recorded as "unknown" or
 from __future__ import annotations
 
 import argparse
+import ast
 import hashlib
 import json
 import re
@@ -273,21 +274,40 @@ def probe_drift_invariants(workspace_root: Path) -> dict[str, Any]:
     else:
         probes["evidence_schema_version_alignment"] = {"status": "unavailable"}
 
-    # 3. Store MR v2 vs Index MR v1 wire format probe
+    # 3. Structural signatures only. Index tests exercise native Store bytes.
     store_rel = workspace_root / "mncs-store" / "src" / "store" / "relationship.mncs"
     index_feed = workspace_root / "mncs-index" / "runner" / "mncs_index" / "store_feed.py"
     if store_rel.is_file() and index_feed.is_file():
         s_txt = store_rel.read_text(encoding="utf-8", errors="replace")
         i_txt = index_feed.read_text(encoding="utf-8", errors="replace")
-        store_v2 = "172" in s_txt and ("v2" in s_txt.lower() or "0x02" in s_txt or "2u8" in s_txt or "version == 2" in s_txt or " 2," in s_txt)
-        index_v1_only = "MR\\x01\\x00" in i_txt or 'b"MR\\x01\\x00"' in i_txt or "80" in i_txt
+        store_v2 = "fn validate_exact(view: [byte; 172])" in s_txt and "view[2] != 2" in s_txt
+        pj = store_rel.with_name("projection.mncs")
+        pj_text = pj.read_text(encoding="utf-8", errors="replace") if pj.is_file() else None
+        try:
+            tree = ast.parse(i_txt)
+        except SyntaxError:
+            tree = None
+        sizes = {node.targets[0].id: node.value.value for node in (tree.body if tree else [])
+                 if isinstance(node, ast.Assign) and isinstance(node.targets[0], ast.Name)
+                 and isinstance(node.value, ast.Constant)}
+        headers = {node.value for node in (ast.walk(tree) if tree else [])
+                   if isinstance(node, ast.Constant) and isinstance(node.value, bytes)}
+        v1 = b"MR\x01\x00" in headers and 80 in (sizes.get("LEGACY_RELATION_SIZE"), sizes.get("RELATION_SIZE"))
+        v2 = b"MR\x02\x00" in headers and sizes.get("RELATION_SIZE") == 172
         probes["store_index_relationship_wire_format"] = {
             "status": "observed",
             "store_relationship_source": "mncs-store/src/store/relationship.mncs",
             "index_store_feed_source": "mncs-index/runner/mncs_index/store_feed.py",
             "store_uses_v2_172b": store_v2,
-            "index_decodes_v1_80b": index_v1_only,
-        }
+            "measurement": "source signatures only",
+            "index_decodes_v1_80b": v1,
+            "index_decodes_v2_172b": v2,
+            "index_v1_only": v1 and not v2,
+            "store_uses_projection_v1_132b": None if pj_text is None else (
+                "fn validate_exact(view: [byte; 132])" in pj_text and "view[2] != 1" in pj_text),
+            "index_decodes_projection_v1_132b": (
+                b"PJ\x01\x00" in headers and sizes.get("PROJECTION_SIZE") == 132),
+        } if tree else {"status": "unavailable"}
     else:
         probes["store_index_relationship_wire_format"] = {"status": "unavailable"}
 
