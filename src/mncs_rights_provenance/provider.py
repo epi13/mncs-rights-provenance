@@ -4,6 +4,7 @@ import json
 import sqlite3
 import time
 from contextlib import closing
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
@@ -14,6 +15,7 @@ from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 
 from . import boot_clock, continuity as c
+from .hierarchy import Delegation, Hierarchy
 from .relations import Decision, Effect, Phase, Relation, Request, Verdict, _time
 
 LIMIT = 8 * 1024 * 1024
@@ -92,13 +94,13 @@ def initialize(config: Path) -> None:
         )
 
 
-def evaluate(config: Path, request: Request) -> Decision:
+def evaluate(config: Path, request: Request, *, native_index=None) -> Decision:
     """Only the operator supplies config, including bootstrap head and public keys."""
     if not Path(config).is_absolute():
         raise ValueError("absolute local config path required")
     cfg = read(str(config))
     if _basis(cfg) == c.LOCAL_ROOT:
-        return _evaluate_local(cfg, request)
+        return _evaluate_local(config, cfg, request, native_index)
     peers = cfg["peers"]
     if not 1 <= len(peers) <= 64:
         raise ValueError("invalid replica count")
@@ -158,7 +160,7 @@ def evaluate(config: Path, request: Request) -> Decision:
             max_age=cfg["max_age"],
             fetch=blobs.__getitem__,
             verify=verify,
-            tip=bundle.get("tip"),
+            tip=bundle.get("tip"), native_index=native_index,
         )
         checked = int(time.time())
         if checked < now or checked >= acquired.until:
@@ -169,7 +171,18 @@ def evaluate(config: Path, request: Request) -> Decision:
         )
         # A rejected continuation cannot restore superseded rights.
         conn.commit()
-        return _decide(bundle, request, acquired, candidate, checked, blobs, verify)
+        decision = _decide(cfg, bundle, request, acquired, candidate, checked, blobs, verify, native_index)
+        if "hierarchy_digest" in cfg and read(str(config)) != cfg:
+            raise ValueError("provider configuration changed during evaluation")
+        # A provider may advance while the VM is resolving a delegation.
+        conn.execute("BEGIN IMMEDIATE")
+        head, observed = conn.execute("SELECT head,observed FROM checkpoint WHERE policy=?",
+                                      (anchor.policy,)).fetchone()
+        final = int(time.time())
+        if c.Head(**json.loads(head)) != candidate or not max(checked, observed) <= final < acquired.until:
+            raise ValueError("peer checkpoint or clock changed during evaluation")
+        conn.execute("UPDATE checkpoint SET observed=? WHERE policy=?", (final, anchor.policy))
+        return decision
 
 
 def _rows(bundle):
@@ -186,7 +199,32 @@ def _rows(bundle):
     )
 
 
-def _decide(bundle, request, acquired, candidate, checked, blobs, verify):
+def _decide(cfg, bundle, request, acquired, candidate, checked, blobs, verify, native_index):
+    # Replay-bound continuations still require independent exact acceptance and rights.
+    exact = _exact(bundle, request, acquired, candidate, checked, blobs, verify)
+    if "hierarchy_digest" not in cfg and "delegations" not in bundle:
+        return exact
+    pin = cfg.get("hierarchy_digest")
+    c._digest(pin)
+    rows = bundle.get("delegations")
+    if type(rows) is not list or len(rows) > 65536:
+        raise ValueError("missing or oversized delegation set")
+    edges = tuple(Delegation(e["participant"], e["intent"], Effect(**e["parent"]),
+                             Effect(**e["child"]), Verdict(e["verdict"]), e["evidence"])
+                  for e in rows)
+
+    def verify_edge(statement, signature):
+        if exact.boot_epoch is not None:
+            statement = c.local_statement(exact.boot_epoch, statement)
+        return verify(statement, signature)
+
+    view = Hierarchy(acquired.snapshot, edges, fetch=blobs.__getitem__, verify=verify_edge)
+    projected = view.evaluate(request, now=exact.observed_at, current_digest=pin,
+                              native_index=native_index).decision
+    return replace(projected, freshness_basis=exact.freshness_basis, boot_epoch=exact.boot_epoch)
+
+
+def _exact(bundle, request, acquired, candidate, checked, blobs, verify):
     if acquired.tip is not None:
         history = tuple(
             c.Event(
@@ -227,7 +265,7 @@ def _signature_verifier(signer):
     return verify
 
 
-def _evaluate_local(cfg: dict, request: Request) -> Decision:
+def _evaluate_local(config: Path, cfg: dict, request: Request, native_index) -> Decision:
     anchor = c.Head(**cfg["anchor"])
     db = Path(cfg["database"])
     if not db.is_absolute():
@@ -265,7 +303,7 @@ def _evaluate_local(cfg: dict, request: Request) -> Decision:
         acquired = c.acquire_local(
             candidate, checkpoint, rows, floor=floor, sample=sample,
             start=bundle["start"], end=bundle["end"], tip=bundle.get("tip"),
-            root_evidence=bundle["root_evidence"], fetch=blobs.__getitem__,
+            native_index=native_index, root_evidence=bundle["root_evidence"], fetch=blobs.__getitem__,
             verify_root=verify_root, verify=verify,
         )
         checked = boot_clock.sample()
@@ -280,7 +318,9 @@ def _evaluate_local(cfg: dict, request: Request) -> Decision:
         # Commit a verified successor even when the requested continuation is rejected.
         conn.commit()
 
-        decision = _decide(bundle, request, acquired, candidate, checked, blobs, verify)
+        decision = _decide(cfg, bundle, request, acquired, candidate, checked, blobs, verify, native_index)
+        if "hierarchy_digest" in cfg and read(str(config)) != cfg:
+            raise ValueError("provider configuration changed during evaluation")
         conn.execute("BEGIN IMMEDIATE")
         head, ticks = conn.execute("SELECT head,ticks FROM local_checkpoint WHERE policy=?",
                                    (anchor.policy,)).fetchone()

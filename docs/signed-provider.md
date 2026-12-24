@@ -61,3 +61,8 @@ observed repository, checkout facts, target and normalized scope. A session
 check can only narrow an existing allow. The provider does not authorize
 otherwise forbidden actions. Changes to the checkout require fresh observations.
 Continue enforcing native compare-and-update checks when applying effects.
+
+## Optional signed hierarchy
+
+See [Phase III-E](phase-III-E.md) for independent hierarchy pins, signed
+delegation records and the integrated provider qualification.

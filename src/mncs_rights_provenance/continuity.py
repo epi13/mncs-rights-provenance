@@ -164,11 +164,12 @@ def acquire(
     fetch: Fetch,
     verify: Verify,
     tip: str | None = None,
+    native_index=None,
 ) -> Acquisition:
     if tip is not None:
         _digest(tip)
     reports = dict(reports)
-    snap = Snapshot(candidate.policy, candidate.generation, start, end, rows)
+    snap = Snapshot(candidate.policy, candidate.generation, start, end, rows, native_index=native_index)
     if snap.digest != candidate.digest or not start <= now < end:
         raise ValueError("snapshot mismatch or expired")
     result = agreement(candidate, checkpoint, peers, reports, now, max_age, fetch, verify)
@@ -359,11 +360,12 @@ def acquire_local(
     floor: BootSample, sample: BootSample, start: int, end: int,
     root_evidence: str, fetch: Fetch, verify_root: Verify, verify: Verify,
     tip: str | None = None,
+    native_index=None,
 ) -> LocalAcquisition:
     """Verify the local root and every row. The provider persists and rechecks the boot floor."""
     if local_freshness(candidate, checkpoint, floor, sample, start, end) != P:
         raise ValueError("local checkpoint, boot epoch or monotonic interval mismatch")
-    snap = Snapshot(candidate.policy, candidate.generation, start, end, rows)
+    snap = Snapshot(candidate.policy, candidate.generation, start, end, rows, native_index=native_index)
     if snap.digest != candidate.digest:
         raise ValueError("local snapshot mismatch")
     _check(root_evidence, local_head_statement(sample.epoch, candidate, tip), fetch, verify_root)

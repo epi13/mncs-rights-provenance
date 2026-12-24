@@ -41,13 +41,14 @@ class _Grant:
 class Connection:
     """One instance per authenticated transport connection. Close on disconnect."""
 
-    def __init__(self, config: Path, *, peer: str, ceiling: Request, lifetime_ns: int):
+    def __init__(self, config: Path, *, peer: str, ceiling: Request, lifetime_ns: int, native_index=None):
         _ids(peer)
         _time(lifetime_ns)
         if type(ceiling) is not Request or ceiling.participant != peer or not lifetime_ns:
             raise ValueError("expected a positive lifetime and the authenticated peer's ceiling")
         self._owner = os.getpid()
         self._config = Path(config)
+        self._native_index = native_index
         self._ceiling = ceiling
         self._lock = Lock()
         self._pending: dict[str, _Grant] = {}
@@ -55,10 +56,15 @@ class Connection:
         self._closed = False
         self._last = time.monotonic_ns()
         self._deadline = self._last + lifetime_ns
-        self._source = provider.evaluate(self._config, ceiling)
+        self._source = self._evaluate(ceiling)
         _require(self._source.request == ceiling, self._tick() < self._deadline,
                  self._source.freshness == Verdict.PASS, self._source.outcome,
                  "connection ceiling not established")
+
+    def _evaluate(self, request: Request) -> Decision:
+        if self._native_index is None:
+            return provider.evaluate(self._config, request)
+        return provider.evaluate(self._config, request, native_index=self._native_index)
 
     def __enter__(self):
         return self
@@ -128,7 +134,7 @@ class Connection:
                      self._source.outcome, "request mismatch or expired handle")
             self._checking.add(handle)
         try:
-            decision = provider.evaluate(self._config, request)
+            decision = self._evaluate(request)
         except BaseException:
             with self._lock:
                 self._checking.discard(handle)

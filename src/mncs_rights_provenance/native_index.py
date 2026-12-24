@@ -58,6 +58,8 @@ class NativeIndex:
         self._vm = Path(executable).resolve(strict=True)
         # Keep only immutable paths scoped to this VM adapter. Never cache a decision.
         self._paths = lru_cache(maxsize=32)(self._walk)
+        # Only first-occurrence positions depend on these ordered key bytes.
+        self._positions = lru_cache(maxsize=8)(self._intern)
 
     def _run(self, fn, inputs):
         data = files(__package__).joinpath("resources", f"index-{fn}.json").read_bytes()
@@ -80,6 +82,9 @@ class NativeIndex:
         if len(relations) > 257:
             raise ValueError("native index exceeds 257 keys")
         keys = [_key(r.participant, r.intent, r.effect, r.dimension) for r in relations]
+        return self._positions(tuple(keys))
+
+    def _intern(self, keys):
         ids, = self._run("intern", [keys])
         if any(ids[len(keys):]):
             raise ValueError("invalid native index padding")

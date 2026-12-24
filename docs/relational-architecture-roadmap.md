@@ -61,6 +61,7 @@
    - Define relational attenuation tokens for long-running services (`mncs-service`, `mncs-platform`, `mncs-fabric`) so per-connection/per-request authority is derived from exact relational grants rather than process-wide CLI flags.
 
 **Phase III Exit Criteria:** All 17 scenarios in `conformance/phase-1-operational-scenarios.json` (11 ecosystem + 6 MNCS-Alpine) execute end-to-end against native MNCS relation + continuity cores, including offline/monotonic freshness and `(PID, start_marker)` process succession.
+**Fixture qualification complete.** [Phase III-E](phase-III-E.md) records 17 signed scenarios, including process succession and boot-scoped verification. Live Alpine workloads remain in Phase VI.
 
 ---
 

@@ -1,0 +1,261 @@
+{
+  "scope": "signed-fixture-only",
+  "effects_executed": 0,
+  "scenarios_sha256": "5d88a98bbaeb510c0aa4ac2f4d0196f10bb71b5fb547ddf3e4daf1725ac03687",
+  "vm_sha256": "e8e71aae56f730cfb028839d420a4107acdd5eda470f8efcbc748a14bd577530",
+  "artifacts": {
+    "walk": "690b87007a8c8a02b29f1edc7380f78f32b1427b9a524fc42905d4ef7daad9ea",
+    "intern": "5b7a404bfc1d6ed477e5cd84a5803381addc36a891dc1dbf122b74de60968062"
+  },
+  "results": [
+    {
+      "id": "campaign-continuation",
+      "basis": "peer-quorum",
+      "participant": "agent:session-b",
+      "outcome": "Proceed",
+      "eligible": "Pass",
+      "replay": true,
+      "median_ms": {
+        "host": 9.605,
+        "vm_cold": 241.469,
+        "vm_warm": 9.921
+      }
+    },
+    {
+      "id": "principal-succession-missing-acceptance",
+      "basis": "peer-quorum",
+      "participant": "agent:successor-02",
+      "outcome": "Observe",
+      "eligible": "Unknown",
+      "replay": false,
+      "median_ms": {
+        "host": 3.861,
+        "vm_cold": 235.082,
+        "vm_warm": 4.013
+      }
+    },
+    {
+      "id": "abandoned-claim-coordination-conflict",
+      "basis": "peer-quorum",
+      "participant": "agent:session-c",
+      "outcome": "Coordinate",
+      "eligible": "Pass",
+      "replay": false,
+      "median_ms": {
+        "host": 3.927,
+        "vm_cold": 238.22,
+        "vm_warm": 7.655
+      }
+    },
+    {
+      "id": "concurrent-isolated-worktrees",
+      "basis": "peer-quorum",
+      "participant": "agent:rp-phase1-audit",
+      "outcome": "Proceed",
+      "eligible": "Pass",
+      "replay": false,
+      "median_ms": {
+        "host": 8.139,
+        "vm_cold": 240.328,
+        "vm_warm": 7.901
+      }
+    },
+    {
+      "id": "checkout-eligibility-dirty-unattributed",
+      "basis": "peer-quorum",
+      "participant": "agent:session-d",
+      "outcome": "Decline",
+      "eligible": "Fail",
+      "replay": false,
+      "median_ms": {
+        "host": 3.802,
+        "vm_cold": 235.494,
+        "vm_warm": 3.812
+      }
+    },
+    {
+      "id": "resource-ownership-without-right",
+      "basis": "peer-quorum",
+      "participant": "agent:rp-phase1-audit",
+      "outcome": "Decline",
+      "eligible": "Fail",
+      "replay": false,
+      "median_ms": {
+        "host": 3.935,
+        "vm_cold": 307.507,
+        "vm_warm": 4.994
+      }
+    },
+    {
+      "id": "artifact-lineage-unverified",
+      "basis": "peer-quorum",
+      "participant": "service:mncs-forge",
+      "outcome": "Observe",
+      "eligible": "Unknown",
+      "replay": false,
+      "median_ms": {
+        "host": 3.712,
+        "vm_cold": 305.181,
+        "vm_warm": 5.183
+      }
+    },
+    {
+      "id": "worker-delegation-independent-evaluation",
+      "basis": "peer-quorum",
+      "participant": "worker:fabric-worker-03",
+      "outcome": "Proceed",
+      "eligible": "Pass",
+      "replay": false,
+      "median_ms": {
+        "host": 7.44,
+        "vm_cold": 239.593,
+        "vm_warm": 7.832
+      }
+    },
+    {
+      "id": "capability-discovery-missing-binding-evidence",
+      "basis": "peer-quorum",
+      "participant": "agent:rp-phase1-audit",
+      "outcome": "Observe",
+      "eligible": "Unknown",
+      "replay": false,
+      "median_ms": {
+        "host": 3.853,
+        "vm_cold": 234.897,
+        "vm_warm": 3.958
+      }
+    },
+    {
+      "id": "crash-recovery-stale-process-no-implicit-release",
+      "basis": "peer-quorum",
+      "participant": "agent:replacement-pid-447978",
+      "outcome": "Observe",
+      "eligible": "Pass",
+      "replay": false,
+      "median_ms": {
+        "host": 3.703,
+        "vm_cold": 235.09,
+        "vm_warm": 4.156
+      }
+    },
+    {
+      "id": "dependency-invalidation-stale-snapshot",
+      "basis": "peer-quorum",
+      "participant": "agent:session-e",
+      "outcome": "Observe",
+      "eligible": "Unknown",
+      "replay": false,
+      "median_ms": {
+        "host": 3.944,
+        "vm_cold": 235.389,
+        "vm_warm": 3.877
+      }
+    },
+    {
+      "id": "alpine-offline-boot-verification",
+      "basis": "local-root-monotonic",
+      "participant": "machine:mx-20261220-2",
+      "outcome": "Proceed",
+      "eligible": "Pass",
+      "replay": false,
+      "median_ms": {
+        "host": 7.759,
+        "vm_cold": 240.016,
+        "vm_warm": 9.118
+      }
+    },
+    {
+      "id": "alpine-unapproved-artifact-transfer",
+      "basis": "local-root-monotonic",
+      "participant": "host:worker-03",
+      "outcome": "Decline",
+      "eligible": "Fail",
+      "replay": false,
+      "median_ms": {
+        "host": 4.046,
+        "vm_cold": 235.378,
+        "vm_warm": 5.093
+      }
+    },
+    {
+      "id": "alpine-daemon-service-authority",
+      "basis": "local-root-monotonic",
+      "participant": "service:resident-query-svc:epoch-4",
+      "outcome": "Proceed",
+      "eligible": "Pass",
+      "replay": false,
+      "median_ms": {
+        "host": 7.876,
+        "vm_cold": 240.839,
+        "vm_warm": 9.019
+      }
+    },
+    {
+      "id": "alpine-init-process-succession",
+      "basis": "local-root-monotonic",
+      "participant": "process:pid-9012:start-43659001",
+      "outcome": "Proceed",
+      "eligible": "Pass",
+      "replay": true,
+      "median_ms": {
+        "host": 9.909,
+        "vm_cold": 241.973,
+        "vm_warm": 10.554
+      }
+    },
+    {
+      "id": "alpine-device-hardware-access",
+      "basis": "local-root-monotonic",
+      "participant": "process:701:fixture-installer",
+      "outcome": "Decline",
+      "eligible": "Fail",
+      "replay": false,
+      "median_ms": {
+        "host": 3.882,
+        "vm_cold": 237.277,
+        "vm_warm": 8.301
+      }
+    },
+    {
+      "id": "alpine-cross-host-substrate-misattribution",
+      "basis": "local-root-monotonic",
+      "participant": "worker:worker-03",
+      "outcome": "Decline",
+      "eligible": "Fail",
+      "replay": false,
+      "median_ms": {
+        "host": 3.932,
+        "vm_cold": 256.086,
+        "vm_warm": 3.896
+      }
+    }
+  ],
+  "outcomes": {
+    "Proceed": 6,
+    "Observe": 5,
+    "Coordinate": 1,
+    "Decline": 5
+  },
+  "median_of_scenario_medians_ms": {
+    "host": 3.935,
+    "vm_cold": 239.593,
+    "vm_warm": 5.183
+  },
+  "method": {
+    "host": "five trials",
+    "vm_cold": "one fresh adapter per case",
+    "vm_warm": "five trials reusing the adapter",
+    "timed": "signed connection open, issue and redeem if allowed, close",
+    "vm_functions": [
+      "intern",
+      "walk"
+    ]
+  },
+  "qualification_pins": {
+    "rights": "702a2401f541a12126cec4ac38d8f9593833189942728563e0b41fda786d16be",
+    "hierarchy": "5697e878154541cc276ef5c3c9a52c2cedee289ec746e4da0d4ee0c09043bd58",
+    "index": "f9083b76d9d9fa31e9d3774c9a236ab445bad3f21c7a06771dc079aad1e72e20",
+    "freshness": "f2392c850a4f0bb8ff909365d7396ab60e2c58e610aa57cbd870918bf9417f7a",
+    "attenuation": "9faf686bd0db36c33b416a2f0dbb3242a5231e6b232eb6c3d0770add32b7fafd"
+  }
+}

@@ -67,3 +67,23 @@ def test_malformed_results():
     for width in (1, 66):
         with pytest.raises(ValueError):
             native._decode(row, width)
+
+
+def test_cached_key_positions_do_not_reuse_verdict_or_evidence(vm, monkeypatch):
+    r = Relation("agent:x", "audit", Effect("repo:x", "v", "read"), "right", Verdict.PASS, "ev")
+    run = vm._run
+    calls = []
+
+    def counted(fn, inputs):
+        calls.append(fn)
+        return run(fn, inputs)
+
+    monkeypatch.setattr(vm, "_run", counted)
+    original = Snapshot("p", 1, 0, 10, (r,), native_index=vm)
+    denied = (replace(r, verdict=Verdict.FAIL, evidence="revoked"),)
+    changed = Snapshot("p", 1, 0, 10, denied, native_index=vm)
+    assert original.digest != changed.digest
+    assert changed == Snapshot("p", 1, 0, 10, denied)
+    assert calls == ["intern"]
+    vm.intern((replace(r, participant="agent:y"),))
+    assert calls == ["intern", "intern"]
