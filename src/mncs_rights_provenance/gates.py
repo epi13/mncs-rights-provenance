@@ -9,6 +9,7 @@ Severity lattice: BLOCKING(3) > REVIEW(2) > FINDING(1) > NONE(0).
 
 from __future__ import annotations
 
+from ._finite import lookup
 from .policy_input import (
     BLOCKING,
     COPYRIGHT_CODES,
@@ -28,15 +29,24 @@ ENFORCEMENT_REVIEW = 2
 ENFORCEMENT_FATAL = 3
 
 
+_LEVELS = ("None", "Finding", "Review", "Blocking")
+_CAPS = ("Disabled", "FindingCap", "ReviewCap", "Fatal")
+
+
 def apply_enforcement(severity: int, enforcement: int) -> int:
-    """An enforcement level caps how loudly a gate may speak."""
-    if enforcement >= ENFORCEMENT_FATAL:
-        return severity
-    if enforcement == ENFORCEMENT_REVIEW:
-        return min(REVIEW, severity)
-    if enforcement == ENFORCEMENT_FINDING:
-        return min(FINDING, severity)
-    return NONE
+    """Bind the profile ceiling to the native enforcement projection."""
+    if severity not in range(4):
+        raise ValueError(f"invalid severity: {severity!r}")
+    cap = _CAPS[max(0, min(3, enforcement))]
+    return _LEVELS.index(lookup("policy.apply_enforcement", _LEVELS[severity], cap))
+
+
+def combine_severity(left: int, right: int) -> int:
+    return _LEVELS.index(lookup("policy.combine", _LEVELS[left], _LEVELS[right]))
+
+
+def severity_outcome(severity: int) -> str:
+    return lookup("policy.outcome_from_severity", _LEVELS[severity])
 
 
 def g_hash_correspondence(i: PolicyInput) -> int:

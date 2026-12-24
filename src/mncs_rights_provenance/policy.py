@@ -18,6 +18,8 @@ from .gates import (
     NONE,
     REVIEW,
     apply_enforcement,
+    combine_severity,
+    severity_outcome,
 )
 from .policy_diagnostics import project_source_policy_diagnostics
 from .policy_input import PolicyInput
@@ -123,16 +125,14 @@ def evaluate_policy(
         )
         if effective > NONE:
             findings.append(GATE_FINDINGS[name])
-            combined = max(combined, effective)
+        combined = combine_severity(combined, effective)
 
-    if combined >= BLOCKING:
-        outcome = OUTCOME_BLOCKED
-    elif combined >= REVIEW:
-        outcome = OUTCOME_REVIEW_REQUIRED
-    elif combined >= FINDING:
-        outcome = OUTCOME_PASS_WITH_FINDINGS
-    else:
-        outcome = OUTCOME_PASS
+    outcome = {
+        "Pass": OUTCOME_PASS,
+        "PassWithFindings": OUTCOME_PASS_WITH_FINDINGS,
+        "ReviewRequired": OUTCOME_REVIEW_REQUIRED,
+        "Blocked": OUTCOME_BLOCKED,
+    }[severity_outcome(combined)]
 
     severity_by_gate = {
         result.gate: SEVERITY_NAMES[result.effective_severity] for result in gate_results

@@ -1,0 +1,66 @@
+{
+  "generation": "gen8_839a18e71119",
+  "compiler_sha256": "3d7af717132881f77f85c34464d258d8c5c01aa7ddf40add3a2ffe798641734f",
+  "vm_sha256": "e8e71aae56f730cfb028839d420a4107acdd5eda470f8efcbc748a14bd577530",
+  "modules": {
+    "agent_governance": {
+      "source_sha256": "0f677aca93b798a8362e3176e6f5d54e418d2150ba684c455c9cfb766c9d0ef3",
+      "corpus_sha256": "daa87687a62455e09efca3753383dd5ebd4114dba4ba00843332b8abd071cfa0",
+      "functions": {
+        "guidance_decision": {
+          "inputs": 176,
+          "cases": 33,
+          "artifact_sha256": "f913b2c364bb76d1ee38d305b88cb2c34f619093dc4931cbb1ff45d40d3a3d4d"
+        }
+      }
+    },
+    "policy": {
+      "source_sha256": "3bee733b15c885f24f4aa8543320179199223c349dee2691922947894d71746a",
+      "corpus_sha256": "beee2e809622555da02148176134448e9ec3c58bc0d85e375db4cf94bee3f0d6",
+      "functions": {
+        "combine": {
+          "inputs": 16,
+          "cases": 16,
+          "artifact_sha256": "ad306c9f3884d5958b60e2e7540d33d472f6cc78460828d6b6d532496b945a2c"
+        },
+        "apply_enforcement": {
+          "inputs": 16,
+          "cases": 16,
+          "artifact_sha256": "e0d91ebb06a3255256f22f909285ad463c21b44a97adb744d092165bff6486ea"
+        },
+        "outcome_from_severity": {
+          "inputs": 4,
+          "cases": 0,
+          "artifact_sha256": "8986fecaf55da99bb0d26bcaf9d09c4169459647fd954ad9265a0f486712951f"
+        }
+      }
+    },
+    "claims": {
+      "source_sha256": "a2d57a4ea4207b8003b9c290ecb08b193aaff1da92f4dc5be1b802797f2e37da",
+      "corpus_sha256": "dd3e887b989124a125d4246f1d58cdfff32a920d527ffb1cf0eb723d17b8d4fe",
+      "functions": {
+        "attribution_due": {
+          "inputs": 24,
+          "cases": 7,
+          "artifact_sha256": "998ec18e35f8869b727238079d90c072ae68805c97f07edc5a54db068a930e97"
+        },
+        "signed_state": {
+          "inputs": 27,
+          "cases": 5,
+          "artifact_sha256": "920cca5574383d480967e677243b4cefc36a01bc8d62d25e04e6ca4e3b3b3a33"
+        },
+        "supersede_link_valid": {
+          "inputs": 27,
+          "cases": 4,
+          "artifact_sha256": "77bdc777ec81887f11ff98847cd96700c63fc8ca85486f382ef08dbf91679369"
+        }
+      }
+    }
+  },
+  "claims_u64_representatives": [
+    0,
+    1,
+    2
+  ],
+  "tables_sha256": "3b8a0dffc40d58c8cccc6cc377606e83da398a248c324a2f132fcaac71896128"
+}

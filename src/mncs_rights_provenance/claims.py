@@ -1,6 +1,6 @@
-"""Host mirror of the normative rights-claim status core.
+"""Host adapters for the normative rights-claim status core.
 
-Mirrors ``language/rights_claims.mncs`` (module ``mncs.rights.claims.v01``)
+Binds ``language/rights_claims.mncs`` (module ``mncs.rights.claims.v01``)
 scalar-for-scalar and is pinned to the same contract by
 ``conformance/claims-golden-vectors.json`` (see ``tests/test_claims_host.py``).
 The ``.mncs`` core stays normative: changing this mirror without changing
@@ -22,6 +22,8 @@ from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
 from typing import Any
+
+from ._finite import lookup
 
 STATUSES = (
     "Asserted",
@@ -192,9 +194,8 @@ def attribution_due(attribution: int, status: str) -> int:
     attribution = _u64(attribution, "attribution")
     if status not in STATUSES:
         raise ValueError(f"unknown claim status {status!r}")
-    if status in ("Asserted", "Verified"):
-        return 1 if attribution == 1 else 0
-    return 2
+    return lookup("claims.attribution_due",
+                  min(attribution, 2), status)
 
 
 def signed_state(sig_valid: int, signer_authorized: int, content_verified: int) -> str:
@@ -204,13 +205,8 @@ def signed_state(sig_valid: int, signer_authorized: int, content_verified: int) 
     sig_valid = _u64(sig_valid, "sig_valid")
     signer_authorized = _u64(signer_authorized, "signer_authorized")
     content_verified = _u64(content_verified, "content_verified")
-    if sig_valid == 0:
-        return "Unknown"
-    if signer_authorized == 0:
-        return "Contested"
-    if content_verified == 1:
-        return "Verified"
-    return "Asserted"
+    return lookup("claims.signed_state",
+                  min(sig_valid, 2), min(signer_authorized, 2), min(content_verified, 2))
 
 
 def supersede_link_valid(base_live: int, successor_known: int, same_subject: int) -> int:
@@ -219,13 +215,8 @@ def supersede_link_valid(base_live: int, successor_known: int, same_subject: int
     base_live = _u64(base_live, "base_live")
     successor_known = _u64(successor_known, "successor_known")
     same_subject = _u64(same_subject, "same_subject")
-    if same_subject == 0:
-        return 1
-    if successor_known == 0:
-        return 2
-    if base_live == 0:
-        return 3
-    return 0
+    return lookup("claims.supersede_link_valid",
+                  min(base_live, 2), min(successor_known, 2), min(same_subject, 2))
 
 
 def _is_live(claim: Mapping[str, int], now: int) -> bool:

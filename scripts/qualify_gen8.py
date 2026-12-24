@@ -15,6 +15,7 @@ from ecosystem_gen7_expansion import hosted, native_vm_artifact
 
 GEN = "gen8_839a18e71119"
 PIN = "3d7af717132881f77f85c34464d258d8c5c01aa7ddf40add3a2ffe798641734f"
+CLAIMS_PIN = "a2d57a4ea4207b8003b9c290ecb08b193aaff1da92f4dc5be1b802797f2e37da"
 VM = Path(hosted.BATCH.single_emit.VM_BIN).resolve()
 
 
@@ -52,8 +53,16 @@ def finite(module, kind, variants, index):
                        "discriminant": index}}
 
 
-def enumerate_inputs(data, module, exclude=()):
-    # Only closed, payload-free enum cores are supported.
+def integer(value):
+    return {"integer": {"value": value, "type": {"bits": 64, "signed": False}}}
+
+
+def returned_integer(value):
+    return {"Integer": {"value": value, "bits": 64, "signed": False}}
+
+
+def enumerate_inputs(data, module, exclude=(), include=None):
+    # Integer classes are valid only for the reviewed claim predicates below.
     text = re.sub(r"//.*", "", data.decode())
     enums = {kind: [v.strip() for v in body.rstrip().removesuffix(",").split(",")]
              for kind, body in re.findall(r"enum (\w+)\s*\{([^}]+)\}", text)}
@@ -61,16 +70,21 @@ def enumerate_inputs(data, module, exclude=()):
     if len(signatures) != len(re.findall(r"\bfn\s+", text)):
         raise ValueError("unsupported function signature")
     for fn, params, result in signatures:
-        if fn in exclude:
+        if fn in exclude or (include is not None and fn not in include):
             continue
         kinds = [p.split(":")[1].strip() for p in params.rstrip().removesuffix(",").split(",")]
-        domains = [enums[k] for k in kinds]
-        vectors = [[finite(module, k, vs, i) for i in range(len(vs))]
+        if "u64" in kinds or result == "u64":
+            if (module != "mncs.rights.claims.v01"
+                    or fn not in {"signed_state", "supersede_link_valid", "attribution_due"}
+                    or hashlib.sha256(data).hexdigest() != CLAIMS_PIN):
+                raise ValueError("review integer equivalence classes before projection")
+        domains = [[0, 1, 2] if k == "u64" else enums[k] for k in kinds]
+        vectors = [[integer(vs[i]) if k == "u64" else finite(module, k, vs, i) for i in range(len(vs))]
                    for k, vs in zip(kinds, domains)]
-        yield fn, domains, result, enums[result], list(itertools.product(*vectors))
+        yield fn, domains, result, ([0, 1, 2, 3] if result == "u64" else enums[result]), list(itertools.product(*vectors))
 
 
-def qualify(folder, compiler, name, tables, *, source_name=None, corpus_name=None, exclude=()):
+def qualify(folder, compiler, name, tables, *, source_name=None, corpus_name=None, exclude=(), include=None):
     source = ROOT / "language" / (source_name or f"rights_{name}.mncs")
     corpus = ROOT / "language/corpora" / f"{corpus_name or name}-corpus.json"
     module = f"mncs.rights.{name}.v01"
@@ -79,14 +93,16 @@ def qualify(folder, compiler, name, tables, *, source_name=None, corpus_name=Non
         target = case["request"]["target"]
         if target["module"] != module:
             raise ValueError(target)
-        if target["function"] in exclude:
+        if target["function"] in exclude or (include is not None and target["function"] not in include):
             continue
         groups.setdefault(target["function"], []).append(case)
     data = source.read_bytes()
     signatures = {}
-    for fn, domains, result, variants, vectors in enumerate_inputs(data, module, exclude):
+    for fn, domains, result, variants, vectors in enumerate_inputs(data, module, exclude, include):
         signatures[fn] = domains, result, variants, vectors
         groups.setdefault(fn, [])
+    if include is not None and set(signatures) != set(include):
+        raise ValueError("missing selected function")
     args = hosted._build_project_args([("00_" + source.name, source, data)], 0, stride=1024)
     calls = [call(fn, hosted.VM_EMIT_4096_CALLER_MODULE, hosted.VM_EMIT_4096_CALLER_FN,
                   args + [hosted._semantic_id_wire_value(f"mncs:0.2:function:{module}::{fn}")],
@@ -113,6 +129,12 @@ def qualify(folder, compiler, name, tables, *, source_name=None, corpus_name=Non
         values = []
         for i in range(len(vectors)):
             value, = actual[str(i)]
+            if result == "u64":
+                index = value["Integer"]["value"]
+                if type(index) is not int or index not in variants or value != returned_integer(index):
+                    raise ValueError(value)
+                values.append(str(index))
+                continue
             index = value["Finite"]["discriminant"]
             if type(index) is not int or not 0 <= index < len(variants):
                 raise ValueError(value)
@@ -125,7 +147,7 @@ def qualify(folder, compiler, name, tables, *, source_name=None, corpus_name=Non
         tables[name + "." + fn] = (domains, variants, "".join(values))
         for c in cases:
             got = actual[c["id"]]
-            expected = [{"Finite": {"type_id": v["finite"]["type_identity"],
+            expected = [returned_integer(v["integer"]["value"]) if "integer" in v else {"Finite": {"type_id": v["finite"]["type_identity"],
                                     "variant_id": v["finite"]["variant_identity"],
                                     "discriminant": v["finite"]["discriminant"],
                                     "payload": v["finite"].get("payload", [])}}

@@ -9,6 +9,7 @@ from collections import Counter
 from collections.abc import Mapping
 from typing import Any
 
+from ._finite import DECISIONS, lookup
 from .license_resolution import (
     RESOLUTION_SCHEMA,
     license_action_guidance,
@@ -21,23 +22,27 @@ from .validation import validate_manifest_structure
 
 CONTEXT_SCHEMA = "mncs.rights-provenance.agent-context/1"
 GOVERNANCE_SCHEMA = "mncs.rights.agent-governance/0.1.0"
-_RIGHTS_RULES = {
-    "external_material": {"verify", "record-source"},
-    "incompatible_rights": {"resolve-before-inclusion", "explain-and-escalate"},
-    "unknown_rights": {"investigate", "preserve-unknown"},
-}
-_PROVENANCE_RULES = {
-    "lineage": {"preserve", "best-effort"},
-    "transformations": {"record", "best-effort"},
-    "external_inputs": {"identify", "best-effort"},
-    "unverifiable_claims": {"distinguish", "record"},
-}
-_AGENT_RULES = {
-    "copying_external_implementations": {"authorization-required", "verify-rights"},
-    "independent_implementation": {"permitted-when-lawful", "investigate"},
-    "rights_conflict": {"explain-and-escalate", "investigate"},
-    "provenance_loss": {"diagnose-and-recover", "record-unknown"},
-}
+_RIGHTS_RULES = (
+    "external_material",
+    "incompatible_rights",
+    "unknown_rights",
+)
+_PROVENANCE_RULES = (
+    "lineage",
+    "transformations",
+    "external_inputs",
+    "unverifiable_claims",
+)
+_AGENT_RULES = (
+    "copying_external_implementations",
+    "independent_implementation",
+    "rights_conflict",
+    "provenance_loss",
+)
+_GUIDANCE = "agent_governance.guidance_decision"
+_FIELDS, _VALUES = DECISIONS[_GUIDANCE][0]
+_FIELD_NAMES = {re.sub(r"(?<!^)[A-Z]", r"_\g<0>", v).lower(): v for v in _FIELDS}
+_VALUE_NAMES = {re.sub(r"(?<!^)[A-Z]", r"-\g<0>", v).lower(): v for v in _VALUES}
 _SHA256_DIGEST = re.compile(r"^sha256:[a-f0-9]{64}$")
 _REFERENCE_FIELDS = {
     "detail_ref",
@@ -350,8 +355,10 @@ def _validate_governance(value: Any) -> tuple[dict[str, Any] | None, list[str]]:
             errors.append(f"governance {section} rules do not match the supported contract")
             continue
         clean[section] = {}
-        for key, allowed_values in rules.items():
-            if raw.get(key) not in allowed_values:
+        for key in rules:
+            label = raw.get(key)
+            variant = _VALUE_NAMES.get(label) if isinstance(label, str) else None
+            if variant is None or lookup(_GUIDANCE, _FIELD_NAMES[key], variant) != "Supported":
                 errors.append(f"governance {section}.{key} is unsupported")
             else:
                 clean[section][key] = raw[key]
