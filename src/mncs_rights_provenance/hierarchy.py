@@ -125,21 +125,33 @@ class Hierarchy:
         object.__setattr__(self, "digest", digest)
         object.__setattr__(self, "_parents", MappingProxyType(index))
 
-    def _resolve(self, request, leaf, fresh):
-        prefix = (request.participant, request.intent)
+    def _route(self, request, leaf):
         current = leaf
-        seen, steps, edges, observations, problems = set(), [], [], [], []
-        parent = Verdict.UNKNOWN
-        while True:
-            if current in seen:
-                problems.append("cycle")
-                break
+        seen, nodes = set(), []
+        while current not in seen:
             seen.add(current)
-            key = (*prefix, current)
+            nodes.append(current)
+            incoming = self._parents.get((request.participant, request.intent, current), ())
+            if not incoming:
+                return nodes, None
+            if len({e.parent for e in incoming}) != 1:
+                return nodes, "ambiguous-parent"
+            if len(nodes) > MAX_DEPTH:
+                return nodes, "depth-limit"
+            current = incoming[0].parent
+        return nodes, "cycle"
+
+    def _resolve(self, request, leaf, fresh, route):
+        nodes, problem = route
+        steps, edges, observations, problems = [], [], [], []
+        parent = Verdict.UNKNOWN
+        for current in nodes:
             facts = self.base._facts(request, current)
             observations.extend(facts)
-            incoming = self._parents.get(key, ())
+            incoming = self._parents.get((request.participant, request.intent, current), ())
             if not incoming:
+                if current != nodes[-1] or problem:
+                    raise ValueError("inconsistent traversal terminal")
                 if not facts[0].evidence:
                     problems.append("missing-root-right")
                 resolved = facts
@@ -147,13 +159,10 @@ class Hierarchy:
                 break
             edges.extend(incoming)
             steps.append((facts, combine_verdict(*(e.verdict for e in incoming))))
-            if len({e.parent for e in incoming}) != 1:
-                problems.append("ambiguous-parent")
-                break
-            if len(steps) > MAX_DEPTH:
-                problems.append("depth-limit")
-                break
-            current = incoming[0].parent
+        else:
+            if not problem:
+                raise ValueError("incomplete native traversal")
+            problems.append(problem)
 
         for facts, edge in reversed(steps):
             direct = facts[0]
@@ -169,7 +178,7 @@ class Hierarchy:
             problems.append("stale-snapshot")
         return resolved, Trace(leaf, tuple(edges), tuple(observations), tuple(problems))
 
-    def evaluate(self, request: Request, *, now: int, current_digest: str) -> Projection:
+    def evaluate(self, request: Request, *, now: int, current_digest: str, native_index=None) -> Projection:
         """One all-effects decision. The caller independently selects the current hierarchy digest."""
         _time(now)
         _digest(current_digest)
@@ -179,9 +188,13 @@ class Hierarchy:
         fresh = (Verdict.PASS if current_digest == self.digest and self.base.start <= now < self.base.end
                  else Verdict.UNKNOWN)
         groups, traces = [], []
-        for effect in sorted(request.effects):
+        effects = sorted(request.effects)
+        for effect in effects:
             _typed(effect.resource)
-            facts, trace = self._resolve(request, effect, fresh)
+        routes = native_index.routes(request, effects, self._parents, self.digest) if native_index is not None else None
+        for effect in effects:
+            route = routes[effect] if routes is not None else self._route(request, effect)
+            facts, trace = self._resolve(request, effect, fresh, route)
             traces.append(trace)
             groups.append(facts)
         return Projection(_decision(request, self.digest, now, fresh, tuple(groups)), tuple(traces))

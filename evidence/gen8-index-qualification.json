@@ -1,0 +1,63 @@
+{
+  "generation": "gen8_839a18e71119",
+  "compiler_sha256": "3d7af717132881f77f85c34464d258d8c5c01aa7ddf40add3a2ffe798641734f",
+  "vm_sha256": "e8e71aae56f730cfb028839d420a4107acdd5eda470f8efcbc748a14bd577530",
+  "source_sha256": "4dad4775325002625eed93cdff6d9b8efe9c11b845e59f421162bcbc551c08c1",
+  "corpus_sha256": "e4ad811e49d41815a8ddf9e8aca878f309fd6677ad28e1fe3d186cbaecc51fec",
+  "functions": {
+    "walk": {
+      "artifact_sha256": "690b87007a8c8a02b29f1edc7380f78f32b1427b9a524fc42905d4ef7daad9ea",
+      "cases": [
+        "root",
+        "chain",
+        "duplicate",
+        "cycle",
+        "ambiguous",
+        "malformed",
+        "depth-64",
+        "depth-65",
+        "depth-128"
+      ]
+    },
+    "intern": {
+      "artifact_sha256": "5b7a404bfc1d6ed477e5cd84a5803381addc36a891dc1dbf122b74de60968062",
+      "cases": [
+        "empty",
+        "collision",
+        "wrap",
+        "full",
+        "width"
+      ]
+    }
+  },
+  "backend_observations": {
+    "research-bytecode": {
+      "cases": 9,
+      "status": "UNKNOWN",
+      "reasons": [
+        "compilation retained required unresolved obligations"
+      ],
+      "obligations": {
+        "integer-overflow": 10,
+        "iteration-exact-resource-cost": 6,
+        "machine-intent": 1,
+        "sequence-index-bounds": 12,
+        "sequence-replace-bounds": 6
+      }
+    },
+    "portable-wasm": {
+      "cases": 9,
+      "status": "UNKNOWN",
+      "reasons": [
+        "compilation retained required unresolved obligations"
+      ],
+      "obligations": {
+        "integer-overflow": 10,
+        "iteration-exact-resource-cost": 6,
+        "machine-intent": 1,
+        "sequence-index-bounds": 12,
+        "sequence-replace-bounds": 6
+      }
+    }
+  }
+}

@@ -1,0 +1,98 @@
+mncs 0.18;
+
+// Opaque, length-delimited keys. Hashes choose probe starts only.
+// A slot stores the one-based position of the first equal input.
+module mncs.rights.index.v01;
+
+fn hash_key(key: [byte; up_to 512]) -> (result: u64) {
+    iterate i over key carrying h: u64 = 0 {
+        next h = (h * 131 + (key[i] as u64)) % 257;
+    }
+    return h;
+}
+
+fn equal_key(a: [byte; up_to 512], b: [byte; up_to 512]) -> (result: bool) {
+    if a.len != b.len { return false; }
+    iterate i over a carrying same: bool = true {
+        next same = same && a[i] == b[i];
+    }
+    return same;
+}
+
+fn probe(keys: [[byte; up_to 512]; up_to 257], slots: [u64; 257], index: u64) -> (result: u64) {
+    let start: u64 = hash_key(keys[index]);
+    iterate j up_to 257 carrying pos: u64 = start {
+        let entry: u64 = slots[pos];
+        if entry == 0 { return pos; }
+        if equal_key(keys[index], keys[entry - 1]) { return pos; }
+        next pos = (pos + 1) % 257;
+    }
+    // At most 256 earlier keys can occupy this 257-slot table.
+    return pos;
+}
+
+record Index { slots: [u64; 257], ids: [u64; 257] }
+
+fn insert_key(keys: [[byte; up_to 512]; up_to 257], state: Index, index: u64) -> (result: Index) {
+    let slot: u64 = probe(keys, state.slots, index);
+    let prior: u64 = state.slots[slot];
+    let id: u64 = select(prior == 0, index + 1, prior);
+    return Index { slots: replace(state.slots, slot, id), ids: replace(state.ids, index, id) };
+}
+
+fn intern(keys: [[byte; up_to 512]; up_to 257]) -> (result: [u64; 257]) {
+    let empty: [u64; 257] = [0; 257];
+    iterate i over keys carrying state: Index = Index { slots: empty, ids: empty } {
+        next state = insert_key(keys, state, i);
+    }
+    return state.ids;
+}
+
+// Row zero is the requested key. Odd rows are children, even rows parents.
+// A link stores the first child row. 258 marks competing parent identities.
+fn add_link(ids: [u64; 257], links: [u64; 257], i: u64) -> (result: [u64; 257]) {
+    if i % 2 == 0 { return links; }
+    let child: u64 = ids[i] - 1;
+    let prior: u64 = links[child];
+    if prior == 0 { return replace(links, child, i); }
+    if prior == 258 { return links; }
+    if ids[prior + 1] != ids[i + 1] { return replace(links, child, 258); }
+    return links;
+}
+
+record Cursor { node: u64, seen: [u64; 257], path: [u64; 66] }
+
+fn advance(ids: [u64; 257], links: [u64; 257], c: Cursor, depth: u64) -> (result: Cursor) {
+    if c.node == 0 { return c; }
+    let k: u64 = c.node - 1;
+    if c.seen[k] != 0 {
+        return Cursor { node: 0, seen: c.seen, path: replace(c.path, 65, 1) };
+    }
+    let row: u64 = links[k];
+    if row == 0 { return Cursor { node: 0, seen: c.seen, path: c.path }; }
+    if row == 258 {
+        return Cursor { node: 0, seen: c.seen, path: replace(c.path, 65, 2) };
+    }
+    if depth == 64 {
+        return Cursor { node: 0, seen: c.seen, path: replace(c.path, 65, 3) };
+    }
+    return Cursor { node: ids[row + 1], seen: replace(c.seen, k, 1), path: replace(c.path, depth, row) };
+}
+
+// Path contains child row positions, zero padded. Last cell is the stop code:
+// 0 root, 1 cycle, 2 ambiguity, 3 depth limit, 4 malformed envelope.
+fn walk(keys: [[byte; up_to 512]; up_to 257]) -> (result: [u64; 66]) {
+    let path: [u64; 66] = [0; 66];
+    if keys.len % 2 == 0 { return replace(path, 65, 4); }
+    let ids: [u64; 257] = intern(keys);
+    let empty: [u64; 257] = [0; 257];
+    iterate i over keys carrying links: [u64; 257] = empty {
+        next links = add_link(ids, links, i);
+    }
+    let initial: Cursor = Cursor { node: ids[0], seen: empty, path: path };
+    iterate d up_to 65 carrying cur: Cursor = initial {
+        if cur.node == 0 { return cur.path; }
+        next cur = advance(ids, links, cur, d);
+    }
+    return cur.path;
+}

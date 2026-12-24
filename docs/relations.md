@@ -150,3 +150,6 @@ See [signed provider deployment](signed-provider.md) for transport, signature ve
 
 See [Phase III-A](phase-III-A.md) for the separate, provider-verified
 hierarchy view. Exact snapshots never infer delegation from resource names.
+
+See [Phase III-B](phase-III-B.md) for optional native key interning and
+bounded delegation traversal, including input limits and VM qualification.

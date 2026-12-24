@@ -165,3 +165,58 @@ def test_exact_scenario_without_delegation(case):
     actual = h.evaluate(request, now=11, current_digest=digest).decision
     assert actual.eligible.value == case["expected_eligibility"]
     assert actual.outcome.value == case["expected_outcome"]
+
+
+def test_native_route_equivalence():
+    import os
+    from mncs_rights_provenance.native_index import NativeIndex
+
+    path = Path(os.getenv("MNCS_VM_BIN", ROOT.parent / "mncs-vm/target/release/mncs-vm"))
+    if not path.is_file():
+        pytest.skip("native VM not installed")
+    vm = NativeIndex(path)
+
+    def compare(h, req, now=10):
+        actual = h.evaluate(req, now=now, current_digest=h.digest, native_index=vm)
+        assert actual == query(h, req, now)
+
+    s = base()
+    for links in ((), ((A, B), (B, C)), ((A, C), (B, C)), ((B, C), (C, B)),
+                  ((B, C),), ((C, C),), ((A, C), (A, C, F)), ((A, B), (B, C, U))):
+        compare(graph(s, links), replace(Q, effects=(A, B, C)))
+    compare(graph(s), Q, 20)
+    compare(graph(s), replace(Q, participant=process_identity(42, "other-boot")))
+    compare(graph(s), replace(Q, intent="other-intent"))
+    nodes = [A] + [replace(C, resource=identity("service", str(i))) for i in range(65)]
+    s = Snapshot("p", 1, 10, 20, rows(A) + tuple(r for n in nodes[1:] for r in rows(n, right=None)))
+    h = graph(s, zip(nodes, nodes[1:]))
+    compare(h, replace(Q, effects=tuple(nodes[-5:])))
+    many = graph(s, ((A, replace(C, revision=str(i))) for i in range(129)))
+    with pytest.raises(ValueError, match="128 edges"):
+        many.evaluate(Q, now=10, current_digest=many.digest, native_index=vm)
+
+
+def test_native_route_reuse_never_caches_authority(monkeypatch):
+    import os
+    from mncs_rights_provenance.native_index import NativeIndex
+
+    path = Path(os.getenv("MNCS_VM_BIN", ROOT.parent / "mncs-vm/target/release/mncs-vm"))
+    if not path.is_file():
+        pytest.skip("native VM not installed")
+    vm = NativeIndex(path)
+    run = vm._run
+    calls = []
+
+    def counted(fn, inputs):
+        calls.append(fn)
+        return run(fn, inputs)
+
+    monkeypatch.setattr(vm, "_run", counted)
+    h = graph(base())
+    assert h.evaluate(Q, now=10, current_digest=h.digest, native_index=vm).decision.eligible == P
+    assert h.evaluate(Q, now=20, current_digest=h.digest, native_index=vm).decision.eligible == U
+    assert h.evaluate(Q, now=11, current_digest="0"*64, native_index=vm).decision.eligible == U
+    assert calls == ["walk"]
+    revoked = graph(base(), ((A, B), (B, C, F)))
+    assert revoked.evaluate(Q, now=11, current_digest=revoked.digest, native_index=vm).decision.eligible == F
+    assert calls == ["walk", "walk"]

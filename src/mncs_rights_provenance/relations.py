@@ -163,21 +163,23 @@ class Snapshot:
     _index: Mapping[Key, Finding]
 
     def __init__(
-        self, policy: str, generation: int, start: int, end: int, relations: tuple[Relation, ...]
+        self, policy: str, generation: int, start: int, end: int, relations: tuple[Relation, ...],
+        *, native_index=None,
     ) -> None:
         _ids(policy)
         for value in (generation, start, end):
             _time(value)
         if start >= end or type(relations) is not tuple or len(relations) > 65536:
             raise ValueError("invalid snapshot interval or size")
-        groups: dict[Key, list[Relation]] = {}
+        if any(type(r) is not Relation for r in relations):
+            raise ValueError("invalid relation")
+        ids = native_index.intern(relations) if native_index is not None else None
+        groups = {}
         rows = []
-        for r in relations:
-            if type(r) is not Relation:
-                raise ValueError("invalid relation")
+        for i, r in enumerate(relations):
             e = r.effect
             key = (r.participant, r.intent, e, r.dimension)
-            group = groups.setdefault(key, [])
+            group = groups.setdefault(ids[i] if ids is not None else key, [])
             if len(group) >= 32:
                 raise ValueError("too many observations per relation")
             group.append(r)
@@ -193,6 +195,12 @@ class Snapshot:
                     r.evidence,
                 )
             )
+        if ids is not None:
+            by_key = {(g[0].participant, g[0].intent, g[0].effect, g[0].dimension): g
+                      for g in groups.values()}
+            if len(by_key) != len(groups):
+                raise ValueError("native index split an exact relation")
+            groups = by_key
         index = {
             k: Finding(
                 k[2],
