@@ -1,6 +1,6 @@
 """Normative per-gate severity semantics (canonical-release baseline).
 
-This module mirrors gate functions in ``language/rights_policy.mncs``. Each
+This module binds the Gen 8 projection of gate functions in ``language/rights_policy.mncs``. Each
 gate returns the severity it *would* speak at under the default canonical
 release policy; profiles then cap severities via enforcement ceilings.
 
@@ -10,16 +10,12 @@ Severity lattice: BLOCKING(3) > REVIEW(2) > FINDING(1) > NONE(0).
 from __future__ import annotations
 
 from ._finite import lookup
+from ._gen8_records import TABLES
 from .policy_input import (
     BLOCKING,
-    COPYRIGHT_CODES,
     FINDING,
-    HUMAN_ACCEPTANCE_CODES,
     NONE,
-    PROVENANCE_VALIDATION_CODES,
     REVIEW,
-    RIGHTS_BASIS_CODES,
-    THIRD_PARTY_CODES,
     PolicyInput,
 )
 
@@ -49,77 +45,77 @@ def severity_outcome(severity: int) -> str:
     return lookup("policy.outcome_from_severity", _LEVELS[severity])
 
 
+_GATES = TABLES["gate_severities"]
+
+
 def g_hash_correspondence(i: PolicyInput) -> int:
-    return BLOCKING if i.hash_mismatch else NONE
+    value = bool(i.hash_mismatch)
+    return _GATES["hash_correspondence", value, bool(i.canonical_release_profile)]
 
 
 def g_evidence_refs(i: PolicyInput) -> int:
-    return REVIEW if i.broken_evidence_refs > 0 else NONE
+    value = i.broken_evidence_refs > 0
+    return _GATES["evidence_refs", value, bool(i.canonical_release_profile)]
 
 
 def g_graph_integrity(i: PolicyInput) -> int:
-    return BLOCKING if i.graph_invalid else NONE
+    value = bool(i.graph_invalid)
+    return _GATES["graph_integrity", value, bool(i.canonical_release_profile)]
 
 
 def g_incompatible_license(i: PolicyInput) -> int:
-    return BLOCKING if i.incompatible_source_count > 0 else NONE
+    value = i.incompatible_source_count > 0
+    return _GATES["incompatible_license", value, bool(i.canonical_release_profile)]
 
 
 def g_contradictory_license(i: PolicyInput) -> int:
-    return REVIEW if i.contradiction_count > 0 else NONE
+    value = i.contradiction_count > 0
+    return _GATES["contradictory_license", value, bool(i.canonical_release_profile)]
 
 
 def g_rights_basis(i: PolicyInput) -> int:
-    return REVIEW if i.rights_basis_code == RIGHTS_BASIS_CODES["unknown-needs-review"] else NONE
+    value = i.rights_basis_code if i.rights_basis_code in range(6) else 0
+    return _GATES["rights_basis_resolved", value, bool(i.canonical_release_profile)]
 
 
 def g_third_party(i: PolicyInput) -> int:
-    if i.third_party_code in (THIRD_PARTY_CODES["possible"], THIRD_PARTY_CODES["unknown"]):
-        return REVIEW if i.canonical_release_profile else FINDING
-    return NONE
+    value = i.third_party_code if i.third_party_code in range(4) else 0
+    return _GATES["third_party_resolved", value, bool(i.canonical_release_profile)]
 
 
 def g_copyright_status(i: PolicyInput) -> int:
-    if i.copyright_code == COPYRIGHT_CODES["unresolved"]:
-        return REVIEW if i.canonical_release_profile else FINDING
-    return NONE
+    value = i.copyright_code if i.copyright_code in range(7) else 0
+    return _GATES["copyright_resolved", value, bool(i.canonical_release_profile)]
 
 
 def g_provenance_passed(i: PolicyInput) -> int:
-    return (
-        BLOCKING if i.provenance_validation_code == PROVENANCE_VALIDATION_CODES["failed"] else NONE
-    )
+    value = i.provenance_validation_code if i.provenance_validation_code in range(4) else 0
+    return _GATES["provenance_passed", value, bool(i.canonical_release_profile)]
 
 
 def g_provenance_complete(i: PolicyInput) -> int:
-    if i.provenance_validation_code in (
-        PROVENANCE_VALIDATION_CODES["incomplete"],
-        PROVENANCE_VALIDATION_CODES["not-run"],
-    ):
-        return REVIEW
-    return NONE
+    value = i.provenance_validation_code if i.provenance_validation_code in range(4) else 0
+    return _GATES["provenance_complete", value, bool(i.canonical_release_profile)]
 
 
 def g_human_review(i: PolicyInput) -> int:
-    if i.human_acceptance_code == HUMAN_ACCEPTANCE_CODES["rejected"]:
-        return BLOCKING
-    if i.human_acceptance_code == HUMAN_ACCEPTANCE_CODES["not-reviewed"]:
-        return REVIEW if i.canonical_release_profile else FINDING
-    return NONE
+    value = i.human_acceptance_code if i.human_acceptance_code in range(4) else 0
+    return _GATES["human_review_ok", value, bool(i.canonical_release_profile)]
 
 
 def g_unknown_sources(i: PolicyInput) -> int:
-    if i.unknown_source_count > 0:
-        return REVIEW if i.canonical_release_profile else FINDING
-    return NONE
+    value = i.unknown_source_count > 0
+    return _GATES["unknown_source_license", value, bool(i.canonical_release_profile)]
 
 
 def g_attestation_integrity(i: PolicyInput) -> int:
-    return REVIEW if i.attestation_conflicts > 0 else NONE
+    value = i.attestation_conflicts > 0
+    return _GATES["attestation_integrity", value, bool(i.canonical_release_profile)]
 
 
 def g_impossible_evidence(i: PolicyInput) -> int:
-    return BLOCKING if i.impossible_evidence else NONE
+    value = bool(i.impossible_evidence)
+    return _GATES["impossible_evidence_gate", value, bool(i.canonical_release_profile)]
 
 
 # Canonical order; also the order of the fixed-severity record in the

@@ -1,0 +1,60 @@
+{
+  "generation": "gen8_839a18e71119",
+  "compiler_sha256": "3d7af717132881f77f85c34464d258d8c5c01aa7ddf40add3a2ffe798641734f",
+  "vm_sha256": "e8e71aae56f730cfb028839d420a4107acdd5eda470f8efcbc748a14bd577530",
+  "modules": {
+    "claims": {
+      "source": "a2d57a4ea4207b8003b9c290ecb08b193aaff1da92f4dc5be1b802797f2e37da",
+      "corpora": {
+        "claims": "dd3e887b989124a125d4246f1d58cdfff32a920d527ffb1cf0eb723d17b8d4fe"
+      },
+      "functions": {
+        "claim_status": {
+          "rows": 96,
+          "cases": 14,
+          "artifact": "e296b4773e3be0d22af9780625b1728203dae9eb1ad094abb423edf034ebddc5"
+        },
+        "temporal_state": {
+          "rows": 12,
+          "cases": 6,
+          "artifact": "27e9d7ec8fee96686b6cf3ea13473669c9141b82ba2b995000ac98320105ca2b"
+        },
+        "evidence_state": {
+          "rows": 8,
+          "cases": 5,
+          "artifact": "d2fc2b9ced1dede61b76d4a0327fe380a26fd99fe5020c6c0e2ef45f301c6a29"
+        },
+        "dim_compatible": {
+          "rows": 9,
+          "cases": 0,
+          "artifact": "af34f484ff4e5af4103fea0daa75e73d336c22bd0d591a0929d1dcd3a1278d74"
+        },
+        "basis_compatible": {
+          "rows": 108,
+          "cases": 9,
+          "artifact": "2a965ae22d4312d47919c6a1d5426dac51223e741e375e08edd7e1e6bfd854fd"
+        }
+      }
+    },
+    "policy": {
+      "source": "3bee733b15c885f24f4aa8543320179199223c349dee2691922947894d71746a",
+      "corpora": {
+        "gate-severities": "00b6473edb9e0f35c51485bdb8edb1a64fd19582a9037266f77185e8b607d0e1",
+        "policy-evaluation": "b63238b710430422cea2e6a1743898943fefc3e0aba559abf0caf85969824bd8"
+      },
+      "functions": {
+        "gate_severities": {
+          "rows": 90,
+          "cases": 20,
+          "artifact": "3ef2133f5a6c1f3168fef61a230b8a64f1ab5d588cd18eb395ff7e40e4b1e0d1"
+        },
+        "evaluate": {
+          "rows": 0,
+          "cases": 20,
+          "artifact": "269b454f35336ca92d4d1d012770ca8658da5276a76d3a0ef5759bc03327fa82"
+        }
+      }
+    }
+  },
+  "tables_sha256": "d9f48689d3f1f7e86887137c6f56cd359ce760e863e261198eec4ec1a0c23aee"
+}

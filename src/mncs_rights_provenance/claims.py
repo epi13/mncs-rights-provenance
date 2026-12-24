@@ -24,6 +24,7 @@ from collections.abc import Mapping, Sequence
 from typing import Any
 
 from ._finite import lookup
+from ._gen8_records import TABLES
 
 STATUSES = (
     "Asserted",
@@ -86,19 +87,15 @@ def claim_status(claim: Mapping[str, Any], now: int, superseded: int) -> str:
     item = normalize_claim(claim)
     now = _u64(now, "now")
     superseded = _u64(superseded, "superseded")
-    if item["revoked"] == 1:
-        return "Revoked"
-    if item["expires"] == 0 or now < item["expires"]:
-        if superseded == 1:
-            return "Superseded"
-        if item["contested"] == 1:
-            return "Contested"
-        if item["evidence"] == 0:
-            return "Unknown"
-        if item["verified"] == 1:
-            return "Verified"
-        return "Asserted"
-    return "Expired"
+    return TABLES["claim_status"][
+        item["revoked"] == 1, _expiry_class(item["expires"], now), superseded == 1,
+        item["contested"] == 1, item["evidence"] != 0, item["verified"] == 1,
+    ]
+
+
+def _expiry_class(expires: int, now: int) -> int:
+    # Representative timestamps at now=1 preserve zero and strict ordering.
+    return 0 if expires == 0 else 2 if now < expires else 1
 
 
 def temporal_state(effective: int, expires: int, now: int, revoked: int) -> int:
@@ -108,13 +105,7 @@ def temporal_state(effective: int, expires: int, now: int, revoked: int) -> int:
     expires = _u64(expires, "expires")
     now = _u64(now, "now")
     revoked = _u64(revoked, "revoked")
-    if revoked == 1:
-        return 3
-    if expires == 0 or now < expires:
-        if now < effective:
-            return 1
-        return 0
-    return 2
+    return TABLES["temporal_state"][now < effective, _expiry_class(expires, now), revoked == 1]
 
 
 def evidence_state(evidence: int, current: int, checked: int) -> int:
@@ -122,24 +113,15 @@ def evidence_state(evidence: int, current: int, checked: int) -> int:
     evidence = _u64(evidence, "evidence")
     current = _u64(current, "current")
     checked = _u64(checked, "checked")
-    if checked == 0:
-        return 3
-    if evidence == 0:
-        return 2
-    if evidence == current:
-        return 0
-    return 1
+    return TABLES["evidence_state"][evidence != 0, evidence == current, checked != 0]
 
 
 def dim_compatible(left: int, right: int) -> int:
     """One scope dimension: 0 compatible, 1 conflict, 2 unknown."""
     left = _u64(left, "left")
     right = _u64(right, "right")
-    if left == 2 or right == 2:
-        return 2
-    if left == right:
-        return 0
-    return 1
+    # Preserve equality even for distinct nonstandard dimension values.
+    return TABLES["dim_compatible"][2 if left == 2 else 0, 2 if right == 2 else int(left != right)]
 
 
 def basis_compatible(
@@ -157,18 +139,17 @@ def basis_compatible(
     Unknown; forbid-vs-permit on any shared dimension is a conflict."""
     a_basis = _u64(a_basis, "a_basis")
     b_basis = _u64(b_basis, "b_basis")
-    if a_basis == BASIS_UNKNOWN or b_basis == BASIS_UNKNOWN:
-        return 2
+    a = BASIS_UNKNOWN if a_basis == BASIS_UNKNOWN else 0
+    b = BASIS_UNKNOWN if b_basis == BASIS_UNKNOWN else 0
+    if a or b:
+        # Preserve the existing short circuit before reading unspecified dimensions.
+        return TABLES["basis_compatible"][a, b, 0, 0, 0]
     dims = (
         dim_compatible(a_redistribute, b_redistribute),
         dim_compatible(a_derivatives, b_derivatives),
         dim_compatible(a_commercial, b_commercial),
     )
-    if 1 in dims:
-        return 1
-    if 2 in dims:
-        return 2
-    return 0
+    return TABLES["basis_compatible"][(a, b, *dims)]
 
 
 def claims_compatible(first: Mapping[str, Any], second: Mapping[str, Any]) -> int:
@@ -246,19 +227,14 @@ def resolve_superseded(claims: Sequence[Mapping[str, Any]], now: int) -> dict[in
     """
     now = _u64(now, "now")
     items = [normalize_claim(claim) for claim in claims]
-    _by_id(items)  # reject duplicate ids; a set with two identities is no set
-    flags: dict[int, bool] = {claim["id"]: False for claim in items}
-    for base in items:
-        for successor in items:
-            if successor["id"] == base["id"]:
-                continue
-            if (
-                successor["supersedes"] == base["id"]
-                and successor["subject"] == base["subject"]
-                and _is_live(successor, now)
-            ):
-                flags[base["id"]] = True
-                break
+    by_id = _by_id(items)
+    flags = dict.fromkeys(by_id, False)
+    for successor in items:
+        target = successor["supersedes"]
+        base = by_id.get(target)
+        if (target != 0 and base is not None and successor["id"] != target
+                and successor["subject"] == base["subject"] and _is_live(successor, now)):
+            flags[target] = True
     return flags
 
 
@@ -298,58 +274,39 @@ def find_conflicts(claims: Sequence[Mapping[str, Any]]) -> list[dict[str, int]]:
     items = [normalize_claim(claim) for claim in claims]
     _by_id(items)  # reject duplicate ids before pairing
     conflicts: list[dict[str, int]] = []
-    for index, first in enumerate(items):
-        for second in items[index + 1 :]:
-            if first["subject"] != second["subject"]:
-                continue
+    positions: dict[int, list[int]] = {}
+    offsets = []
+    for index, item in enumerate(items):
+        group = positions.setdefault(item["subject"], [])
+        offsets.append(len(group))
+        group.append(index)
+    # Retain the original input-pair order even when subjects interleave.
+    for first, offset in zip(items, offsets, strict=True):
+        group = positions[first["subject"]]
+        for position in range(offset + 1, len(group)):
+            second = items[group[position]]
             if claims_compatible(first, second) == 1:
                 low, high = sorted((first["id"], second["id"]))
                 conflicts.append({"a": low, "b": high, "subject": first["subject"]})
     return conflicts
 
 
-def _cycle_members(items: Sequence[Mapping[str, int]]) -> set[int]:
-    """Claim ids lying on a directed ``supersedes`` cycle (existing targets
-    only; dangling links cannot form cycles). Iterative coloring, no
-    recursion limit."""
-    by_id = _by_id(items)
-    WHITE, GRAY, BLACK = 0, 1, 2
-    color = {claim["id"]: WHITE for claim in items}
-    on_cycle: set[int] = set()
-
-    def successors(node: int) -> list[int]:
-        target = by_id[node]["supersedes"]
-        if target != 0 and target in by_id:
-            return [target]
-        return []
-
-    for start in by_id:
-        if color[start] != WHITE:
+def _cycle_members(by_id: Mapping[int, Mapping[str, int]]) -> set[int]:
+    """Walk each outgoing edge once. Only the repeated suffix belongs to a cycle."""
+    done: set[int] = set()
+    members: set[int] = set()
+    for node in by_id:
+        if node in done:
             continue
-        stack: list[tuple[int, int]] = [(start, 0)]
-        color[start] = GRAY
-        path: list[int] = [start]
-        while stack:
-            current, offset = stack[-1]
-            targets = successors(current)
-            if offset >= len(targets):
-                color[current] = BLACK
-                stack.pop()
-                if path and path[-1] == current:
-                    path.pop()
-                continue
-            stack[-1] = (current, offset + 1)
-            neighbor = targets[offset]
-            if color[neighbor] == GRAY:
-                on_cycle.add(neighbor)
-                if neighbor in path:
-                    on_cycle.update(path[path.index(neighbor) :])
-                continue
-            if color[neighbor] == WHITE:
-                color[neighbor] = GRAY
-                stack.append((neighbor, 0))
-                path.append(neighbor)
-    return on_cycle
+        path: dict[int, int] = {}
+        while node != 0 and node in by_id and node not in done:
+            if node in path:
+                members.update(list(path)[path[node]:])
+                break
+            path[node] = len(path)
+            node = by_id[node]["supersedes"]
+        done.update(path)
+    return members
 
 
 def supersession_problems(claims: Sequence[Mapping[str, Any]], now: int) -> list[dict[str, Any]]:
@@ -411,7 +368,7 @@ def supersession_problems(claims: Sequence[Mapping[str, Any]], now: int) -> list
                     "detail": f"base claim {target_id} is not live",
                 }
             )
-    for member in sorted(_cycle_members(items)):
+    for member in sorted(_cycle_members(by_id)):
         problems.append(
             {
                 "claim": member,

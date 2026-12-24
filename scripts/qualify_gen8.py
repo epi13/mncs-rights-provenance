@@ -103,23 +103,9 @@ def qualify(folder, compiler, name, tables, *, source_name=None, corpus_name=Non
         groups.setdefault(fn, [])
     if include is not None and set(signatures) != set(include):
         raise ValueError("missing selected function")
-    args = hosted._build_project_args([("00_" + source.name, source, data)], 0, stride=1024)
-    calls = [call(fn, hosted.VM_EMIT_4096_CALLER_MODULE, hosted.VM_EMIT_4096_CALLER_FN,
-                  args + [hosted._semantic_id_wire_value(f"mncs:0.2:function:{module}::{fn}")],
-                  3_000_000_000) for fn in groups]
-    print("Compiling", module, len(calls), flush=True)
-    compiled = batch(folder, compiler, calls, True)
     details = {}
-    for fn, cases in groups.items():
-        emitted = hosted._decode_vm_batch_value(compiled[fn][0])
-        if not emitted.get("ok"):
-            raise ValueError((fn, emitted.get("error_code"), str(emitted.get("error_detail"))[:300]))
-        sealed = native_vm_artifact.package_native_vm_artifact(
-            emitted, data, allow_multi_module=True, compiler_revision=GEN,
-            stage0_revision=json.loads((COMPILER / "mncs-language.lock.json").read_text())["revision"])
-        artifact = folder / f"{name}-{fn}.json"
-        artifact.write_text(json.dumps(sealed, sort_keys=True, separators=(",", ":")))
-        subprocess.run([VM, "admit", "--artifact", artifact], check=True, stdout=subprocess.DEVNULL)
+    for fn, artifact in compile_functions(folder, compiler, source, module, name, groups):
+        cases = groups[fn]
         domains, result, variants, vectors = signatures[fn]
         if len(variants) > 10:
             raise ValueError("projection requires single-digit indices")
@@ -157,6 +143,27 @@ def qualify(folder, compiler, name, tables, *, source_name=None, corpus_name=Non
         print(fn, len(cases), flush=True)
         details[fn] = {"inputs": len(vectors), "cases": len(cases), "artifact_sha256": sha(artifact)}
     return {"source_sha256": sha(source), "corpus_sha256": sha(corpus), "functions": details}
+
+
+def compile_functions(folder, compiler, source, module, name, groups):
+    data = source.read_bytes()
+    args = hosted._build_project_args([("00_" + source.name, source, data)], 0, stride=1024)
+    calls = [call(fn, hosted.VM_EMIT_4096_CALLER_MODULE, hosted.VM_EMIT_4096_CALLER_FN,
+                  args + [hosted._semantic_id_wire_value(f"mncs:0.2:function:{module}::{fn}")],
+                  3_000_000_000) for fn in groups]
+    print("Compiling", module, len(calls), flush=True)
+    compiled = batch(folder, compiler, calls, True)
+    for fn in groups:
+        emitted = hosted._decode_vm_batch_value(compiled[fn][0])
+        if not emitted.get("ok"):
+            raise ValueError((fn, emitted.get("error_code"), str(emitted.get("error_detail"))[:300]))
+        sealed = native_vm_artifact.package_native_vm_artifact(
+            emitted, data, allow_multi_module=True, compiler_revision=GEN,
+            stage0_revision=json.loads((COMPILER / "mncs-language.lock.json").read_text())["revision"])
+        artifact = folder / f"{name}-{fn}.json"
+        artifact.write_text(json.dumps(sealed, sort_keys=True, separators=(",", ":")))
+        subprocess.run([VM, "admit", "--artifact", artifact], check=True, stdout=subprocess.DEVNULL)
+        yield fn, artifact
 
 
 def previous_coverage():
