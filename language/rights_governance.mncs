@@ -46,17 +46,17 @@ fn combine_verdict(left: Verdict, right: Verdict) -> (result: Verdict) {
 // Unknown; only an active matching allow grant passes. An active matching
 // deny is an explicit Fail and always dominates an allow.
 fn grant_verdict(state: GrantState, actor_matches: Truth, scope_matches: Truth, evidence_current: Truth, effect_deny: Truth) -> (result: Verdict) {
-    return match state {
-        GrantState.Revoked => Verdict.Fail,
-        GrantState.Expired => Verdict.Fail,
-        GrantState.Superseded => Verdict.Fail,
-        GrantState.Incomplete => Verdict.Unknown,
-        GrantState.Pending => Verdict.Unknown,
-        GrantState.Active => match actor_matches {
+    return match actor_matches {
+        Truth.No => Verdict.Fail,
+        Truth.Yes => match scope_matches {
             Truth.No => Verdict.Fail,
-            Truth.Yes => match scope_matches {
-                Truth.No => Verdict.Fail,
-                Truth.Yes => match evidence_current {
+            Truth.Yes => match state {
+                GrantState.Revoked => Verdict.Fail,
+                GrantState.Expired => Verdict.Fail,
+                GrantState.Superseded => Verdict.Fail,
+                GrantState.Incomplete => Verdict.Unknown,
+                GrantState.Pending => Verdict.Unknown,
+                GrantState.Active => match evidence_current {
                     Truth.No => Verdict.Unknown,
                     Truth.Yes => match effect_deny {
                         Truth.Yes => Verdict.Fail,
@@ -74,18 +74,18 @@ fn grant_verdict(state: GrantState, actor_matches: Truth, scope_matches: Truth, 
 // assigned-and-accepted matching responsibility for the actor and scope
 // passes; unaccepted proposals stay Unknown.
 fn responsibility_verdict(state: ResponsibilityState, actor_matches: Truth, scope_matches: Truth) -> (result: Verdict) {
-    return match state {
-        ResponsibilityState.Declined => Verdict.Fail,
-        ResponsibilityState.Released => Verdict.Fail,
-        ResponsibilityState.Revoked => Verdict.Fail,
-        ResponsibilityState.Expired => Verdict.Fail,
-        ResponsibilityState.Proposed => Verdict.Unknown,
-        ResponsibilityState.Incomplete => Verdict.Unknown,
-        ResponsibilityState.Accepted => match actor_matches {
+    return match actor_matches {
+        Truth.No => Verdict.Fail,
+        Truth.Yes => match scope_matches {
             Truth.No => Verdict.Fail,
-            Truth.Yes => match scope_matches {
-                Truth.No => Verdict.Fail,
-                Truth.Yes => Verdict.Pass,
+            Truth.Yes => match state {
+                ResponsibilityState.Declined => Verdict.Fail,
+                ResponsibilityState.Released => Verdict.Fail,
+                ResponsibilityState.Revoked => Verdict.Fail,
+                ResponsibilityState.Expired => Verdict.Fail,
+                ResponsibilityState.Proposed => Verdict.Unknown,
+                ResponsibilityState.Incomplete => Verdict.Unknown,
+                ResponsibilityState.Accepted => Verdict.Pass,
             },
         },
     };

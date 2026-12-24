@@ -1,0 +1,99 @@
+{
+  "generation": "gen8_839a18e71119",
+  "compiler_sha256": "3d7af717132881f77f85c34464d258d8c5c01aa7ddf40add3a2ffe798641734f",
+  "vm_sha256": "e8e71aae56f730cfb028839d420a4107acdd5eda470f8efcbc748a14bd577530",
+  "modules": {
+    "governance": {
+      "source_sha256": "5670e19eff9a88f7fb20c67b3064a4fdc484f175b16437685c2657301f65027d",
+      "corpus_sha256": "a1900bc994175cfd938005a664d3f51610fac5a6e0ae9ff7b23e9a01eb31fedd",
+      "functions": {
+        "grant_verdict": {
+          "inputs": 96,
+          "cases": 36,
+          "artifact_sha256": "0d6711789704ad6775488583ac880e1ec1c1ec55adae330bea93b2d93afd811a"
+        },
+        "responsibility_verdict": {
+          "inputs": 28,
+          "cases": 16,
+          "artifact_sha256": "cb1068c0da78d9aeb471fe5447ab980b716199c73b7d72099388e489824ef275"
+        },
+        "scope_level_verdict": {
+          "inputs": 72,
+          "cases": 16,
+          "artifact_sha256": "2f12b035287eed56046d0c55960832a239115ae82e8569e22da9db98fcb71370"
+        },
+        "transition_verdict": {
+          "inputs": 1458,
+          "cases": 10,
+          "artifact_sha256": "e3880ef541d59d61a9714772c82e078a4e04ea3f6481c1d0ea27b7bbdd3664b8"
+        },
+        "combine_verdict": {
+          "inputs": 9,
+          "cases": 0,
+          "artifact_sha256": "f70aaccfff6cea6b5ea6f0865a2ff92382fd9fa8ce9c4be3c86c602b46b4faea"
+        },
+        "truth_verdict": {
+          "inputs": 2,
+          "cases": 0,
+          "artifact_sha256": "1a885e223af149c1bc96adbb30905b2c1f4e178a05601b698a24f506299b0439"
+        }
+      }
+    },
+    "relations": {
+      "source_sha256": "82ed18b378d0ec01187a66686c6f0b8d894ba6f051bbfbcfcd0bd92bbb48b95c",
+      "corpus_sha256": "f7efbbd5e1b120f6e686fd99f44d5c897696eb80d2073a363fb44fd8f191651d",
+      "functions": {
+        "transition": {
+          "inputs": 25,
+          "cases": 25,
+          "artifact_sha256": "3940bb798ad599b3e1332559a273e656a0b876ef2eee7158bad7d31ed90e092a"
+        },
+        "replacement": {
+          "inputs": 25,
+          "cases": 25,
+          "artifact_sha256": "c45940c10c2bad33e760ee8d97d37c4ce9a2e404e4ddfa632018e7cdda8555b8"
+        },
+        "continuation": {
+          "inputs": 27,
+          "cases": 27,
+          "artifact_sha256": "19ce7ee4896f0a7adb12e6a83d4b70e9ca7db5b5b296d6b7291423fc253a0161"
+        },
+        "reconcile": {
+          "inputs": 27,
+          "cases": 27,
+          "artifact_sha256": "8622884565b65f8df93175cee402bdecd34b85e587480f8232510e94a550b363"
+        },
+        "combine_verdict": {
+          "inputs": 9,
+          "cases": 9,
+          "artifact_sha256": "e964237adad468a201a424ff25ff4ffc56d237d182b1224cea1f7feba50cdc16"
+        },
+        "response": {
+          "inputs": 9,
+          "cases": 9,
+          "artifact_sha256": "f9f8a4345ec81c4eba46da8660b3cfe86b526d4735c6c825bf4c52ec40612e75"
+        },
+        "eligibility": {
+          "inputs": 729,
+          "cases": 13,
+          "artifact_sha256": "7674bd33ae564c581e3cf1ff34b779ddceaf64eacb11937fa2b8c5ab000d8347"
+        }
+      }
+    }
+  },
+  "prior_gen8": {
+    "receipt_sha256": "6f314c39cf1f676d63b7389368244f7b85d39c2c2026cd924625d7fc7175f272",
+    "sources": {
+      "check_projection.mncs": "a792a3714dae100e76debce71c79c19a7f1d550f4c1993b735bcef1b508ed588",
+      "implementation_lineage.mncs": "e8f51aefa7f59875ad2b311c6784deff2d28e123658ecb36970483d560971749",
+      "manifest_reference_consistency.mncs": "38965913084f819ef79745c8cc3c268c70c72e28e770a77534f50a8a9e360cb4",
+      "pressure_provenance.mncs": "7cf2034842d44a1fbfa8348a5809380f723fa520c1ba8afda2e2c24ce7a1d270",
+      "rights_agent_governance.mncs": "0f677aca93b798a8362e3176e6f5d54e418d2150ba684c455c9cfb766c9d0ef3",
+      "rights_claims.mncs": "a2d57a4ea4207b8003b9c290ecb08b193aaff1da92f4dc5be1b802797f2e37da",
+      "rights_license_actions.mncs": "eb56103d80cb160b398a6054a55eabb23d4128531725aa85d22706fd5b82f849",
+      "rights_policy.mncs": "3bee733b15c885f24f4aa8543320179199223c349dee2691922947894d71746a",
+      "source_license_status.mncs": "8367e5893519f58e22b23d16091110b8f0b1b8d1727b8b8d14dd49c679778a3f"
+    }
+  },
+  "tables_sha256": "1f108a136fff939482d9d871121ce5c79a3a003280dd50d547de90c951111882"
+}

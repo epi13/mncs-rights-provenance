@@ -11,6 +11,8 @@ from enum import StrEnum
 from hashlib import sha256
 from types import MappingProxyType
 
+from ._finite import lookup
+
 
 class Verdict(StrEnum):
     PASS = "Pass"
@@ -39,9 +41,10 @@ DIMENSIONS = (
 def combine_verdict(*values: Verdict) -> Verdict:
     if not values or any(type(v) is not Verdict for v in values):
         raise ValueError("expected one or more verdicts")
-    if Verdict.FAIL in values:
-        return Verdict.FAIL
-    return Verdict.UNKNOWN if Verdict.UNKNOWN in values else Verdict.PASS
+    result = values[0]
+    for value in values[1:]:
+        result = Verdict(lookup("relations.combine_verdict", result, value))
+    return result
 
 
 def eligibility(
@@ -52,17 +55,16 @@ def eligibility(
     provenance: Verdict,
     integrity: Verdict,
 ) -> Verdict:
-    return combine_verdict(right, constraint, responsibility, obligation, provenance, integrity)
+    values = (right, constraint, responsibility, obligation, provenance, integrity)
+    if any(type(v) is not Verdict for v in values):
+        raise ValueError("invalid verdict")
+    return Verdict(lookup("relations.eligibility", *values))
 
 
 def response(eligible: Verdict, coordination: Verdict) -> Response:
     if type(eligible) is not Verdict or type(coordination) is not Verdict:
         raise ValueError("invalid verdict")
-    if eligible == Verdict.FAIL:
-        return Response.DECLINE
-    if eligible == Verdict.UNKNOWN or coordination == Verdict.UNKNOWN:
-        return Response.OBSERVE
-    return Response.COORDINATE if coordination == Verdict.FAIL else Response.PROCEED
+    return Response(lookup("relations.response", eligible, coordination))
 
 
 def _ids(*values: str) -> None:
@@ -257,26 +259,24 @@ class Phase(StrEnum):
 def transition(before: Phase, after: Phase) -> Verdict:
     if type(before) is not Phase or type(after) is not Phase:
         raise ValueError("invalid phase")
-    if before == Phase.PROPOSED and after in (Phase.ACCEPTED, Phase.RELEASED, Phase.REVOKED):
-        return Verdict.PASS
-    if before == Phase.ACCEPTED and after in (Phase.RELEASED, Phase.REVOKED, Phase.COMPLETED):
-        return Verdict.PASS
-    return Verdict.FAIL
+    return Verdict(lookup("relations.transition", before, after))
 
 
 def continuation(history: Verdict, acceptance: Verdict, rights: Verdict) -> Verdict:
-    return combine_verdict(history, acceptance, rights)
+    values = (history, acceptance, rights)
+    if any(type(v) is not Verdict for v in values):
+        raise ValueError("invalid verdict")
+    return Verdict(lookup("relations.continuation", *values))
 
 
 def reconcile(agreement: Verdict, freshness: Verdict, continuity: Verdict) -> Verdict:
-    return combine_verdict(agreement, freshness, continuity)
+    values = (agreement, freshness, continuity)
+    if any(type(v) is not Verdict for v in values):
+        raise ValueError("invalid verdict")
+    return Verdict(lookup("relations.reconcile", *values))
 
 
 def replacement(before: Phase, after: Phase) -> Verdict:
     if type(before) is not Phase or type(after) is not Phase:
         raise ValueError("invalid phase")
-    return (
-        Verdict.PASS
-        if before in (Phase.RELEASED, Phase.REVOKED) and after == Phase.PROPOSED
-        else Verdict.FAIL
-    )
+    return Verdict(lookup("relations.replacement", before, after))

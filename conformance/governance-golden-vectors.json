@@ -292,6 +292,414 @@
    "output": "Fail"
   },
   {
+   "case_id": "grant-Pending-False-False-False-False",
+   "function": "grant_verdict",
+   "inputs": {
+    "args": [
+     "Pending",
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "output": "Fail"
+  },
+  {
+   "case_id": "grant-Pending-False-False-False-True",
+   "function": "grant_verdict",
+   "inputs": {
+    "args": [
+     "Pending",
+     false,
+     false,
+     false,
+     true
+    ]
+   },
+   "output": "Fail"
+  },
+  {
+   "case_id": "grant-Pending-False-False-True-False",
+   "function": "grant_verdict",
+   "inputs": {
+    "args": [
+     "Pending",
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "output": "Fail"
+  },
+  {
+   "case_id": "grant-Pending-False-False-True-True",
+   "function": "grant_verdict",
+   "inputs": {
+    "args": [
+     "Pending",
+     false,
+     false,
+     true,
+     true
+    ]
+   },
+   "output": "Fail"
+  },
+  {
+   "case_id": "grant-Incomplete-False-False-False-False",
+   "function": "grant_verdict",
+   "inputs": {
+    "args": [
+     "Incomplete",
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "output": "Fail"
+  },
+  {
+   "case_id": "grant-Incomplete-False-False-False-True",
+   "function": "grant_verdict",
+   "inputs": {
+    "args": [
+     "Incomplete",
+     false,
+     false,
+     false,
+     true
+    ]
+   },
+   "output": "Fail"
+  },
+  {
+   "case_id": "grant-Incomplete-False-False-True-False",
+   "function": "grant_verdict",
+   "inputs": {
+    "args": [
+     "Incomplete",
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "output": "Fail"
+  },
+  {
+   "case_id": "grant-Incomplete-False-False-True-True",
+   "function": "grant_verdict",
+   "inputs": {
+    "args": [
+     "Incomplete",
+     false,
+     false,
+     true,
+     true
+    ]
+   },
+   "output": "Fail"
+  },
+  {
+   "case_id": "responsibility-Proposed-False-False",
+   "function": "responsibility_verdict",
+   "inputs": {
+    "args": [
+     "Proposed",
+     false,
+     false
+    ]
+   },
+   "output": "Fail"
+  },
+  {
+   "case_id": "responsibility-Incomplete-False-False",
+   "function": "responsibility_verdict",
+   "inputs": {
+    "args": [
+     "Incomplete",
+     false,
+     false
+    ]
+   },
+   "output": "Fail"
+  },
+  {
+   "case_id": "grant-Pending-True-False-False-False",
+   "function": "grant_verdict",
+   "inputs": {
+    "args": [
+     "Pending",
+     true,
+     false,
+     false,
+     false
+    ]
+   },
+   "output": "Fail"
+  },
+  {
+   "case_id": "grant-Pending-True-False-False-True",
+   "function": "grant_verdict",
+   "inputs": {
+    "args": [
+     "Pending",
+     true,
+     false,
+     false,
+     true
+    ]
+   },
+   "output": "Fail"
+  },
+  {
+   "case_id": "grant-Pending-True-False-True-False",
+   "function": "grant_verdict",
+   "inputs": {
+    "args": [
+     "Pending",
+     true,
+     false,
+     true,
+     false
+    ]
+   },
+   "output": "Fail"
+  },
+  {
+   "case_id": "grant-Pending-True-False-True-True",
+   "function": "grant_verdict",
+   "inputs": {
+    "args": [
+     "Pending",
+     true,
+     false,
+     true,
+     true
+    ]
+   },
+   "output": "Fail"
+  },
+  {
+   "case_id": "grant-Incomplete-True-False-False-False",
+   "function": "grant_verdict",
+   "inputs": {
+    "args": [
+     "Incomplete",
+     true,
+     false,
+     false,
+     false
+    ]
+   },
+   "output": "Fail"
+  },
+  {
+   "case_id": "grant-Incomplete-True-False-False-True",
+   "function": "grant_verdict",
+   "inputs": {
+    "args": [
+     "Incomplete",
+     true,
+     false,
+     false,
+     true
+    ]
+   },
+   "output": "Fail"
+  },
+  {
+   "case_id": "grant-Incomplete-True-False-True-False",
+   "function": "grant_verdict",
+   "inputs": {
+    "args": [
+     "Incomplete",
+     true,
+     false,
+     true,
+     false
+    ]
+   },
+   "output": "Fail"
+  },
+  {
+   "case_id": "grant-Incomplete-True-False-True-True",
+   "function": "grant_verdict",
+   "inputs": {
+    "args": [
+     "Incomplete",
+     true,
+     false,
+     true,
+     true
+    ]
+   },
+   "output": "Fail"
+  },
+  {
+   "case_id": "responsibility-Proposed-True-False",
+   "function": "responsibility_verdict",
+   "inputs": {
+    "args": [
+     "Proposed",
+     true,
+     false
+    ]
+   },
+   "output": "Fail"
+  },
+  {
+   "case_id": "responsibility-Incomplete-True-False",
+   "function": "responsibility_verdict",
+   "inputs": {
+    "args": [
+     "Incomplete",
+     true,
+     false
+    ]
+   },
+   "output": "Fail"
+  },
+  {
+   "case_id": "grant-Pending-False-True-False-False",
+   "function": "grant_verdict",
+   "inputs": {
+    "args": [
+     "Pending",
+     false,
+     true,
+     false,
+     false
+    ]
+   },
+   "output": "Fail"
+  },
+  {
+   "case_id": "grant-Pending-False-True-False-True",
+   "function": "grant_verdict",
+   "inputs": {
+    "args": [
+     "Pending",
+     false,
+     true,
+     false,
+     true
+    ]
+   },
+   "output": "Fail"
+  },
+  {
+   "case_id": "grant-Pending-False-True-True-False",
+   "function": "grant_verdict",
+   "inputs": {
+    "args": [
+     "Pending",
+     false,
+     true,
+     true,
+     false
+    ]
+   },
+   "output": "Fail"
+  },
+  {
+   "case_id": "grant-Pending-False-True-True-True",
+   "function": "grant_verdict",
+   "inputs": {
+    "args": [
+     "Pending",
+     false,
+     true,
+     true,
+     true
+    ]
+   },
+   "output": "Fail"
+  },
+  {
+   "case_id": "grant-Incomplete-False-True-False-False",
+   "function": "grant_verdict",
+   "inputs": {
+    "args": [
+     "Incomplete",
+     false,
+     true,
+     false,
+     false
+    ]
+   },
+   "output": "Fail"
+  },
+  {
+   "case_id": "grant-Incomplete-False-True-False-True",
+   "function": "grant_verdict",
+   "inputs": {
+    "args": [
+     "Incomplete",
+     false,
+     true,
+     false,
+     true
+    ]
+   },
+   "output": "Fail"
+  },
+  {
+   "case_id": "grant-Incomplete-False-True-True-False",
+   "function": "grant_verdict",
+   "inputs": {
+    "args": [
+     "Incomplete",
+     false,
+     true,
+     true,
+     false
+    ]
+   },
+   "output": "Fail"
+  },
+  {
+   "case_id": "grant-Incomplete-False-True-True-True",
+   "function": "grant_verdict",
+   "inputs": {
+    "args": [
+     "Incomplete",
+     false,
+     true,
+     true,
+     true
+    ]
+   },
+   "output": "Fail"
+  },
+  {
+   "case_id": "responsibility-Proposed-False-True",
+   "function": "responsibility_verdict",
+   "inputs": {
+    "args": [
+     "Proposed",
+     false,
+     true
+    ]
+   },
+   "output": "Fail"
+  },
+  {
+   "case_id": "responsibility-Incomplete-False-True",
+   "function": "responsibility_verdict",
+   "inputs": {
+    "args": [
+     "Incomplete",
+     false,
+     true
+    ]
+   },
+   "output": "Fail"
+  },
+  {
    "case_id": "scope-workspace-covers-artifact",
    "function": "scope_level_verdict",
    "inputs": {

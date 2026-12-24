@@ -1,6 +1,6 @@
 """Legacy rights, responsibilities, provenance, and verified transitions.
 
-This module is the single host mirror of the MNCS-language governance core.
+This module is the host adapter for the generated projection of the MNCS-language governance core.
 It composes scoped authority grants, explicit accepted responsibilities,
 content-addressed provenance records, and state-machine transitions into
 tri-state decisions. Only a fully verified transition emits a receipt; unknown
@@ -16,6 +16,7 @@ from datetime import UTC, datetime
 from typing import Any
 
 from .canonical import digest_prefixed
+from ._finite import lookup
 from .promotion import VERDICT_FAIL, VERDICT_PASS, VERDICT_UNKNOWN, VERDICTS, combine_verdict
 
 GRANT_SCHEMA = "mncs.rights.authority-grant/1"
@@ -43,10 +44,8 @@ RESPONSIBILITY_STATES = (
     "incomplete",
 )
 _SCOPE_KINDS = ("workspace", "repository", "worktree", "project", "path", "artifact")
-_TERMINAL_GRANT_STATES = frozenset({"revoked", "expired", "superseded"})
-_TERMINAL_RESPONSIBILITY_STATES = frozenset(
-    {"declined", "released", "revoked", "expired"}
-)
+def _truth(value):
+    return "Yes" if value else "No"
 
 
 class GovernanceError(ValueError):
@@ -173,17 +172,8 @@ def scope_level_verdict(grant_kind: str, request_kind: str, same_identity: bool)
     """Mirror the normative kind/identity coverage lattice."""
     if grant_kind not in _SCOPE_KINDS or request_kind not in _SCOPE_KINDS:
         raise GovernanceError("scope kind is invalid")
-    if grant_kind == "workspace":
-        return VERDICT_PASS
-    if grant_kind == "repository" and request_kind in {"repository", "worktree", "project", "path"}:
-        return VERDICT_PASS if same_identity else VERDICT_FAIL
-    if grant_kind == "worktree" and request_kind in {"worktree", "path"}:
-        return VERDICT_PASS if same_identity else VERDICT_FAIL
-    if grant_kind == "project" and request_kind in {"project", "path"}:
-        return VERDICT_PASS if same_identity else VERDICT_FAIL
-    if grant_kind == request_kind:
-        return VERDICT_PASS if same_identity else VERDICT_FAIL
-    return VERDICT_FAIL
+    return lookup("governance.scope_level_verdict", grant_kind.capitalize(),
+                  request_kind.capitalize(), _truth(same_identity)).lower()
 
 
 def scope_decision(grant_scope: Mapping[str, Any], request_scope: Mapping[str, Any]) -> dict[str, Any]:
@@ -326,20 +316,11 @@ def grant_verdict(
     evidence_current: bool,
     effect: str = "allow",
 ) -> str:
-    """Normative grant verdict mirroring the MNCS governance core."""
+    """Normative grant verdict from the MNCS governance core."""
     if state not in GRANT_STATES:
         return VERDICT_FAIL
-    if state in _TERMINAL_GRANT_STATES:
-        return VERDICT_FAIL
-    if not actor_matches or not scope_matches:
-        return VERDICT_FAIL
-    if state == "incomplete" or not evidence_current:
-        return VERDICT_UNKNOWN
-    if state == "pending":
-        return VERDICT_UNKNOWN
-    if state == "active":
-        return VERDICT_FAIL if effect == "deny" else VERDICT_PASS
-    return VERDICT_UNKNOWN
+    return lookup("governance.grant_verdict", state.capitalize(), _truth(actor_matches),
+                  _truth(scope_matches), _truth(evidence_current), _truth(effect == "deny")).lower()
 
 
 def _superseded_ids(grants: Sequence[Mapping[str, Any]]) -> set[str]:
@@ -607,20 +588,11 @@ def responsibility_verdict(
     actor_matches: bool,
     scope_matches: bool,
 ) -> str:
-    """Normative responsibility verdict mirroring the MNCS governance core."""
+    """Normative responsibility verdict from the MNCS governance core."""
     if state not in RESPONSIBILITY_STATES:
         return VERDICT_FAIL
-    if state in _TERMINAL_RESPONSIBILITY_STATES:
-        return VERDICT_FAIL
-    if not actor_matches or not scope_matches:
-        return VERDICT_FAIL
-    if state == "accepted":
-        return VERDICT_PASS
-    if state == "proposed":
-        return VERDICT_UNKNOWN
-    if state == "incomplete":
-        return VERDICT_UNKNOWN
-    return VERDICT_UNKNOWN
+    return lookup("governance.responsibility_verdict", state.capitalize(),
+                  _truth(actor_matches), _truth(scope_matches)).lower()
 
 
 def evaluate_responsibility(
@@ -926,16 +898,13 @@ def transition_verdict(
     *,
     responsibility_required: bool = True,
 ) -> str:
-    """Normative transition fold mirroring the MNCS governance core."""
-    verdicts = [authority, provenance, state_legal, precondition, evidence]
-    if responsibility_required:
-        verdicts.append(responsibility)
-    combined = VERDICT_PASS
-    for verdict in verdicts:
-        if verdict not in VERDICTS:
-            return VERDICT_FAIL
-        combined = combine_verdict(combined, verdict)
-    return combined
+    """Normative transition fold from the MNCS governance core."""
+    values = (authority, responsibility if responsibility_required else VERDICT_PASS,
+              provenance, state_legal, precondition, evidence)
+    if any(v not in VERDICTS for v in values):
+        return VERDICT_FAIL
+    return lookup("governance.transition_verdict", *(v.capitalize() for v in values),
+                  _truth(responsibility_required)).lower()
 
 
 def _request_digest(request: Mapping[str, Any]) -> str:

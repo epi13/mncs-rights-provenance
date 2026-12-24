@@ -125,6 +125,17 @@ def build() -> tuple[list, list]:
     add(responsibility_case("responsibility-expired-fail", "Expired", True, True, "Fail"))
     add(responsibility_case("responsibility-revoked-dominates-mismatch", "Revoked", False, False, "Fail"))
 
+    # Explicit mismatches dominate pending or incomplete state.
+    for actor, scope in ((False, False), (True, False), (False, True)):
+        for state in ("Pending", "Incomplete"):
+            for current in (False, True):
+                for deny in (False, True):
+                    key = f"grant-{state}-{actor}-{scope}-{current}-{deny}"
+                    add(grant_case(key, state, actor, scope, current, deny, "Fail"))
+        for state in ("Proposed", "Incomplete"):
+            key = f"responsibility-{state}-{actor}-{scope}"
+            add(responsibility_case(key, state, actor, scope, "Fail"))
+
     # Scope coverage lattice by kind and verified identity.
     add(scope_case("scope-workspace-covers-artifact", "Workspace", "Artifact", False, "Pass"))
     add(scope_case("scope-repository-same-pass", "Repository", "Repository", True, "Pass"))

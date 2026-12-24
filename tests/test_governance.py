@@ -60,7 +60,7 @@ def test_generated_corpus_and_golden_are_deterministic() -> None:
     corpus, golden = build()
     assert corpus == json.loads(CORPUS.read_text(encoding="utf-8"))["cases"]
     assert golden == json.loads(GOLDEN.read_text(encoding="utf-8"))["cases"]
-    assert len(corpus) == len(golden) == 48
+    assert len(corpus) == len(golden) == 78
 
 
 def test_host_mirror_matches_every_normative_golden_vector() -> None:

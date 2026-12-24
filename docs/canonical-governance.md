@@ -4,13 +4,13 @@ New work uses [exact relations](relations.md). Existing scope semantics are reta
 
 `language/rights_governance.mncs` is the normative verdict algebra for
 explicit authority grants, accepted responsibilities, scoped coverage, and
-verified transitions in the MNCS rights model. The host mirror is
+verified transitions in the MNCS rights model. The host adapter is
 `mncs_rights_provenance.governance`; both are pinned to the same generated
 corpus and golden vectors.
 
 ## Boundaries
 
-The core and host mirror decide only whether explicit records establish a
+The core and host adapter decide only whether explicit records establish a
 verdict for a stated actor, action, and scope. They do not create grants,
 infer responsibility from identity, resolve legal rights, or rewrite history.
 Missing or stale facts stay `unknown`; explicit mismatch, denial, expiry,
@@ -47,3 +47,29 @@ replays identical transition identities idempotently, rejects the same
 identity bound to a different request, and enforces the current resource
 state when advancing. A receipt chain is evidence of verified transitions;
 consumers still validate the chain and retain authority decisions.
+
+## Gen 8 qualification and execution
+
+The governance and exact-effect adapters use a build-time projection of the
+finite MNCS functions. The VM evaluates every input tuple in declaration
+order. Each digit in the generated table selects a result variant, with
+the last argument varying fastest. Live lookups require no compiler, VM
+process, or writable cache. Python still validates input, assembles evidence,
+and coordinates decisions. Direct per-request VM execution remains separate.
+
+In the initial comparison, 24 grant and 6 responsibility tuples disagreed.
+An explicit actor or scope mismatch now fails even when the state is pending,
+proposed, or incomplete. Matching uncertain states remain unknown. All 30
+tuples are covered by the governance corpus. The corrected tables agreed
+with the pre-cutover host implementation across 2,516 finite inputs.
+
+With sibling mncs-compiler and mncs-vm checkouts, restored Gen 8 custody
+artifact and release VM, run `python3 scripts/qualify_gen8.py` from the
+repository root. Review `evidence/gen8-rights-qualification.json` and
+`src/mncs_rights_provenance/_gen8_tables.py` together. Run
+`python3 -m pytest tests`. The table digest in the tests pins pre-cutover
+agreement. Review any change against independent expectations before updating
+it. Nine other modules retain their original Gen 8 entrypoint coverage,
+conditional on unchanged source digests. They were not exhaustively retested.
+Roll back the adapters, tables, core and corpus together by reverting the
+qualification commit.
