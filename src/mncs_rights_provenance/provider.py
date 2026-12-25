@@ -1,8 +1,11 @@
 """Authenticated replica reads and durable local checkpoints for exact relations."""
 
+import hashlib
 import json
 import sqlite3
+import threading
 import time
+from collections import OrderedDict
 from contextlib import closing
 from dataclasses import replace
 from pathlib import Path
@@ -185,8 +188,22 @@ def evaluate(config: Path, request: Request, *, native_index=None) -> Decision:
         return decision
 
 
+_PARSED_ROWS_LOCK = threading.Lock()
+_PARSED_ROWS_CACHE: OrderedDict[str, tuple[Relation, ...]] = OrderedDict()
+_PARSED_ROWS_MAX = 32
+
+
 def _rows(bundle):
-    return tuple(
+    raw_rows = bundle["rows"]
+    key = hashlib.sha256(
+        json.dumps(raw_rows, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    ).hexdigest()
+    with _PARSED_ROWS_LOCK:
+        hit = _PARSED_ROWS_CACHE.get(key)
+        if hit is not None:
+            _PARSED_ROWS_CACHE.move_to_end(key)
+            return hit
+    parsed = tuple(
         Relation(
             r["participant"],
             r["intent"],
@@ -195,8 +212,14 @@ def _rows(bundle):
             Verdict(r["verdict"]),
             r["evidence"],
         )
-        for r in bundle["rows"]
+        for r in raw_rows
     )
+    with _PARSED_ROWS_LOCK:
+        _PARSED_ROWS_CACHE[key] = parsed
+        _PARSED_ROWS_CACHE.move_to_end(key)
+        while len(_PARSED_ROWS_CACHE) > _PARSED_ROWS_MAX:
+            _PARSED_ROWS_CACHE.popitem(last=False)
+    return parsed
 
 
 def _decide(cfg, bundle, request, acquired, candidate, checked, blobs, verify, native_index):

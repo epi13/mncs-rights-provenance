@@ -67,18 +67,25 @@
 
 ## Phase IV — Efficient Relational Projections & Incremental Invalidation
 
-1. **IV-A — Store and Index wire compatibility (complete at the adapter boundary)**
-   - Index 98a78d9 reads legacy MR v1 and typed MR v2 with metadata roots. Index 57c5f7f adds PJ v1 projection state replay and lookup. Its Store projection tests exercise the native relationship encoder and projection corpus.
-   - Feed coverage and producer verification remain separate. Callers supply receipts. Live subscription and dependency invalidation remain downstream work. The ecosystem audit reports structural signatures separately for each format.
-2. **Dependency-Keyed Incremental Invalidation (`P-GEN9-VM-02`):**
-   - Partition relational snapshots by working set (retaining `<= 65,536` rows/partition) and bind each projected view to exact input content/generation digests (`PJ\x01\x00`).
-   - Replace full-registry folding (currently ~10.5 s in `mncs-language-service` `family_context.rs` and ~1,064 s cold in `mncs-index` subprocess storms) with incremental per-partition invalidation over in-process/retained VM sessions.
-3. **Eliminate Startup-Cost Workaround Caches:**
-   - Precompile frozen policy artifacts for `mncs-doctor`, retiring its ~1,105-LOC `health_epoch.rs` cache (which exists solely to amortize ~6 s startup).
-4. **Distributed Consumption & Bounded Resource Envelopes:**
-   - Define partition-level wire format + idempotent merge semantics to unblock `mncs-index`'s `BLOCKED` Fabric scale gate (`PRESS-019`) and support distributed `mncs-fabric` consumption without a centralized bottleneck.
+**Status: COMPLETE (2026-12-24).** Durable before-and-after measurements, live Fabric receipts, and cross-repository commits are recorded in [`evidence/phase-4-efficient-projections-20261224.json`](../evidence/phase-4-efficient-projections-20261224.json).
 
-**Phase IV Exit Criteria:** Warm relational projection & preflight latency `< 500 ms` (down from 10.5 s); zero per-window subprocess storms; `mncs-store` and `mncs-index` agree on `MR\x02\x00` with incremental partition invalidation verified under load.
+1. **IV-A — Store and Index wire compatibility & full Index regression verification (COMPLETE)**
+   - `mncs-index` (`98a78d9`, `57c5f7f`) reads legacy `MR v1`, typed `MR v2` with metadata roots, and `PJ v1` projection state replay/lookup.
+   - Completed the previously interrupted full 21-file `mncs-index` regression suite (`331 passed, 3 skipped in 75.47 s`, `0` failures).
+2. **IV-B — Dependency-Keyed Incremental Invalidation & Retained Execution (`P-GEN9-VM-02`) (COMPLETE)**
+   - `mncs-language@58519d25`: skipped redundant artifact SHA-256 re-hashing on already-admitted `mncs-embed` sessions.
+   - `mncs-store@fa4d7411`: exposed native `store.projection.v1` (`PJ v1`) in `StoreSession` and added exact per-generation `commit_delta` / `commits_since` incremental feeds (`94 passed in 4.71 s`).
+   - `MNCS-Commons@ea1bc45a`: eliminated double row-folding in `lifecycle.mncs`, added O(1) alias lookup and dependency-keyed per-pressure incremental partition caching (`family agent-context`: **6,701.7 ms -> 198.3 ms warm**, 33.8× speedup; `19 passed`).
+   - `mncs-language-service@bb16fd29`: added bounded dependency-keyed manifest and Commons projection caches in `family_context.rs` (`mncs-family-context`: **6,825.3 ms -> 363.7 ms warm CLI**, 18.8× speedup, `69 passed`).
+   - `mncs-vm@f131faea`: wired explicit `--provider CAP=FILE` into `mncs-vm serve` / `mncs-vm batch` and added bounded read-only `FactMemoProvider` (`mncs.vm.fact-memo-provider/1`); residual `ed25519_verify` provider & output typing registered as `MNCS-RUNTIME-EE3586E7680D`.
+   - `mncs-rights-provenance`: added native `language/rights_partition.mncs`, working-set partitioning (`<= 65,536` rows/partition) with `PJ v1` + `MR v2` bindings and selective transitive invalidation (`partitioning.py`), retained `mncs-vm serve` in `NativeIndex` (**115.6 ms -> 1.44 ms** uncached miss median, 80.2× speedup, 1 process spawn), and digest-keyed row parse caching in `provider.py`.
+3. **IV-C — Eliminate Startup-Cost Workaround Caches (COMPLETE)**
+   - `mncs-doctor@dee129cd`: froze 12 pure policy modules onto `mncs-portable-wasm-mvp` (`family.backend.json`: **56.94 MiB -> 2.36 MiB**, −95.9%; release binary **73.3 MiB -> 22.42 MiB**, −69.4%), split `verify_process.mncs` behind lazy `OnceLock` loading, added stat-keyed toolchain binary probe caching, and **retired** `src/health_epoch.rs` (1,105 LOC), `tests/health_epoch.rs` (477 LOC), and ~540 LOC of `main.rs` epoch plumbing (`166 passed`, `clippy -D warnings` clean; live 2-file warm latency **146.8 ms** vs **2,065.1 ms** before). Registered two Gen 9 compiler pressures (`MNCS-COMPILER-F124E232DEB3`, `MNCS-COMPILER-1476DE199040`).
+4. **IV-D — Distributed Consumption & Bounded Resource Envelopes (`PRESS-019`) (COMPLETE)**
+   - `mncs-index@6d0faf03`: replaced per-window subprocess storms (`50.37 s / 211 subprocesses` -> `231.5 ms hot / 0 exec subprocesses`, **217.6× speedup**) with retained `libmncs_embed.so`, added live `EmbeddedStore` incremental sync, native `src/partition.mncs`, versioned wire contracts (`mncs.partition.plan/1`, `mncs.partition.output/1`), Fabric EA-NEXT-002 worker transport, idempotent `PartitionMerger`, and adversarial delivery + worker-kill recovery tests (`tests/test_distributed.py`, `6/6 passed`).
+   - Executed 4 partitions across a 16-file / 25,145 B corpus on enrolled live Fabric worker **`worker-03`** (~62 ms/partition remote execution, byte-identical `index_hash` vs local `build_snapshot_v2`). Resolved `PRESS-010` and `PRESS-019`; updated `evidence/fabric-scale-gate.json` to **`PASS`**.
+
+**Phase IV Exit Criteria (All Satisfied):** Warm relational projection & preflight latency `< 500 ms` (`198 ms` Commons, `364 ms` `mncs-family-context`, `147 ms` live Doctor, `1.44 ms` retained `NativeIndex`); zero per-window subprocess storms (`exec_subprocesses == 0` in `mncs-index`); `mncs-store` and `mncs-index` agree live on `MR\x02\x00` and `PJ\x01\x00`; dependency-keyed incremental partition invalidation and bounded distributed Fabric consumption verified with executable evidence; `health_epoch.rs` retired; `PRESS-019` resolved.
 
 ---
 

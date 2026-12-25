@@ -1,14 +1,24 @@
-"""Explicit provider-side Gen 8 VM transport for bounded exact relation keys."""
+"""Explicit provider-side Gen 8 VM transport for bounded exact relation keys.
 
+Phase IV-B: retains a persistent `mncs-vm serve --artifact FILE` stdio session
+(`mncs.vm.session/1`) per pinned artifact so uncached key sets do not spawn a
+fresh VM process per call. Pin verification remains fail-closed on every run.
+"""
+
+import atexit
 import json
 import subprocess
 import tempfile
+import threading
+import weakref
 from functools import lru_cache
 from hashlib import sha256
 from importlib.resources import files
 from pathlib import Path
 
 from ._gen8_index import MODULE, PINS
+
+SESSION_SCHEMA = "mncs.vm.session/1"
 
 
 def _key(participant, intent, effect, dimension):
@@ -51,6 +61,93 @@ def _decode(row, width):
     return values
 
 
+class _ServeSession:
+    """One retained `mncs-vm serve --artifact FILE` stdio daemon."""
+
+    def __init__(self, vm_path: Path, artifact_bytes: bytes):
+        self._vm = vm_path
+        self._tmpdir = tempfile.TemporaryDirectory(prefix="mncs-rp-vm-serve-")
+        self._artifact = Path(self._tmpdir.name) / "artifact.json"
+        self._artifact.write_bytes(artifact_bytes)
+        self._proc = subprocess.Popen(
+            [str(self._vm), "serve", "--artifact", str(self._artifact)],
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+            bufsize=1,
+        )
+        assert self._proc.stdout is not None and self._proc.stdin is not None
+        ready_line = self._proc.stdout.readline()
+        if not ready_line:
+            stderr = self._proc.stderr.read() if self._proc.stderr else ""
+            self.close()
+            raise ValueError(f"native VM serve failed to start: {stderr[:300]}")
+        ready = json.loads(ready_line)
+        if ready.get("schema_version") != SESSION_SCHEMA or ready.get("status") != "ready":
+            self.close()
+            raise ValueError("unexpected native VM serve handshake")
+
+    def alive(self) -> bool:
+        return self._proc.poll() is None
+
+    def call(self, req_id: str, request_obj: dict) -> dict:
+        if not self.alive() or self._proc.stdin is None or self._proc.stdout is None:
+            raise ValueError("native VM serve session closed")
+        frame = json.dumps(
+            {"schema_version": SESSION_SCHEMA, "id": req_id, "request": request_obj},
+            separators=(",", ":"),
+        )
+        self._proc.stdin.write(frame + "\n")
+        self._proc.stdin.flush()
+        line = self._proc.stdout.readline()
+        if not line:
+            raise ValueError("native VM serve terminated unexpectedly")
+        resp = json.loads(line)
+        if resp.get("schema_version") != SESSION_SCHEMA or resp.get("id") != req_id:
+            raise ValueError("native VM serve response framing mismatch")
+        if not resp.get("ok"):
+            raise ValueError(f"native VM serve rejected request: {resp.get('reason')}")
+        return resp["result"]
+
+    def close(self) -> None:
+        try:
+            if self._proc.stdin:
+                self._proc.stdin.close()
+        except OSError:
+            pass
+        try:
+            if self._proc.poll() is None:
+                self._proc.terminate()
+                try:
+                    self._proc.wait(timeout=2)
+                except subprocess.TimeoutExpired:
+                    self._proc.kill()
+                    self._proc.wait(timeout=2)
+        except OSError:
+            pass
+        try:
+            self._tmpdir.cleanup()
+        except OSError:
+            pass
+
+
+_LIVE_INDEXES: list[weakref.ref] = []
+
+
+def _close_all_native_indexes() -> None:
+    for ref in list(_LIVE_INDEXES):
+        inst = ref()
+        if inst is not None:
+            try:
+                inst.close()
+            except Exception:
+                pass
+
+
+atexit.register(_close_all_native_indexes)
+
+
 class NativeIndex:
     """Use a trusted, operator-selected VM. Failures never select another backend."""
 
@@ -60,21 +157,52 @@ class NativeIndex:
         self._paths = lru_cache(maxsize=32)(self._walk)
         # Only first-occurrence positions depend on these ordered key bytes.
         self._positions = lru_cache(maxsize=8)(self._intern)
+        self._lock = threading.Lock()
+        self._sessions: dict[tuple[str, str], _ServeSession] = {}
+        self.process_spawns = 0
+        self.serve_calls = 0
+        _LIVE_INDEXES.append(weakref.ref(self))
+
+    def close(self) -> None:
+        with self._lock:
+            sessions = list(self._sessions.values())
+            self._sessions.clear()
+        for sess in sessions:
+            sess.close()
+
+    def __del__(self) -> None:
+        try:
+            self.close()
+        except Exception:
+            pass
+
+    def _get_session(self, fn: str, pin: str, data: bytes) -> _ServeSession:
+        key = (fn, pin)
+        sess = self._sessions.get(key)
+        if sess is not None and sess.alive():
+            return sess
+        if sess is not None:
+            sess.close()
+        sess = _ServeSession(self._vm, data)
+        self._sessions[key] = sess
+        self.process_spawns += 1
+        return sess
 
     def _run(self, fn, inputs):
         data = files(__package__).joinpath("resources", f"index-{fn}.json").read_bytes()
-        if sha256(data).hexdigest() != PINS[fn]:
+        pin = PINS[fn]
+        if sha256(data).hexdigest() != pin:
             raise ValueError("native index artifact identity mismatch")
-        with tempfile.TemporaryDirectory() as tmp:
-            artifact, calls, output = (Path(tmp) / name for name in ("artifact", "calls", "output"))
-            artifact.write_bytes(data)
-            calls.write_text(json.dumps([_request(i, fn, keys) for i, keys in enumerate(inputs)]))
-            subprocess.run([self._vm, "batch", "--artifact", artifact, "--calls", calls,
-                            "--output", output, "--workers", "1"], check=True, timeout=60,
-                           stdout=subprocess.DEVNULL)
-            rows = json.loads(output.read_bytes())["results"]
-        results = {r["id"]: _decode(r, 257 if fn == "intern" else 66) for r in rows}
-        if len(rows) != len(inputs) or set(results) != {str(i) for i in range(len(inputs))}:
+        width = 257 if fn == "intern" else 66
+        results = {}
+        with self._lock:
+            sess = self._get_session(fn, pin, data)
+            for i, keys in enumerate(inputs):
+                req = _request(i, fn, keys)
+                row = sess.call(req["id"], req["request"])
+                self.serve_calls += 1
+                results[req["id"]] = _decode(row, width)
+        if len(results) != len(inputs) or set(results) != {str(i) for i in range(len(inputs))}:
             raise ValueError("incomplete or duplicate native index result")
         return [results[str(i)] for i in range(len(inputs))]
 

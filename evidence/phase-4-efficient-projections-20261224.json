@@ -1,0 +1,121 @@
+{
+  "schema_version": "mncs.rights.phase4-evidence/1",
+  "date": "2026-12-24",
+  "campaign_session": "ses_ddcb219483a73cd9",
+  "status": "COMPLETE",
+  "subphases": {
+    "IV-A": {
+      "title": "Store and Index wire compatibility + full Index regression verification",
+      "status": "COMPLETE",
+      "full_index_regression": "331 passed, 3 skipped in 75.47 s (all 21 test files)"
+    },
+    "IV-B": {
+      "title": "Dependency-keyed incremental invalidation and retained execution sessions",
+      "status": "COMPLETE",
+      "key_changes": [
+        "mncs-language: skipped redundant artifact SHA-256 re-hashing on already-admitted embed sessions",
+        "mncs-store: exposed native store.projection.v1 (PJ v1) and per-generation commit_delta/commits_since incremental feed",
+        "MNCS-Commons: single-fold lifecycle.mncs, O(1) alias index, O(R+O+E) grouping, dependency-keyed per-pressure incremental partition cache",
+        "mncs-language-service: bounded dependency-keyed manifest and Commons projection caches in family_context.rs",
+        "mncs-index: retained in-process libmncs_embed.so bridge (mncs_session_call_batch, 0 exec subprocesses), cached empty_digest(), live EmbeddedStore incremental sync",
+        "mncs-vm: explicit --provider CAP=FILE bindings for serve/batch and bounded read-only FactMemoProvider (mncs.vm.fact-memo-provider/1)",
+        "mncs-rights-provenance: language/rights_partition.mncs, working-set partitioning (<= 65,536 rows/partition) with PJ v1 + MR v2 bindings and selective transitive invalidation, retained mncs-vm serve in NativeIndex, digest-keyed bundle row parse cache"
+      ]
+    },
+    "IV-C": {
+      "title": "Eliminate startup-cost workaround caches",
+      "status": "COMPLETE",
+      "key_changes": [
+        "mncs-doctor: froze 12 pure policy modules onto compact mncs-portable-wasm-mvp (56.94 MiB -> 2.36 MiB, -95.9%), isolated verify_process.mncs lazily via OnceLock (1.48 MiB)",
+        "mncs-doctor: retired 1,105-LOC src/health_epoch.rs + 477-LOC tests/health_epoch.rs + ~540 LOC main.rs epoch plumbing; added stat-keyed toolchain binary probe cache",
+        "mncs-doctor: release binary shrank 73.3 MiB -> 22.42 MiB (-69.4%); every doctor/fix/remediate invocation executes live MNCS policy with zero stale-verdict risk"
+      ]
+    },
+    "IV-D": {
+      "title": "Distributed consumption and bounded resource envelopes (PRESS-019)",
+      "status": "COMPLETE",
+      "key_changes": [
+        "mncs-index: native src/partition.mncs (mncs.index.partition.v1), versioned wire contracts (mncs.partition.plan/1, mncs.partition.output/1, <= 65,536 rows, <= 1.5 MB envelope), Fabric EA-NEXT-002 worker transport, idempotent PartitionMerger",
+        "mncs-index: adversarial delivery harness verified (duplicate, reordered, delayed, missing, conflicting, stale, future, tampered, over-budget, worker-kill recovery)",
+        "mncs-index: live remote execution on enrolled Fabric worker-03 across 4 partitions (16 files, 25,145 B) converged byte-identically to local build_snapshot_v2 (index_hash=5b750c49b67ba72d3a71b3cce0ea1bac89ea35836ae1f60a6d09d8743853e8cb)",
+        "mncs-index: resolved PRESS-010 and PRESS-019; updated evidence/fabric-scale-gate.json to PASS",
+        "mncs-rights-provenance: DistributedRightsConsumer verified byte-identical to local canonical reconstruction with fail-closed revocation and tampering guards"
+      ]
+    }
+  },
+  "before_and_after_measurements": {
+    "mncs_commons_family_agent_context": {
+      "workload": "202->205 pressures, 1,312+ JSON files",
+      "before_ms": { "run0": 6664.86, "run1": 6701.70 },
+      "after_ms": { "cold_full_fold": 1036.62, "warm_cli_run0": 198.33, "warm_cli_run1": 212.61 },
+      "speedup_warm": "33.8x",
+      "meets_500ms_gate": true
+    },
+    "mncs_language_service_family_context": {
+      "workload": "mncs-family-context --workspace mncs-rights-provenance (state=complete, 69,274 B)",
+      "before_ms": { "run0": 6815.27, "run1": 6825.28 },
+      "after_ms": { "cold_cli": 1000.94, "warm_cli_runs": [354.15, 364.80, 363.65], "warm_cli_median": 363.65 },
+      "speedup_warm": "18.8x",
+      "meets_500ms_gate": true
+    },
+    "mncs_doctor_compact_policy_no_epoch": {
+      "artifact_bytes": { "before": 56940397, "after": 2360978, "reduction_pct": 95.9 },
+      "release_binary_bytes": { "before": 76847384, "after": 23510696, "reduction_pct": 69.4 },
+      "before_cold_no_epoch_ms": 2065.09,
+      "after_2file_cold_ms": 740.50,
+      "after_2file_warm_live_wasm_ms": [146.82, 147.87],
+      "retired_loc": { "src_health_epoch_rs": 1105, "tests_health_epoch_rs": 477, "main_rs_plumbing": 540 },
+      "known_gen9_limit": "20 KiB single-file streaming scan takes 38,786 ms on embedded WASM interpreter (registered as MNCS-COMPILER-1476DE199040)"
+    },
+    "mncs_index_retained_embed": {
+      "workload_3_files_180_bytes": {
+        "before_cli_ms": 50371.18,
+        "before_exec_subprocesses": 211,
+        "after_cold_compile_ms": 871.98,
+        "after_warm_cached_ms": 373.64,
+        "after_hot_session_ms": 231.51,
+        "after_exec_subprocesses": 0,
+        "speedup_hot": "217.6x",
+        "hash_match": true
+      },
+      "workload_16_files_25145_bytes": {
+        "historical_18_file_14kb_cli_ms": 1064900.0,
+        "after_local_embed_ms": 1111.55,
+        "after_kernel_calls": 7670,
+        "after_exec_subprocesses": 0,
+        "live_fabric_worker03_total_ms": 20558.88,
+        "live_fabric_worker03_per_partition_ms": [61.8, 64.022, 62.005, 61.842],
+        "hash_match": true
+      }
+    },
+    "mncs_rights_provenance_native_index": {
+      "before_vm_batch_ms": { "cold": 115.37, "lru_hit": 0.10, "uncached_miss": 115.56 },
+      "after_retained_serve_ms": { "cold": 63.19, "lru_hit": 0.018, "uncached_miss_median": 1.44, "uncached_miss_avg": 1.51 },
+      "process_spawns_across_11_calls": 1,
+      "speedup_uncached_miss": "80.2x"
+    }
+  },
+  "gen9_pressures_registered": [
+    {
+      "id": "MNCS-COMPILER-F124E232DEB3",
+      "title": "Compiled backends mis-lower bounded sequence views ([byte; up_to N]) nested inside records"
+    },
+    {
+      "id": "MNCS-COMPILER-1476DE199040",
+      "title": "Compact frozen backend artifacts lack JIT execution throughput (WASM interpreter vs 60 MiB Cranelift SSA payload)"
+    },
+    {
+      "id": "MNCS-RUNTIME-EE3586E7680D",
+      "title": "P-GEN9-VM-02 residual: native ed25519_verify CLI provider and verified provider output typing in mncs-vm"
+    }
+  ],
+  "published_revisions": {
+    "mncs-language": "58519d2538074fdabb12bbc135284ce972bbaa23",
+    "mncs-store": "fa4d7411c361ed07a5cb1a1ec3283f7d46525658",
+    "mncs-vm": "f131faea20d178428a94aa97e9afcc803a0831ec",
+    "mncs-doctor": "dee129cd43dce2a253c244710d8a4417357d369f",
+    "mncs-language-service": "bb16fd29f2ed5331c49a3b81947ae282fc6b4176",
+    "mncs-index": "6d0faf03f03b890c07045b13dc84cf33055bd3e8",
+    "MNCS-Commons": "ea1bc45a2ae6052c1d7ba5979808232627a54b56"
+  }
+}
