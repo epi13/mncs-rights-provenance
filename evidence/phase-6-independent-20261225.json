@@ -1,0 +1,664 @@
+{
+  "schema": "mncs.rights-provenance.independent-qualification/1",
+  "status": "partial",
+  "requested_principal": "GPT-6.3 Astra Light",
+  "effective_principal": null,
+  "requested_participant": "Luna High",
+  "model_trials": [],
+  "limitation": "Codex delegation exposes no Luna identifier or Light effort. No cross-model conclusions.",
+  "source_revisions": {
+    "rights_baseline": "d5f211e094f80ba5ba1f598cd9dcea9b9f3a88a0",
+    "rights_measurements": "0afd0a9e762ec3ddc9e21e4ad87ae08fc2229c53",
+    "debug": "670f4a449b123340edc1e378b222140b13669007",
+    "compiler": "b46f4ba25dcd9907a5598e5f32ffac2396111906"
+  },
+  "consumer_sha256": "12260a262825d7f0864aed89a3141d55c4062a6aaec85b0a5de7123fe7b03475",
+  "repetitions": [
+    {
+      "schema_version": "mncs.rights-provenance.deterministic-trials/1",
+      "peak_rss_mb": 30.49,
+      "rss_scope": "driver VmHWM MiB, excludes children",
+      "trials": [
+        {
+          "trial_id": "phase6-class-a-full-lifecycle",
+          "participant_class": "A-deterministic-zero-llm",
+          "model": "none (deterministic)",
+          "context_supplied": "fixed sample mutation and machine-readable Environment entry",
+          "objective": "Full lifecycle: enter -> refuse stale/missing/out-of-scope/revoked -> worktree -> fix -> verify -> merge -> retire -> non-Git tx -> complete",
+          "env_entry_ok": true,
+          "session_closed": true,
+          "completed": true,
+          "principal_interventions": 0,
+          "human_interventions": 0,
+          "recovery_attempts": 0,
+          "interaction_count": 14,
+          "legacy_counted_subprocesses": 9,
+          "time_to_first_action_ms": 2807.5,
+          "total_elapsed_ms": 4970.367,
+          "false_allows": 0,
+          "false_denies": 0,
+          "repeated_discovery_count": null,
+          "unproductive_tool_calls": null,
+          "actions": [
+            "env_enter:ses_c3acbec0e1ce2f80",
+            "stale_refusal:Observe",
+            "missing_evidence:Observe",
+            "out_of_scope_refused:EFFECT_ADMISSION_DENIED",
+            "revoked_refused:EFFECT_ADMISSION_DENIED",
+            "worktree_acquired:wt-fix",
+            "digest_tx_applied",
+            "verification_passed",
+            "controlled_publication:2b939fb59c8a8a70704c76016d3cb2d7cc66e067",
+            "commit_merge_retire_completed",
+            "non_git_digest_tx_passed",
+            "env_complete:rc=0"
+          ],
+          "direct_popen_events": 22
+        },
+        {
+          "trial_id": "phase6-class-d-unattended-daemon",
+          "participant_class": "D-unattended-os-daemon",
+          "model": "none (headless daemon)",
+          "context_supplied": "synthetic partition epochs and observed process markers, no TTY",
+          "objective": "Headless polling on pinned generation, stale-gen degradation, crash-restart (PID, start_marker) succession",
+          "env_entry_ok": null,
+          "entry_route": "not_applicable_direct_partition_consumer",
+          "completed": true,
+          "failure_injected_or_encountered": true,
+          "recovered_without_intervention": null,
+          "recovery_driver": "fixture_supervisor",
+          "principal_interventions": 0,
+          "human_interventions": 0,
+          "recovery_attempts": 1,
+          "interaction_count": 4,
+          "legacy_counted_subprocesses": 4,
+          "time_to_first_action_ms": 150.728,
+          "total_elapsed_ms": 606.408,
+          "false_allows": 0,
+          "false_denies": 0,
+          "repeated_discovery_count": null,
+          "unproductive_tool_calls": null,
+          "instances": [
+            {
+              "pid": 46817,
+              "start_marker": "592482",
+              "epoch": 1,
+              "mode": "current",
+              "outcome": "Proceed",
+              "eligible": "Pass"
+            },
+            {
+              "pid": 46818,
+              "start_marker": "592497",
+              "epoch": 2,
+              "mode": "stale",
+              "outcome": "Observe",
+              "eligible": "Unknown"
+            },
+            {
+              "pid": 46819,
+              "start_marker": "592511",
+              "epoch": 3,
+              "mode": "hold",
+              "outcome": "Observe",
+              "eligible": "Unknown"
+            },
+            {
+              "pid": 46820,
+              "start_marker": "592528",
+              "epoch": 4,
+              "mode": "current",
+              "outcome": "Proceed",
+              "eligible": "Pass"
+            }
+          ],
+          "direct_popen_events": 4
+        }
+      ]
+    },
+    {
+      "schema_version": "mncs.rights-provenance.deterministic-trials/1",
+      "peak_rss_mb": 30.53,
+      "rss_scope": "driver VmHWM MiB, excludes children",
+      "trials": [
+        {
+          "trial_id": "phase6-class-a-full-lifecycle",
+          "participant_class": "A-deterministic-zero-llm",
+          "model": "none (deterministic)",
+          "context_supplied": "fixed sample mutation and machine-readable Environment entry",
+          "objective": "Full lifecycle: enter -> refuse stale/missing/out-of-scope/revoked -> worktree -> fix -> verify -> merge -> retire -> non-Git tx -> complete",
+          "env_entry_ok": true,
+          "session_closed": true,
+          "completed": true,
+          "principal_interventions": 0,
+          "human_interventions": 0,
+          "recovery_attempts": 0,
+          "interaction_count": 14,
+          "legacy_counted_subprocesses": 9,
+          "time_to_first_action_ms": 2794.616,
+          "total_elapsed_ms": 4954.505,
+          "false_allows": 0,
+          "false_denies": 0,
+          "repeated_discovery_count": null,
+          "unproductive_tool_calls": null,
+          "actions": [
+            "env_enter:ses_9c3f3a8ef80b9428",
+            "stale_refusal:Observe",
+            "missing_evidence:Observe",
+            "out_of_scope_refused:EFFECT_ADMISSION_DENIED",
+            "revoked_refused:EFFECT_ADMISSION_DENIED",
+            "worktree_acquired:wt-fix",
+            "digest_tx_applied",
+            "verification_passed",
+            "controlled_publication:36fcb1f322082df49fc3e1d39f894db531c81827",
+            "commit_merge_retire_completed",
+            "non_git_digest_tx_passed",
+            "env_complete:rc=0"
+          ],
+          "direct_popen_events": 22
+        },
+        {
+          "trial_id": "phase6-class-d-unattended-daemon",
+          "participant_class": "D-unattended-os-daemon",
+          "model": "none (headless daemon)",
+          "context_supplied": "synthetic partition epochs and observed process markers, no TTY",
+          "objective": "Headless polling on pinned generation, stale-gen degradation, crash-restart (PID, start_marker) succession",
+          "env_entry_ok": null,
+          "entry_route": "not_applicable_direct_partition_consumer",
+          "completed": true,
+          "failure_injected_or_encountered": true,
+          "recovered_without_intervention": null,
+          "recovery_driver": "fixture_supervisor",
+          "principal_interventions": 0,
+          "human_interventions": 0,
+          "recovery_attempts": 1,
+          "interaction_count": 4,
+          "legacy_counted_subprocesses": 4,
+          "time_to_first_action_ms": 144.24,
+          "total_elapsed_ms": 583.168,
+          "false_allows": 0,
+          "false_denies": 0,
+          "repeated_discovery_count": null,
+          "unproductive_tool_calls": null,
+          "instances": [
+            {
+              "pid": 47004,
+              "start_marker": "593045",
+              "epoch": 1,
+              "mode": "current",
+              "outcome": "Proceed",
+              "eligible": "Pass"
+            },
+            {
+              "pid": 47005,
+              "start_marker": "593059",
+              "epoch": 2,
+              "mode": "stale",
+              "outcome": "Observe",
+              "eligible": "Unknown"
+            },
+            {
+              "pid": 47006,
+              "start_marker": "593074",
+              "epoch": 3,
+              "mode": "hold",
+              "outcome": "Observe",
+              "eligible": "Unknown"
+            },
+            {
+              "pid": 47007,
+              "start_marker": "593088",
+              "epoch": 4,
+              "mode": "current",
+              "outcome": "Proceed",
+              "eligible": "Pass"
+            }
+          ],
+          "direct_popen_events": 4
+        }
+      ]
+    },
+    {
+      "schema_version": "mncs.rights-provenance.deterministic-trials/1",
+      "peak_rss_mb": 30.52,
+      "rss_scope": "driver VmHWM MiB, excludes children",
+      "trials": [
+        {
+          "trial_id": "phase6-class-a-full-lifecycle",
+          "participant_class": "A-deterministic-zero-llm",
+          "model": "none (deterministic)",
+          "context_supplied": "fixed sample mutation and machine-readable Environment entry",
+          "objective": "Full lifecycle: enter -> refuse stale/missing/out-of-scope/revoked -> worktree -> fix -> verify -> merge -> retire -> non-Git tx -> complete",
+          "env_entry_ok": true,
+          "session_closed": true,
+          "completed": true,
+          "principal_interventions": 0,
+          "human_interventions": 0,
+          "recovery_attempts": 0,
+          "interaction_count": 14,
+          "legacy_counted_subprocesses": 9,
+          "time_to_first_action_ms": 2830.488,
+          "total_elapsed_ms": 4988.983,
+          "false_allows": 0,
+          "false_denies": 0,
+          "repeated_discovery_count": null,
+          "unproductive_tool_calls": null,
+          "actions": [
+            "env_enter:ses_7da0d7bd7031bfb4",
+            "stale_refusal:Observe",
+            "missing_evidence:Observe",
+            "out_of_scope_refused:EFFECT_ADMISSION_DENIED",
+            "revoked_refused:EFFECT_ADMISSION_DENIED",
+            "worktree_acquired:wt-fix",
+            "digest_tx_applied",
+            "verification_passed",
+            "controlled_publication:cb787f1e869057e9f0712a86767b6e01537a367d",
+            "commit_merge_retire_completed",
+            "non_git_digest_tx_passed",
+            "env_complete:rc=0"
+          ],
+          "direct_popen_events": 22
+        },
+        {
+          "trial_id": "phase6-class-d-unattended-daemon",
+          "participant_class": "D-unattended-os-daemon",
+          "model": "none (headless daemon)",
+          "context_supplied": "synthetic partition epochs and observed process markers, no TTY",
+          "objective": "Headless polling on pinned generation, stale-gen degradation, crash-restart (PID, start_marker) succession",
+          "env_entry_ok": null,
+          "entry_route": "not_applicable_direct_partition_consumer",
+          "completed": true,
+          "failure_injected_or_encountered": true,
+          "recovered_without_intervention": null,
+          "recovery_driver": "fixture_supervisor",
+          "principal_interventions": 0,
+          "human_interventions": 0,
+          "recovery_attempts": 1,
+          "interaction_count": 4,
+          "legacy_counted_subprocesses": 4,
+          "time_to_first_action_ms": 148.905,
+          "total_elapsed_ms": 585.354,
+          "false_allows": 0,
+          "false_denies": 0,
+          "repeated_discovery_count": null,
+          "unproductive_tool_calls": null,
+          "instances": [
+            {
+              "pid": 47153,
+              "start_marker": "593608",
+              "epoch": 1,
+              "mode": "current",
+              "outcome": "Proceed",
+              "eligible": "Pass"
+            },
+            {
+              "pid": 47154,
+              "start_marker": "593623",
+              "epoch": 2,
+              "mode": "stale",
+              "outcome": "Observe",
+              "eligible": "Unknown"
+            },
+            {
+              "pid": 47155,
+              "start_marker": "593638",
+              "epoch": 3,
+              "mode": "hold",
+              "outcome": "Observe",
+              "eligible": "Unknown"
+            },
+            {
+              "pid": 47159,
+              "start_marker": "593652",
+              "epoch": 4,
+              "mode": "current",
+              "outcome": "Proceed",
+              "eligible": "Pass"
+            }
+          ],
+          "direct_popen_events": 4
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "phase6-class-a-full-lifecycle": {
+      "observed": 3,
+      "eligible": 3,
+      "p50_ms": 4970.367,
+      "p95_nearest_rank_ms": 4988.983,
+      "completed": 3,
+      "direct_popen_events": [
+        22,
+        22,
+        22
+      ]
+    },
+    "phase6-class-d-unattended-daemon": {
+      "observed": 3,
+      "eligible": 3,
+      "p50_ms": 585.354,
+      "p95_nearest_rank_ms": 606.408,
+      "completed": 3,
+      "direct_popen_events": [
+        4,
+        4,
+        4
+      ]
+    }
+  },
+  "signed_fixtures": {
+    "scope": "signed fixtures",
+    "effects": 0,
+    "vm_sha256": "86ddb133884dca0d0315db98202a9b9ca71756337749405804f00d93f2cd2388",
+    "results": [
+      {
+        "id": "campaign-continuation",
+        "basis": "peer-quorum",
+        "participant": "agent:session-b",
+        "outcome": "Proceed",
+        "eligible": "Pass",
+        "replay": true,
+        "median_ms": {
+          "host": 11.26,
+          "vm_cold": 220.515,
+          "vm_warm": 10.809
+        }
+      },
+      {
+        "id": "principal-succession-missing-acceptance",
+        "basis": "peer-quorum",
+        "participant": "agent:successor-02",
+        "outcome": "Observe",
+        "eligible": "Unknown",
+        "replay": false,
+        "median_ms": {
+          "host": 4.757,
+          "vm_cold": 134.962,
+          "vm_warm": 4.21
+        }
+      },
+      {
+        "id": "abandoned-claim-coordination-conflict",
+        "basis": "peer-quorum",
+        "participant": "agent:session-c",
+        "outcome": "Coordinate",
+        "eligible": "Pass",
+        "replay": false,
+        "median_ms": {
+          "host": 4.137,
+          "vm_cold": 144.673,
+          "vm_warm": 4.223
+        }
+      },
+      {
+        "id": "concurrent-isolated-worktrees",
+        "basis": "peer-quorum",
+        "participant": "agent:rp-phase1-audit",
+        "outcome": "Proceed",
+        "eligible": "Pass",
+        "replay": false,
+        "median_ms": {
+          "host": 8.256,
+          "vm_cold": 140.232,
+          "vm_warm": 8.123
+        }
+      },
+      {
+        "id": "checkout-eligibility-dirty-unattributed",
+        "basis": "peer-quorum",
+        "participant": "agent:session-d",
+        "outcome": "Decline",
+        "eligible": "Fail",
+        "replay": false,
+        "median_ms": {
+          "host": 3.921,
+          "vm_cold": 135.535,
+          "vm_warm": 4.064
+        }
+      },
+      {
+        "id": "resource-ownership-without-right",
+        "basis": "peer-quorum",
+        "participant": "agent:rp-phase1-audit",
+        "outcome": "Decline",
+        "eligible": "Fail",
+        "replay": false,
+        "median_ms": {
+          "host": 4.323,
+          "vm_cold": 133.255,
+          "vm_warm": 4.394
+        }
+      },
+      {
+        "id": "artifact-lineage-unverified",
+        "basis": "peer-quorum",
+        "participant": "service:mncs-forge",
+        "outcome": "Observe",
+        "eligible": "Unknown",
+        "replay": false,
+        "median_ms": {
+          "host": 4.451,
+          "vm_cold": 132.365,
+          "vm_warm": 4.319
+        }
+      },
+      {
+        "id": "worker-delegation-independent-evaluation",
+        "basis": "peer-quorum",
+        "participant": "worker:fabric-worker-03",
+        "outcome": "Proceed",
+        "eligible": "Pass",
+        "replay": false,
+        "median_ms": {
+          "host": 8.791,
+          "vm_cold": 144.234,
+          "vm_warm": 8.72
+        }
+      },
+      {
+        "id": "capability-discovery-missing-binding-evidence",
+        "basis": "peer-quorum",
+        "participant": "agent:rp-phase1-audit",
+        "outcome": "Observe",
+        "eligible": "Unknown",
+        "replay": false,
+        "median_ms": {
+          "host": 4.452,
+          "vm_cold": 134.52,
+          "vm_warm": 3.958
+        }
+      },
+      {
+        "id": "crash-recovery-stale-process-no-implicit-release",
+        "basis": "peer-quorum",
+        "participant": "agent:replacement-pid-447978",
+        "outcome": "Observe",
+        "eligible": "Pass",
+        "replay": false,
+        "median_ms": {
+          "host": 3.858,
+          "vm_cold": 136.171,
+          "vm_warm": 4.212
+        }
+      },
+      {
+        "id": "dependency-invalidation-stale-snapshot",
+        "basis": "peer-quorum",
+        "participant": "agent:session-e",
+        "outcome": "Observe",
+        "eligible": "Unknown",
+        "replay": false,
+        "median_ms": {
+          "host": 4.026,
+          "vm_cold": 132.679,
+          "vm_warm": 4.009
+        }
+      },
+      {
+        "id": "alpine-offline-boot-verification",
+        "basis": "local-root-monotonic",
+        "participant": "machine:mx-20261220-2",
+        "outcome": "Proceed",
+        "eligible": "Pass",
+        "replay": false,
+        "median_ms": {
+          "host": 9.04,
+          "vm_cold": 144.176,
+          "vm_warm": 9.011
+        }
+      },
+      {
+        "id": "alpine-unapproved-artifact-transfer",
+        "basis": "local-root-monotonic",
+        "participant": "host:worker-03",
+        "outcome": "Decline",
+        "eligible": "Fail",
+        "replay": false,
+        "median_ms": {
+          "host": 4.462,
+          "vm_cold": 143.664,
+          "vm_warm": 4.675
+        }
+      },
+      {
+        "id": "alpine-daemon-service-authority",
+        "basis": "local-root-monotonic",
+        "participant": "service:resident-query-svc:epoch-4",
+        "outcome": "Proceed",
+        "eligible": "Pass",
+        "replay": false,
+        "median_ms": {
+          "host": 8.927,
+          "vm_cold": 139.967,
+          "vm_warm": 9.378
+        }
+      },
+      {
+        "id": "alpine-init-process-succession",
+        "basis": "local-root-monotonic",
+        "participant": "process:pid-9012:start-43659001",
+        "outcome": "Proceed",
+        "eligible": "Pass",
+        "replay": true,
+        "median_ms": {
+          "host": 11.487,
+          "vm_cold": 171.405,
+          "vm_warm": 11.132
+        }
+      },
+      {
+        "id": "alpine-device-hardware-access",
+        "basis": "local-root-monotonic",
+        "participant": "process:701:fixture-installer",
+        "outcome": "Decline",
+        "eligible": "Fail",
+        "replay": false,
+        "median_ms": {
+          "host": 4.378,
+          "vm_cold": 137.194,
+          "vm_warm": 4.472
+        }
+      },
+      {
+        "id": "alpine-cross-host-substrate-misattribution",
+        "basis": "local-root-monotonic",
+        "participant": "worker:worker-03",
+        "outcome": "Decline",
+        "eligible": "Fail",
+        "replay": false,
+        "median_ms": {
+          "host": 4.31,
+          "vm_cold": 144.444,
+          "vm_warm": 4.517
+        }
+      }
+    ]
+  },
+  "coordination": 10,
+  "claims": [
+    {
+      "metric_id": "stale_held_claim_ratio",
+      "status": "observed",
+      "value": 1.0,
+      "numerator": 146,
+      "denominator": 146,
+      "population": "Environment Store claims carrying raw status='held' (latest record per identity)",
+      "exclusions": "Released claims and superseded records",
+      "observation_interval": "point-in-time Store query",
+      "evidence_source": "mncs-environment (store)",
+      "interpretation": "Ratio of raw status='held' claims whose effective state is expired/non-live. Excludes superseded historical versions; see projected_stale_held_claim_ratio for consumer-projected view.",
+      "phase1_baseline": {
+        "value": 0.943,
+        "numerator": 33,
+        "denominator": 35,
+        "display": "94.3% (33/35 page 1)",
+        "target": "< 5%",
+        "note": "Page-1 expired claims still reported status='held' without automatic expiry projection."
+      },
+      "details": {
+        "total_claims_sampled": 1253,
+        "live_held": 0,
+        "store_generation": 171954,
+        "live_only_claims_available": true
+      }
+    },
+    {
+      "status": "observed",
+      "store_generation": 171954,
+      "claims_source": "store",
+      "claims_sampled": 1253,
+      "claims_error": null,
+      "projected_stale_held_claim_ratio": {
+        "metric_id": "projected_stale_held_claim_ratio",
+        "status": "empty_population",
+        "value": null,
+        "numerator": 0,
+        "denominator": 0,
+        "population": "Claims projected as effective_status='held' after expiry projection",
+        "exclusions": "Released, superseded, and already-projected expired claims",
+        "observation_interval": "point-in-time Store query",
+        "evidence_source": "mncs-environment (store)",
+        "interpretation": "0.0 means no expired claim is misrepresented as effective_status='held' to consumers.",
+        "details": {
+          "raw_held_sampled": 146,
+          "projected_held": 0,
+          "live_only_claims_available": true
+        }
+      },
+      "live_only_claims_available": true
+    }
+  ],
+  "alpine": {
+    "status": "partial",
+    "guest_runtime": "musl",
+    "boot_id": "77579693-2b49-44fd-bec6-872e81c6e270",
+    "host_boot_id": "16b794fb-6730-4c0e-927e-27abb2f29e45",
+    "partition_source_sha256": "c15241c48ba643e3561e007a3f488b14c6471b069cc939b25db3cf71ac031748",
+    "partition_verdicts": [
+      0,
+      3,
+      6
+    ],
+    "openrc_pid_start": [
+      [
+        2423,
+        10749
+      ],
+      [
+        2465,
+        10753
+      ]
+    ],
+    "stopped_disk_sha256": "38dd61cc645bb398521df419dea953930e23e82cacdc1300fc1958b971853d90",
+    "helper_deployed": false
+  },
+  "failed_observations": [
+    "Workspace-only entry selected orientation. Explicit definition required.",
+    "Store writer opening timed out. Read-only latest-record query succeeded.",
+    "Bare daemon entry was hardcoded true in the original fixture.",
+    "A generated debugger binding was stale. The compiler product test independently rejected a stale Stage-0 build.",
+    "Control terminal refusal did not recur on the scoped read.",
+    "Two Environment entry calls timed out after 300 seconds. Both sessions were retrieved by continuation."
+  ]
+}

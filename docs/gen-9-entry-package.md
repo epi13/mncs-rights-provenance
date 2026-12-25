@@ -99,3 +99,7 @@
 4. **Wave 4 (Distributed Musl & Alpine Self-Construction):** `P-GEN9-FABRIC-01` (signed musl artifact distribution to remote Fabric workers) -> return to full MNCS-Alpine native self-hosting campaign.
 
 *(Minor tooling finding from Phase VI-D: `worker-03-bootstrap.py stop` prints `phase=stopped` after clean QMP/guest poweroff without persisting `phase: "stopped"` in `state.json`; fix during Alpine return.)*
+
+## Independent qualification addendum
+
+The [new measurements](../evidence/phase-6-independent-20261225.json) leave cross-model readiness unresolved. The original pressure ranking remains provisional. Linked debugger discovery now resolves registered sibling checkouts. Standalone executable discovery remains open. A stale Stage-0 receipt prevented compiler product consumption until the pinned provider was rebuilt. The Alpine run verified guest-native partition decisions and OpenRC restart on a host-prepared clone. It did not qualify guest-native construction or all six scenarios. No Gen 9 compiler work was initiated.

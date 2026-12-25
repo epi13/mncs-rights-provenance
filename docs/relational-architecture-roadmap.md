@@ -177,3 +177,11 @@
 3. Run `conformance/phase-1-operational-scenarios.json` regression checks (`tests/test_phase1_audit_contract.py`) to establish a green baseline.
 4. Execute Phase II Priority 1 immediately (re-enable `gate-severities-corpus.json` on `portable-wasm`, widen `language/run_backend_tests.sh` to `c11`/`llvm-ir`/`cranelift`, fix `mncs` binary resolution in `license_action_runtime.py` and `tests/test_claims.py`).
 5. Track `P-GEN9-*` pressures in `MNCS-Commons/pressures/` and retire Python host mirrors incrementally as `P-GEN9-VM-01` and `P-GEN9-LANG-01..03` land.
+
+### Independent Phase VI requalification in progress
+
+The [independent ledger](../evidence/phase-6-independent-20261225.json) separates deterministic repetitions, signed fixtures and model trials. No Luna trial has run. The original Phase VI report remains a historical observation. Its daemon fixture did not enter Environment, and the three completed T1 records with false entry flags do not identify their route.
+
+Run `python3 scripts/deterministic_lifecycle_consumer.py` from the sibling workspace with the Environment, Control, Debug and Rights providers present. Each run creates an isolated repository, checks the selected writable scope, tests refusal paths, verifies a known repair, publishes to a temporary bare repository, checks the resulting revision and closes the session. The supervisor separately replaces a terminated process. This measures scripted restart, not autonomous succession.
+
+The three runs measure elapsed time from fixture setup through each workload. The first action is the first completed scoped entry or daemon response. Direct Popen events count driver requests, excluding descendants. Interaction counts are instrumented logical steps. Memory is driver VmHWM in MiB. The p95 uses nearest rank and equals the maximum at this sample size. No historical speedup is inferred. The latest-record claim query excludes superseded versions. An empty projected population yields a null rate.

@@ -145,5 +145,13 @@
   ],
   "alpine_followups": [
     "Fix worker-03-bootstrap.py stop to persist phase='stopped' in state.json after clean QMP/guest poweroff (observed in Phase VI-D independent verification 66460a24)."
-  ]
+  ],
+  "independent_requalification": {
+    "status": "partial",
+    "ledger": "evidence/phase-6-independent-20261225.json",
+    "cross_model_readiness": "unknown",
+    "model_trials": 0,
+    "pressure_ranking_revalidated": false,
+    "compiler_advancement_started": false
+  }
 }
