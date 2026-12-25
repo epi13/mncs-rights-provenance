@@ -116,3 +116,52 @@ def test_ambience_report_aggregates_trial_ledger(tmp_path: Path) -> None:
     assert ext["unproductive_tool_calls"]["value"] == 1
     # Ensure report serializes cleanly as JSON
     json.dumps(report)
+
+
+def test_unobserved_trials_do_not_imply_success_or_failure():
+    from mncs_rights_provenance.ambience import _aggregate_trial_ledger
+
+    trials = [{"completed": True}, {"env_entry_ok": "false"}, {"env_entry_ok": False},
+              {"failure_injected_or_encountered": True}]
+    metrics = _aggregate_trial_ledger({"trials": trials})
+    entry = metrics["successful_environment_entry_rate"]
+    assert entry["value"] == 0 and entry["denominator"] == 1
+    assert entry["details"]["excluded"] == 3
+    for key in ("completion_without_principal_intervention_rate",
+                "completion_without_human_intervention_rate",
+                "first_attempt_operational_success_rate", "autonomous_recovery_rate"):
+        assert metrics[key]["value"] is None
+        assert metrics[key]["denominator"] == 0
+
+
+def test_claim_population_distinguishes_empty_live_expired_and_failure(tmp_path, monkeypatch):
+    import subprocess
+    from mncs_rights_provenance.ambience import _measure_environment_claims_and_collisions
+
+    cli = tmp_path / "mncs-environment/scripts/mncs-env"
+    cli.parent.mkdir(parents=True)
+    cli.touch()
+    def measure(rows):
+        def probe(argv, **kwargs):
+            if "canonical_repo_key(" in argv[2]:
+                return subprocess.CompletedProcess(argv, 0, "True", "")
+            return subprocess.CompletedProcess(argv, 1 if rows is None else 0,
+                json.dumps({"claims": rows, "generation": 7}), "probe failed")
+        monkeypatch.setattr(subprocess, "run", probe)
+        raw, _, _, telemetry = _measure_environment_claims_and_collisions(
+            tmp_path, state_dir=tmp_path, subprocess_counter=[0])
+        return raw, telemetry["projected_stale_held_claim_ratio"]
+
+    for metric in measure([]):
+        assert metric["status"] == "empty_population"
+        assert metric["value"] is None and metric["denominator"] == 0
+    live = {"status": "held", "live": True, "effective_status": "held"}
+    expired = {"status": "held", "live": False, "effective_status": "expired"}
+    raw, projected = measure([expired])
+    assert raw["value"] == 1 and projected["value"] is None
+    raw, projected = measure([live, expired])
+    assert raw["value"] == 0.5
+    assert projected["value"] == 0 and projected["denominator"] == 1
+    assert measure([{**live, "live": False}])[1]["value"] == 1
+    for metric in measure(None):
+        assert metric["value"] is None and metric["status"] != "empty_population"

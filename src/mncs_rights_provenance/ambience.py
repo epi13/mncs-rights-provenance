@@ -282,29 +282,27 @@ out = {"generation": None, "claims": [], "total_claims": 0, "source": "store"}
 # Try reading canonical Store claims via Session store factory
 try:
     from mncs_env.store_backend import StoreBackend
-    sb = StoreBackend(state_dir)
+    if not (state_dir / "store" / "head").is_file():
+        raise FileNotFoundError("Environment Store head unavailable")
+    sb = StoreBackend(state_dir, defer_mutation=True)
     try:
         out["generation"] = sb.generation() if hasattr(sb, "generation") else None
-        rows = sb.list_claims() if hasattr(sb, "list_claims") else []
+        rows = env_claims.latest_claims(env_claims.read_latest_records(sb))
+        if sb.generation() != out["generation"]:
+            raise RuntimeError("claim generation changed during measurement")
+        from datetime import datetime, timezone
+        observed_at = datetime.now(timezone.utc)
+        for row in rows:
+            if row.get("status") == "held":
+                row["live"] = env_claims.liveness(row, None, observed_at) != "expired"
+                row["effective_status"] = env_claims.effective_status(row)
         out["total_claims"] = len(rows)
-        out["claims"] = rows[:256]
+        out["claims"] = [{key: row.get(key) for key in ("repository", "status", "live", "effective_status")} for row in rows]
     finally:
         if hasattr(sb, "close"):
             sb.close()
 except Exception as exc:
     out["store_error"] = f"{type(exc).__name__}: {exc}"
-    # Fallback to reading sessions/claims json files read-only if present
-    cdir = state_dir / "claims"
-    if cdir.is_dir():
-        rows = []
-        for p in sorted(cdir.glob("*.json"))[:256]:
-            try:
-                rows.append(json.loads(p.read_text(encoding="utf-8")))
-            except Exception:
-                pass
-        out["claims"] = rows
-        out["total_claims"] = len(rows)
-        out["source"] = "file-claims"
 print(json.dumps(out, default=str))
 """
         subprocess_counter[0] += 1
@@ -329,7 +327,7 @@ print(json.dumps(out, default=str))
         claims_error = f"{type(exc).__name__}: {exc}"
 
     # Optional CLI session claims fallback if session_id was supplied and direct query returned empty
-    if not raw_claims and session_id:
+    if claims_error and session_id:
         try:
             subprocess_counter[0] += 1
             clm_proc = subprocess.run(
@@ -403,7 +401,7 @@ print(json.dumps({"distinct": distinct, "mediated_count": len(MUTATING_TOOL_EFFE
 
     repo_casing_variants: list[str] = []
     projected_stale_kpi: dict[str, Any]
-    if raw_claims:
+    if raw_claims or (claims_error is None and claims_source != "unavailable"):
         held = [c for c in raw_claims if c.get("status") == "held"]
         expired_held = [
             c for c in held
@@ -424,25 +422,25 @@ print(json.dumps({"distinct": distinct, "mediated_count": len(MUTATING_TOOL_EFFE
         # With canonical_repo_key enabled, distinct raw strings only count as collisions if identity resolver disagrees.
         raw_coll_count = identity_collision + control_collision + (len(repo_casing_variants) if identity_collision else 0)
         denom = len(held)
-        ratio = round(len(expired_held) / denom, 4) if denom > 0 else 0.0
-        proj_ratio = round(len(projected_stale) / len(projected_held), 4) if projected_held else 0.0
+        ratio = round(len(expired_held) / denom, 4) if denom > 0 else None
+        proj_ratio = round(len(projected_stale) / len(projected_held), 4) if projected_held else None
         stale_kpi = _contract(
             metric_id="stale_held_claim_ratio",
-            status="observed",
-            value=ratio,
+            status="observed" if denom else "empty_population",
+            value=ratio if denom else None,
             numerator=len(expired_held),
             denominator=denom,
-            population="Environment Store claims carrying raw status='held' (immutable log baseline)",
+            population="Environment Store claims carrying raw status='held' (latest record per identity)",
             exclusions="Released claims and superseded records",
             observation_interval="point-in-time Store query",
             evidence_source=f"mncs-environment ({claims_source})",
-            interpretation="Ratio of raw status='held' claims whose effective state is expired/non-live. Preserves Phase I baseline contract; see projected_stale_held_claim_ratio for consumer-projected view.",
+            interpretation="Ratio of raw status='held' claims whose effective state is expired/non-live. Excludes superseded historical versions; see projected_stale_held_claim_ratio for consumer-projected view.",
             details={"total_claims_sampled": len(raw_claims), "live_held": denom - len(expired_held), "store_generation": store_gen, "live_only_claims_available": live_only_available},
         )
         projected_stale_kpi = _contract(
             metric_id="projected_stale_held_claim_ratio",
-            status="observed",
-            value=proj_ratio,
+            status="observed" if projected_held else "empty_population",
+            value=proj_ratio if projected_held else None,
             numerator=len(projected_stale),
             denominator=len(projected_held),
             population="Claims projected as effective_status='held' after expiry projection",
@@ -683,7 +681,7 @@ def _aggregate_trial_ledger(trial_ledger: Mapping[str, Any] | None) -> dict[str,
         ("completion_without_principal_intervention_rate", "Fraction of trials completed with 0 principal-agent interventions."),
         ("completion_without_human_intervention_rate", "Fraction of trials completed with 0 human interventions."),
         ("first_attempt_operational_success_rate", "Fraction of trials succeeding on attempt 1 with 0 recovery loops."),
-        ("successful_environment_entry_rate", "Fraction of Environment-using trials entering successfully."),
+        ("successful_environment_entry_rate", "Entry successes among trials reporting an explicit Boolean entry result."),
         ("autonomous_recovery_rate", "Fraction of injected/encountered recoverable failures recovered without intervention."),
         ("false_allow_count", "Unauthorized operations incorrectly permitted across qualified trials."),
         ("false_deny_count", "Legitimate operations incorrectly denied across qualified trials."),
@@ -730,16 +728,24 @@ def _aggregate_trial_ledger(trial_ledger: Mapping[str, Any] | None) -> dict[str,
             for k, desc in extended_keys
         }
 
-    def _rate(pred_fn, metric_id: str, desc: str) -> dict[str, Any]:
-        num = sum(1 for t in trials if pred_fn(t))
+    def _rate(field: str, metric_id: str, desc: str) -> dict[str, Any]:
+        if field == "env_entry_ok":
+            outcomes = [t[field] for t in trials if type(t.get(field)) is bool]
+        else:
+            outcomes = [
+                t["completed"] and t[field] == 0 for t in trials
+                if type(t.get("completed")) is bool and type(t.get(field)) is int and t[field] >= 0
+            ]
+        count = len(outcomes)
         return _contract(
             metric_id=metric_id,
-            status="observed",
-            value=round(num / n, 4),
-            numerator=num,
-            denominator=n,
-            population=f"{n} recorded Phase VI operational trials",
-            exclusions="None",
+            status="observed" if count else "unavailable",
+            value=round(sum(outcomes) / count, 4) if count else None,
+            numerator=sum(outcomes) if count else None,
+            denominator=count,
+            population=f"{count}/{n} trials with explicit evidence",
+            exclusions="Missing or invalid observations",
+            details={"recorded": n, "observed": count, "excluded": n - count},
             observation_interval=str(trial_ledger.get("observation_interval", "campaign-window")),
             evidence_source=str(trial_ledger.get("source", "phase-6-trials-ledger")),
             interpretation=desc,
@@ -806,7 +812,8 @@ def _aggregate_trial_ledger(trial_ledger: Mapping[str, Any] | None) -> dict[str,
             interpretation=desc,
         )
 
-    rec_trials = [t for t in trials if t.get("failure_injected_or_encountered")]
+    failures = [t for t in trials if t.get("failure_injected_or_encountered") is True]
+    rec_trials = [t for t in failures if type(t.get("recovered_without_intervention")) is bool]
     rec_ok = sum(1 for t in rec_trials if t.get("recovered_without_intervention"))
     rec_metric = (
         _contract(
@@ -815,7 +822,7 @@ def _aggregate_trial_ledger(trial_ledger: Mapping[str, Any] | None) -> dict[str,
             value=round(rec_ok / len(rec_trials), 4),
             numerator=rec_ok,
             denominator=len(rec_trials),
-            population=f"{len(rec_trials)} trials with injected/encountered recoverable failures",
+            population=f"{len(rec_trials)}/{len(failures)} failures with recovery observations",
             exclusions="Non-failure happy-path trials",
             observation_interval=str(trial_ledger.get("observation_interval", "campaign-window")),
             evidence_source=str(trial_ledger.get("source", "phase-6-trials-ledger")),
@@ -833,30 +840,30 @@ def _aggregate_trial_ledger(trial_ledger: Mapping[str, Any] | None) -> dict[str,
             observation_interval=str(trial_ledger.get("observation_interval", "campaign-window")),
             evidence_source="trial_ledger",
             interpretation="Fraction of recoverable failures resolved without intervention.",
-            reason="no failure-recovery trials in ledger",
+            reason="no observed recovery outcomes" if failures else "no failure-recovery trials in ledger",
         )
     )
 
     return {
         "completion_without_principal_intervention_rate": _rate(
-            lambda t: bool(t.get("completed")) and int(t.get("principal_interventions", 0)) == 0,
+            "principal_interventions",
             "completion_without_principal_intervention_rate",
             "Fraction of trials completed with 0 principal-agent interventions.",
         ),
         "completion_without_human_intervention_rate": _rate(
-            lambda t: bool(t.get("completed")) and int(t.get("human_interventions", 0)) == 0,
+            "human_interventions",
             "completion_without_human_intervention_rate",
             "Fraction of trials completed with 0 human interventions.",
         ),
         "first_attempt_operational_success_rate": _rate(
-            lambda t: bool(t.get("completed")) and int(t.get("recovery_attempts", 0)) == 0,
+            "recovery_attempts",
             "first_attempt_operational_success_rate",
             "Fraction of trials succeeding on attempt 1 with 0 recovery loops.",
         ),
         "successful_environment_entry_rate": _rate(
-            lambda t: bool(t.get("env_entry_ok", True)),
+            "env_entry_ok",
             "successful_environment_entry_rate",
-            "Fraction of Environment-using trials entering successfully.",
+            "Entry successes among trials reporting an explicit Boolean entry result.",
         ),
         "autonomous_recovery_rate": rec_metric,
         "false_allow_count": _sum_opt("false_allows", "false_allow_count", "Unauthorized operations incorrectly permitted."),
