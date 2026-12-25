@@ -27,7 +27,11 @@ def _native_runtime_configured() -> bool:
     if os.environ.get("MNCS_RP_ACTION_BACKEND") == "gen8":
         return True
     selected = os.environ.get("MNCS_BIN") or os.environ.get("MNCS")
-    return bool(selected and (Path(selected).is_file() or shutil.which(selected)))
+    if selected and (Path(selected).is_file() or shutil.which(selected)):
+        return True
+    from mncs_rights_provenance import license_action_runtime
+    exe, _ = license_action_runtime._selected_binary()
+    return exe is not None
 
 
 def _manifest() -> dict:

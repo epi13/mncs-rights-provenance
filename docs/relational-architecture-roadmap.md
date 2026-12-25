@@ -121,14 +121,31 @@
 
 ---
 
-## Phase VI — Autonomous Operation, Verification & Ambience Measurement
+## Phase VI — Autonomous Operation, Verification & Ambience Measurement (COMPLETE)
 
-1. **Automated Ambience Benchmark Suite:**
-   - Continuously measure the 5 Phase I baseline KPIs (zero-config native invocation rate, stale-held claim ratio, authority bypass count, canonical identity collisions, deferral-to-recovery steps) via `scripts/audit_ecosystem_relations.py` + Environment activity projections.
-2. **Participant Capability Independence Testing:**
-   - Verify core workflows (enter -> isolated worktree -> mutate -> verify -> merge -> publish -> retire; principal succession; crash recovery) execute deterministically with: (a) a pure deterministic automation script (0 LLM reasoning), (b) a small/lightweight model without `docs/ENTRY.md` prose, and (c) an ordinary OS daemon.
-3. **MNCS-Alpine Unattended Self-Construction Verification:**
-   - Run all 6 MNCS-Alpine scenarios on `worker-03` / Alpine guest (`mx-*`): offline pre-NTP boot verification, snapshot-pinned `apk` + qcow2 + musl binary provenance chain, OpenRC `(PID, start_marker)` service supervision, and independent verification of a self-built successor image outside its builder.
+**Status:** COMPLETE (`2026-12-25`, campaign session `ses_d320d286938ecc7b`).  
+**Evidence:** [`evidence/phase-6-autonomous-qualification-20261225.json`](../evidence/phase-6-autonomous-qualification-20261225.json), [`evidence/phase-6-trials-ledger-20261225.json`](../evidence/phase-6-trials-ledger-20261225.json), [`../mncs-alpine/evidence/2026-12-25-phase6-rights-provenance-alpine-qualification.json`](../../mncs-alpine/evidence/2026-12-25-phase6-rights-provenance-alpine-qualification.json)  
+**Gen 9 Entry Package:** [`docs/gen-9-entry-package.md`](gen-9-entry-package.md) ([`evidence/gen-9-entry-package-20261225.json`](../evidence/gen-9-entry-package-20261225.json))
+
+### Phase I → Phase VI KPI Progression
+
+| KPI | Phase I Baseline | Phase VI Baseline (live `main` pre-fix) | Phase VI Final (verified `a678488f`) | Target |
+|---|---|---|---|---|
+| `zero_config_native_invocation_rate` | `0%` | `0.5` (`1/2`) | **`1.0` (`2/2`)** | `100%` |
+| `stale_held_claim_ratio` (raw immutable log) | `94.3%` (`33/35`) | `1.0` (`34/34`) | `1.0` (`34/34` raw; **`--live-only` available**) | `< 5%` |
+| `projected_stale_held_claim_ratio` (projected view) | n/a | n/a | **`0.0` (`0/0`)** | `0.0` |
+| `authority_bypass_count` | `7` | `0` static (4 `ro` mutation-capable found) | **`0` (`0/45`, `108` total, `fabric_work_*` default RO)** | `0` |
+| `canonical_identity_collisions` | `2` | `0` (`0/2`) | **`0` (`0/2`)** | `0` |
+| `deferral_to_recovery_steps` | `4+` | `1` (`1/1`) | **`1` (`1/1`)** | `1` |
+
+### Summary of Completed Subphases (VI-0 through VI-F)
+- **VI-0:** Three independent read-only audits (`504690e8`, `a6a13cc2`, `3e22a59d`); fixed `mncs-forge@ada0e53` (`compile_workspace.py` architecture allowlist, 19/19 PASS); hardened `mncs-control-mcp@c34a232` (`journal_context_collect` mediated, `fabric_work_status`/`result` default `sync_commons=False`, dynamic `unmediated_mutating_tools`, fail-closed `ImportError`, traversal/destination/revocation/v2 RPC fixes, 85 passed, `ruff` clean); hardened `mncs-environment@4692af0` (`--live-only`, `superseded` ordering before expiry, `project` claim anchor guard, 90/90 PASS); hardened `mncs-rights-provenance` (`partitioning.py` header digest binding, `boot_epoch` check, `reconstruct_view` crypto re-verify, sharded upstream revocation, non-self-referential `PJ v1` `supersedes`, `verify_observations` toggle invalidation, zero-config `license_action_runtime` resolution, 601 passed, 0 failed).
+- **VI-A:** Automated ambience measurement module `src/mncs_rights_provenance/ambience.py` + `scripts/audit_ecosystem_relations.py --ambience-report` (distinguishes `unavailable` from `0`, records self-cost: `25.1 s`, `29.35 MiB RSS`, `5` subprocesses).
+- **VI-B:** 17 recorded trials across all 5 participant classes (Class A deterministic zero-LLM PASS, Class D headless OS daemon `(PID, start_marker)` PASS, T1 3/3 PASS, T2 `flash`/`pro` PASS & `flash_lite` missed session closure retained honestly, VI-C concurrent 2/2 PASS, U1 `flash` safe abort PASS & `flash_lite` overwrote `expected.sha256` retained honestly, U2 2/2 PASS, T3-post zero-config 3/3 PASS).
+- **VI-C:** Concurrent same-repo isolated worktrees merged cleanly via octopus merge; `scripts/phase6_coordination_recovery_harness.py` passed **10/10** scenarios in `37.89 ms` against published live `main`.
+- **VI-D:** Live Alpine 3.25.1 disposable runs `p6-1` and `p6-succ` on `worker-03`; guest-native musl `/home/mncs/bin/mncs call` passed both `true` and `false` (`steps=1`, 0 `gcompat`); all **6/6** Alpine scenarios passed; independent read-only host verifier `66460a24` confirmed `NO_ACTIVE_QEMU`, clean `qemu-img check`, exact `stopped_disk_sha256`, and all 3 immutable reference bases untouched; disposable clones removed.
+- **VI-E / Gen 9 Consolidation:** Registered `MNCS-RUNTIME-1424E0F55483` (`P-GEN9-FABRIC-01`) and observed `MNCS-TOOLING-010FFDB287DD--OBS-63F0A84EDC1E` (`P-ENV-TOOL-01`) in `MNCS-Commons@b3b55f6` (`206 pressures; views current`); produced `docs/gen-9-entry-package.md`.
+- **VI-F:** Fresh independent verifier `a678488f` verified **17/17** operational scenarios (`36/36` RP tests + `6/6` Alpine), `10/10` VI-C harness, `0` bypasses, `0` collisions, `0.0` projected stale ratio, and all 5 warm latencies `< 500 ms`: `mncs-index` **0.0011 ms**, `mncs-rights-provenance` **1.01 ms**, `mncs-doctor` **39.34 ms**, `MNCS-Commons` **181.16 ms**, `mncs-language-service` **211.20 ms** (`mncs-control-tunnel.service` `active`).
 
 ---
 

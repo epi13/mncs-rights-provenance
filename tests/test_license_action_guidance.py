@@ -175,9 +175,17 @@ def test_unknown_license_and_exception_remain_unresolved() -> None:
 
 
 def test_missing_native_runtime_fails_closed_without_host_classification(monkeypatch) -> None:
+    import mncs_rights_provenance.license_action_runtime as lar
+
     monkeypatch.delenv("MNCS_RP_ACTION_BACKEND", raising=False)
     monkeypatch.delenv("MNCS_BIN", raising=False)
     monkeypatch.delenv("MNCS", raising=False)
+    monkeypatch.setattr(lar, "_sibling_language_binary", lambda: None)
+
+    def _missing_on_path():
+        raise lar.NativeActionRuntimeError("simulated missing mncs on PATH")
+
+    monkeypatch.setattr(lar, "_language_binary_on_path", _missing_on_path)
 
     result = license_action_guidance("BSD-2-Clause", "redistribute-source")
     condition = next(

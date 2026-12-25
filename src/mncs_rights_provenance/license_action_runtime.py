@@ -136,13 +136,45 @@ def _language_binary_on_path() -> Path:
     )
 
 
+def _sibling_language_binary() -> Path | None:
+    """Discover a sibling mncs-language CLI binary without relying on PATH name collisions."""
+    roots: list[Path] = []
+    for var in ("MNCS_LANGUAGE_ROOT", "MNCS_LANGUAGE_CHECKOUT"):
+        raw = os.environ.get(var)
+        if raw:
+            roots.append(Path(raw).expanduser())
+    here = Path(__file__).resolve()
+    for parent in list(here.parents)[:7]:
+        roots.append(parent / "mncs-language")
+    seen: set[Path] = set()
+    for root in roots:
+        for rel in ("target/release/mncs", "target/debug/mncs"):
+            cand = (root / rel)
+            if cand in seen or not cand.is_file() or not os.access(cand, os.X_OK):
+                continue
+            seen.add(cand)
+            try:
+                info = cand.stat()
+                identity = (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns)
+                if _supports_experiment(cand, identity):
+                    return cand
+            except OSError:
+                continue
+    return None
+
+
 def _selected_binary() -> tuple[Path, tuple[Any, ...]]:
     selected = os.environ.get("MNCS_BIN") or os.environ.get("MNCS")
     if not selected:
-        raise NativeActionRuntimeError(
-            "native MNCS runtime is unavailable; set MNCS_BIN or MNCS to its executable path"
-        )
-    candidate = _language_binary_on_path() if selected == "mncs" else Path(selected).expanduser()
+        try:
+            candidate = _language_binary_on_path()
+        except NativeActionRuntimeError:
+            sibling = _sibling_language_binary()
+            if sibling is None:
+                raise
+            candidate = sibling
+    else:
+        candidate = _language_binary_on_path() if selected == "mncs" else Path(selected).expanduser()
     if not candidate.is_file() and candidate.parent == Path("."):
         located = shutil.which(selected)
         if located:
@@ -337,16 +369,8 @@ def _cached_relations() -> dict[tuple[str, str], str]:
     raw_selected = os.environ.get("MNCS_BIN") or os.environ.get("MNCS")
     try:
         binary, binary_identity = _selected_binary()
-    except NativeActionRuntimeError as error:
-        missing_runtime_key = (raw_selected, None, source_identity)
-        with _CACHE_LOCK:
-            cached = _RESULT_CACHE.get(missing_runtime_key)
-            if cached is None:
-                _remember_result(missing_runtime_key, (None, str(error)))
-                cached = _RESULT_CACHE[missing_runtime_key]
-        if cached[0] is None:
-            raise NativeActionRuntimeError(cached[1] or str(error))
-        return cached[0]
+    except NativeActionRuntimeError:
+        raise
 
     runtime_key = (binary_identity, source_identity)
     with _CACHE_LOCK:

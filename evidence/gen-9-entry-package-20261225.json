@@ -1,0 +1,149 @@
+{
+  "schema": "mncs.rights-provenance.gen-9-entry-package/1",
+  "generated_at": "2026-12-25T10:29:00Z",
+  "source_campaign_session": "ses_d320d286938ecc7b",
+  "gen9_compilation_initiated": false,
+  "verified_gen8_baselines": {
+    "mncs_compiler_gen8": "52c1a708a110235ca26a99e8f966f2ef266c9f8a",
+    "mncs_compiler_checkpoint": "chk_4c5364e68b5859a3",
+    "gen8_verified_modules": 384,
+    "gen8_repositories": 44,
+    "gen8_ssa_target_instructions": 1889,
+    "gen8_decoder_node_limit": 9000000,
+    "mncs_language": "f21522c",
+    "mncs_vm": "1ba9c36",
+    "mncs_store": "fa4d741",
+    "mncs_index": "d778f57",
+    "mncs_doctor": "a669046",
+    "alpine_reference_bases": {
+      "alpine-3.25.1-reference-20261219": "ebc032dc546d52c86238d518838f1c2e681e54e657a2596a24ec2e8d6728ed52",
+      "mx3-platform-clock-consumer-20261220": "658bf1e9b117baf8aee2e359a8c9b6f6f46b2f6846b5be58cd2d5cc00ed8f9e6",
+      "mx4-native-musl-builder-20261220": "6ecd049394866d5f02cd3bc4355e5523ae4d9da0b0eaf86c7be374c31994d4ac"
+    }
+  },
+  "retired_or_obsolete_pressures": [
+    {
+      "roadmap_id": "P-GEN9-VM-01",
+      "commons_id": "MNCS-LANG-52A5E0C72A39",
+      "status": "obsolete",
+      "reason": "In-process libmncs_embed.so execution delivered in Phase IV; superseded via OBS-ABA8E2E6F36A."
+    }
+  ],
+  "prioritized_unresolved_pressures": [
+    {
+      "rank": 1,
+      "roadmap_id": "P-GEN9-VM-02",
+      "commons_id": "MNCS-RUNTIME-EE3586E7680D",
+      "severity": "major",
+      "wave": 1,
+      "affected_repositories": ["mncs-vm", "mncs-rights-provenance"],
+      "reproducer": "mncs-vm/src/bin/mncs-vm.rs",
+      "measured_cost": "Ed25519 delegation/observation verification still crosses Python cryptography host callbacks.",
+      "acceptance_test": "Verify Ed25519 delegations purely inside retained VM session; reject tampered sigs, wrong keys, and untyped provider outputs."
+    },
+    {
+      "rank": 2,
+      "roadmap_id": "P-GEN9-LANG-01",
+      "commons_id": "MNCS-LANG-6EADB5B43079",
+      "severity": "major",
+      "wave": 2,
+      "affected_repositories": ["mncs-compiler", "mncs-language", "mncs-rights-provenance"],
+      "reproducer": "mncs-language/crates/mncs-codegen/src/matrix.rs:166-181",
+      "measured_cost": "structured_read/write/digest restricted to mncs-research-bytecode; blocks compiled c11/wasm canonical cores.",
+      "acceptance_test": "Differential parity across research-bytecode, portable-wasm, and c11."
+    },
+    {
+      "rank": 3,
+      "roadmap_id": "P-ENV-TOOL-01",
+      "commons_id": "MNCS-TOOLING-010FFDB287DD",
+      "severity": "major",
+      "wave": 1,
+      "affected_repositories": ["machine-native-complexity-standard", "mncs-environment", "mncs-language", "mncs-rights-provenance"],
+      "reproducer": "which mncs && mncs --help",
+      "measured_cost": "Phase VI-E raised RP zero-config rate 0.5 -> 1.0 via sibling/PATH probe (OBS-63F0A84EDC1E), but ~/.local/bin/mncs name collision remains system-wide.",
+      "acceptance_test": "Default PATH with MNCS_BIN/MNCS/MNCS_EMBED_LIB unset resolves Language CLI unambiguously across all consumers."
+    },
+    {
+      "rank": 4,
+      "roadmap_id": "P-GEN9-VM-03",
+      "commons_id": "MNCS-COMPILER-1476DE199040",
+      "severity": "major",
+      "wave": 2,
+      "affected_repositories": ["mncs-doctor", "mncs-language", "mncs-vm"],
+      "reproducer": "mncs-doctor/docs/HEALTH-EPOCH.md",
+      "measured_cost": "20 KiB Doctor cold scan is 1,672 ms on WASM interpreter (23.2x faster than Phase IV 38.8 s; native target < 50 ms).",
+      "acceptance_test": "20 KiB Doctor cold scan < 50 ms with zero policy regressions."
+    },
+    {
+      "rank": 5,
+      "roadmap_id": "DOC-LOWER-01",
+      "commons_id": "MNCS-COMPILER-F124E232DEB3",
+      "severity": "major",
+      "wave": 1,
+      "affected_repositories": ["mncs-doctor", "mncs-compiler"],
+      "reproducer": "mncs-doctor/mncs/doctor/discovery.mncs",
+      "measured_cost": "Forces fixed-width [byte; 64] workaround in TextView.",
+      "acceptance_test": "Compile doctor.discovery.v1 with nested [byte; up_to 64] and pass all 166 doctor tests."
+    },
+    {
+      "rank": 6,
+      "roadmap_id": "P-GEN9-FABRIC-01",
+      "commons_id": "MNCS-RUNTIME-1424E0F55483",
+      "severity": "major",
+      "wave": 4,
+      "affected_repositories": ["mncs-fabric", "mncs-index", "mncs-rights-provenance"],
+      "reproducer": "mncs-index/evidence/fabric-scale-gate.json",
+      "measured_cost": "Remote Fabric workers rely on portable Python admission wrapper delegating to libmncs_embed.so when present.",
+      "acceptance_test": "Enrolled Alpine musl worker executes signed partition artifact matching canonical local digest without loosening resource limits."
+    },
+    {
+      "rank": 7,
+      "roadmap_id": "P-GEN9-LANG-03",
+      "commons_id": "MNCS-LANG-510A137D824C",
+      "severity": "major",
+      "wave": 3,
+      "affected_repositories": ["mncs-compiler", "mncs-language", "mncs-rights-provenance", "mncs-stdlib"],
+      "reproducer": "mncs-language/crates/mncs-codegen/src/matrix.rs:134,179",
+      "measured_cost": "Forces manual 4x/8x chunked loops for manifests, SPDX expressions, and multi-claim graphs.",
+      "acceptance_test": "4,096-element sequence and single iterate loop execute across bytecode, wasm, and c11."
+    },
+    {
+      "rank": 8,
+      "roadmap_id": "P-GEN9-LANG-02",
+      "commons_id": "MNCS-LANG-CB28F5A4290B",
+      "related_legacy_commons_id": "MNCS-LANG-7EE649AA6711",
+      "severity": "moderate",
+      "wave": 3,
+      "affected_repositories": ["mncs-compiler", "mncs-language", "mncs-rights-provenance", "mncs-service"],
+      "reproducer": "MNCS-Commons/pressures/records/MNCS-LANG-CB28F5A4290B.json",
+      "measured_cost": "Missing module-level const and finite-match wildcard _ => inflate normative .mncs modules.",
+      "acceptance_test": "Compile governance/validation ports using module const and wildcard arms."
+    },
+    {
+      "rank": 9,
+      "roadmap_id": "P-GEN9-STDLIB-01",
+      "commons_id": "MNCS-LANG-3125AEBBC1C3",
+      "related_commons_id": "MNCS-TOOLING-146FB6F4BBC6",
+      "severity": "major",
+      "wave": 3,
+      "affected_repositories": ["mncs-stdlib", "mncs-index", "mncs-doctor", "mncs-rights-provenance"],
+      "reproducer": "MNCS-Commons/pressures/records/MNCS-LANG-3125AEBBC1C3.json",
+      "measured_cost": "RFC 8785 JSON encoding and bounded relation/graph traversal remain host-implemented.",
+      "acceptance_test": "Cross-backend JCS byte equality and bounded relation graph walk parity."
+    },
+    {
+      "rank": 10,
+      "roadmap_id": "P-GEN9-COMP-01",
+      "commons_id": "gen8:pressure/0029..0031",
+      "severity": "major",
+      "wave": 2,
+      "affected_repositories": ["mncs-compiler"],
+      "reproducer": "mncs-compiler Gen 8 pressure records 0029..0031",
+      "measured_cost": "Self-host compiler pass duration > 1,800 s without native C11 stage-1 execution.",
+      "acceptance_test": "Fixed-point Gen 9 self-host pass < 1,800 s with zero Gen 8 regressions."
+    }
+  ],
+  "alpine_followups": [
+    "Fix worker-03-bootstrap.py stop to persist phase='stopped' in state.json after clean QMP/guest poweroff (observed in Phase VI-D independent verification 66460a24)."
+  ]
+}

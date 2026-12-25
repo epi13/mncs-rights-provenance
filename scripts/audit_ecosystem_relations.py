@@ -145,7 +145,14 @@ def audit_rp_self(rp_root: Path) -> dict[str, Any]:
             text = path.read_text(encoding="utf-8", errors="replace")
             profile_m = re.search(r"^\s*mncs\s+([0-9.]+)\s*;", text, re.MULTILINE)
             module_m = re.search(r"^\s*module\s+([A-Za-z0-9_.]+)\s*;", text, re.MULTILINE)
-            executed_at_runtime = path.name == "rights_license_actions.mncs"
+            executed_at_runtime = path.name in {
+                "rights_license_actions.mncs",
+                "rights_partition.mncs",
+                "rights_index.mncs",
+                "rights_hierarchy.mncs",
+                "rights_freshness.mncs",
+                "rights_attenuation.mncs",
+            }
             mncs_modules.append(
                 {
                     "path": f"language/{path.name}",
@@ -480,6 +487,17 @@ def main(argv: list[str] | None = None) -> int:
         help="Optional Environment session ID for read-only claims telemetry",
     )
     parser.add_argument(
+        "--ambience-report",
+        action="store_true",
+        help="Include Phase VI-A automated ambience KPI contracts and self-cost measurements",
+    )
+    parser.add_argument(
+        "--trial-ledger",
+        type=Path,
+        default=None,
+        help="Optional Phase VI-B/C JSON trial ledger for extended ambience aggregation",
+    )
+    parser.add_argument(
         "--output",
         type=Path,
         default=None,
@@ -496,6 +514,21 @@ def main(argv: list[str] | None = None) -> int:
         include_env_telemetry=args.include_env_telemetry,
         session_id=args.session_id,
     )
+    if args.ambience_report:
+        src_str = str(rp_root / "src")
+        if src_str not in sys.path:
+            sys.path.insert(0, src_str)
+        from mncs_rights_provenance.ambience import collect_ambience_report
+
+        ledger = None
+        if args.trial_ledger is not None and args.trial_ledger.is_file():
+            ledger = json.loads(args.trial_ledger.read_text(encoding="utf-8"))
+        report["ambience_report"] = collect_ambience_report(
+            rp_root=rp_root,
+            workspace_root=ws_root,
+            session_id=args.session_id,
+            trial_ledger=ledger,
+        )
     rendered = json.dumps(report, indent=2, sort_keys=True) + "\n"
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)
