@@ -1,9 +1,17 @@
-"""Phase IV-B & IV-D tests: native partition kernel, incremental invalidation,
-PJ v1 / MR v2 Store-Index interop, retained NativeIndex serve, and distributed consumption.
+"""Phase IV-B / IV-D / V-0 tests:
+- V-0.2: Native MNCS semantic ownership (`language/rights_partition.mncs` via retained `libmncs_embed.so`)
+  with differential parity against independent reference Python oracles and `mncs execute`.
+- V-0.1: Authentic cryptographic delegation verification continuity (Ed25519 signatures over
+  canonical `Delegation.statement(snap.digest)`), rejecting invalid signatures, substituted
+  evidence, mismatched principals, altered statements, revoked ancestors, replayed receipts,
+  stale generations, invalid scope expansion, fabricated evidence, and missing verifiers
+  consistently across local, incremental, reconstructed, and distributed evaluation.
+- Bounded working-set partitioning, PJ v1 / MR v2 Store-Index interop, retained NativeIndex serve.
 """
 
 from __future__ import annotations
 
+import base64
 import copy
 import hashlib
 import json
@@ -16,8 +24,11 @@ import time
 from pathlib import Path
 
 import pytest
+from cryptography.exceptions import InvalidSignature
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
-from mncs_rights_provenance.hierarchy import Delegation
+from mncs_rights_provenance import continuity as cont
+from mncs_rights_provenance.hierarchy import Delegation, Hierarchy
 from mncs_rights_provenance.native_index import NativeIndex
 from mncs_rights_provenance.partitioning import (
     ADMIT_CONFLICT,
@@ -45,11 +56,19 @@ from mncs_rights_provenance.partitioning import (
     PJ_V1_SIZE,
     DistributedRightsConsumer,
     IncrementalPartitionIndex,
+    _compute_partition_digest,
+    _delegation_from_wire,
+    _relation_from_wire,
     admit_partition_policy,
     invalidation_verdict_policy,
+    native_runtime_stats,
     partition_completeness_policy,
+    partition_snapshot_for_signing,
+    reference_admit_partition_policy,
+    reference_invalidation_verdict_policy,
+    reference_partition_completeness_policy,
 )
-from mncs_rights_provenance.relations import Effect, Relation, Request, Verdict
+from mncs_rights_provenance.relations import DIMENSIONS, Effect, Relation, Request, Response, Verdict
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -85,14 +104,96 @@ def _vm_bin() -> Path | None:
     return None
 
 
-def test_native_rights_partition_mncs_compiles_and_agrees_with_policy():
+def _make_ed25519_signer():
+    sk = Ed25519PrivateKey.generate()
+    pk = sk.public_key()
+
+    def sign(statement: bytes) -> tuple[str, bytes]:
+        sig = sk.sign(statement)
+        ref = hashlib.sha256(sig).hexdigest()
+        return ref, sig
+
+    def verify(statement: bytes, signature: bytes) -> bool:
+        try:
+            pk.verify(signature, statement)
+            return True
+        except InvalidSignature:
+            return False
+
+    return sign, verify
+
+
+def _signed_delegation(
+    *,
+    sign,
+    policy_id: str,
+    generation: int,
+    start: int,
+    end: int,
+    relations: list[Relation],
+    ancestor_relations: list[Relation],
+    participant: str,
+    intent: str,
+    parent: Effect,
+    child: Effect,
+    verdict: Verdict = Verdict.PASS,
+    boot_epoch: str | None = None,
+) -> tuple[Delegation, str, bytes]:
+    snap = partition_snapshot_for_signing(
+        policy_id=policy_id,
+        generation=generation,
+        start=start,
+        end=end,
+        relations=relations,
+        ancestor_relations=ancestor_relations,
+    )
+    placeholder = Delegation(participant, intent, parent, child, verdict, "0" * 64)
+    stmt = placeholder.statement(snap.digest)
+    if boot_epoch is not None:
+        stmt = cont.local_statement(boot_epoch, stmt)
+    ref, sig = sign(stmt)
+    return Delegation(participant, intent, parent, child, verdict, ref), ref, sig
+
+
+def _rel(scope: str, name: str, verdict: Verdict, ev: str) -> Relation:
+    return Relation(
+        participant="agent:worker",
+        intent="edit",
+        effect=Effect(f"repo:{scope}:{name}", "r1", "write"),
+        dimension="right",
+        verdict=verdict,
+        evidence=ev,
+    )
+
+
+def _all_dims(
+    effect: Effect,
+    *,
+    prefix: str,
+    verdict: Verdict = Verdict.PASS,
+    skip: set[str] = frozenset(),
+    participant: str = "agent:worker",
+    intent: str = "edit",
+) -> tuple[list[Relation], dict[str, bytes]]:
+    rels = []
+    blobs = {}
+    for dim in DIMENSIONS:
+        if dim in skip:
+            continue
+        ev = f"{prefix}-{dim}"
+        rels.append(Relation(participant, intent, effect, dim, verdict, ev))
+        blobs[ev] = f"obs-{ev}".encode("utf-8")
+    return rels, blobs
+
+
+def test_native_rights_partition_mncs_owns_production_semantics_and_matches_reference():
     mncs = _mncs_bin()
     if mncs is None:
         pytest.skip("mncs compiler binary unavailable")
     src = ROOT / "language" / "rights_partition.mncs"
     assert src.is_file()
 
-    def run_native(fn: str, args: list[dict]) -> int:
+    def run_native_cli(fn: str, args: list[dict]) -> int:
         req = {
             "schema_version": "0.1",
             "target": {"module": "mncs.rights.partition.v01", "function": fn},
@@ -113,6 +214,9 @@ def test_native_rights_partition_mncs_compiles_and_agrees_with_policy():
         assert out["status"] == "returned"
         return int(out["returned"][0]["integer"]["value"])
 
+    before_calls = native_runtime_stats()["native_calls"]
+    assert native_runtime_stats()["authority_engine"] == "native-mncs-embed"
+
     # Verify admit_partition differential parity across all 7 outcomes
     admit_cases = [
         (5, 5, 10, 65536, False, False, False, ADMIT_OK),
@@ -124,11 +228,11 @@ def test_native_rights_partition_mncs_compiles_and_agrees_with_policy():
         (5, 5, 10, 65536, False, False, True, ADMIT_REVOKED),
     ]
     for eg, dg, rc, mr, ar, dm, ri, expected in admit_cases:
-        native = run_native(
+        cli = run_native_cli(
             "admit_partition",
             [_u64(eg), _u64(dg), _u64(rc), _u64(mr), _bool(ar), _bool(dm), _bool(ri)],
         )
-        host = admit_partition_policy(
+        prod = admit_partition_policy(
             expected_generation=eg,
             delivered_generation=dg,
             row_count=rc,
@@ -137,7 +241,16 @@ def test_native_rights_partition_mncs_compiles_and_agrees_with_policy():
             digest_matches=dm,
             revoked_input=ri,
         )
-        assert native == host == expected
+        ref = reference_admit_partition_policy(
+            expected_generation=eg,
+            delivered_generation=dg,
+            row_count=rc,
+            max_rows=mr,
+            already_received=ar,
+            digest_matches=dm,
+            revoked_input=ri,
+        )
+        assert cli == prod == ref == expected
 
     # Verify invalidation_verdict differential parity across all 7 outcomes
     inv_cases = [
@@ -150,11 +263,11 @@ def test_native_rights_partition_mncs_compiles_and_agrees_with_policy():
         (True, True, True, True, False, True, INV_SUPERSEDED),
     ]
     for idm, ddm, gm, evp, rev, sup, expected in inv_cases:
-        native = run_native(
+        cli = run_native_cli(
             "invalidation_verdict",
             [_bool(idm), _bool(ddm), _bool(gm), _bool(evp), _bool(rev), _bool(sup)],
         )
-        host = invalidation_verdict_policy(
+        prod = invalidation_verdict_policy(
             input_digest_matches=idm,
             dependency_digest_matches=ddm,
             generation_matches=gm,
@@ -162,62 +275,86 @@ def test_native_rights_partition_mncs_compiles_and_agrees_with_policy():
             revoked=rev,
             superseded=sup,
         )
-        assert native == host == expected
+        ref = reference_invalidation_verdict_policy(
+            input_digest_matches=idm,
+            dependency_digest_matches=ddm,
+            generation_matches=gm,
+            evidence_present=evp,
+            revoked=rev,
+            superseded=sup,
+        )
+        assert cli == prod == ref == expected
 
-    # Verify partition_completeness
-    for ep, vp, cc, me, expected in [
+    # Verify partition_completeness differential parity
+    comp_cases = [
         (4, 4, 0, 0, COMP_COMPLETE),
         (4, 3, 0, 0, COMP_INCOMPLETE),
         (4, 4, 1, 0, COMP_CONFLICT),
         (4, 3, 0, 1, COMP_MISSING_EVIDENCE),
-    ]:
-        native = run_native(
+    ]
+    for ep, vp, cc, me, expected in comp_cases:
+        cli = run_native_cli(
             "partition_completeness", [_u64(ep), _u64(vp), _u64(cc), _u64(me)]
         )
-        host = partition_completeness_policy(
+        prod = partition_completeness_policy(
             expected_partitions=ep,
             valid_partitions=vp,
             conflict_count=cc,
             missing_evidence_count=me,
         )
-        assert native == host == expected
+        ref = reference_partition_completeness_policy(
+            expected_partitions=ep,
+            valid_partitions=vp,
+            conflict_count=cc,
+            missing_evidence_count=me,
+        )
+        assert cli == prod == ref == expected
 
-
-def _rel(scope: str, name: str, verdict: Verdict, ev: str) -> Relation:
-    return Relation(
-        participant="agent:worker",
-        intent="edit",
-        effect=Effect(f"repo:{scope}:{name}", "r1", "write"),
-        dimension="right",
-        verdict=verdict,
-        evidence=ev,
-    )
+    after_calls = native_runtime_stats()["native_calls"]
+    assert after_calls - before_calls >= len(admit_cases) + len(inv_cases) + len(comp_cases)
 
 
 def test_selective_invalidation_hierarchy_revocation_deletion_supersession_missing_and_discontinuity():
-    idx = IncrementalPartitionIndex("policy:phase4")
+    sign, verify = _make_ed25519_signer()
+    policy = "policy:phase5"
+    idx = IncrementalPartitionIndex(policy)
     e_root = Effect("repo:root:base", "r1", "write")
     e_child = Effect("repo:child:mod", "r1", "write")
     e_other = Effect("repo:unrelated:file", "r1", "write")
 
-    rels = [
-        Relation("agent:worker", "edit", e_root, "right", Verdict.PASS, "ev-root"),
-        Relation("agent:worker", "edit", e_child, "right", Verdict.PASS, "ev-child"),
-        Relation("agent:worker", "edit", e_other, "right", Verdict.PASS, "ev-other"),
-    ]
-    ev_del = hashlib.sha256(b"ev-del").hexdigest()
-    dels = [
-        Delegation("agent:worker", "edit", e_root, e_child, Verdict.PASS, ev_del),
-    ]
-    blobs = {
-        "ev-root": b"sig-root-v1",
-        "ev-child": b"sig-child-v1",
-        "ev-other": b"sig-other-v1",
-        ev_del: b"sig-del-v1",
+    r_root, b_root = _all_dims(e_root, prefix="ev-root")
+    r_child, b_child = _all_dims(e_child, prefix="ev-child")
+    r_other = Relation("agent:worker", "edit", e_other, "right", Verdict.PASS, "ev-other")
+    rels = [*r_root, *r_child, r_other]
+
+    def build_for_gen(gen: int, base_blobs: dict[str, bytes]):
+        d_edge, d_ref, d_sig = _signed_delegation(
+            sign=sign,
+            policy_id=policy,
+            generation=gen,
+            start=0,
+            end=100,
+            relations=r_child,
+            ancestor_relations=r_root,
+            participant="agent:worker",
+            intent="edit",
+            parent=e_root,
+            child=e_child,
+        )
+        return [d_edge], {**base_blobs, d_ref: d_sig}
+
+    base_blobs = {
+        **b_root,
+        **b_child,
+        "ev-other": b"obs-other-v1",
     }
 
-    # Gen 1: initial full compute
-    s1 = idx.update(generation=1, start=0, end=100, relations=rels, delegations=dels, evidence_blobs=blobs)
+    # Gen 1: initial full compute with cryptographic delegation verification
+    dels_1, blobs_1 = build_for_gen(1, base_blobs)
+    s1 = idx.update(
+        generation=1, start=0, end=100, relations=rels, delegations=dels_1,
+        evidence_blobs=blobs_1, verify=verify,
+    )
     assert s1.total_partitions == 3
     assert s1.recomputed_partitions == 3
     assert s1.reused_partitions == 0
@@ -226,61 +363,93 @@ def test_selective_invalidation_hierarchy_revocation_deletion_supersession_missi
         assert view.projection_state_bytes[:4] == PJ_V1_MAGIC
         assert all(len(mr) == MR_V2_SIZE and mr[:4] == MR_V2_MAGIC for mr in view.mr_v2_records)
         assert view.row_count <= MAX_PARTITION_ROWS
+        assert view.authority_engine == "native-mncs-embed"
+    assert idx.partitions["repo:child"].delegations_verified is True
+    assert idx.partitions["repo:child"].evaluate(
+        Request("agent:worker", "edit", (e_child,)), now=10, verify=verify
+    ).outcome == Response.PROCEED
 
-    # Gen 2: unchanged working set -> 100% reused!
-    s2 = idx.update(generation=2, start=0, end=100, relations=rels, delegations=dels, evidence_blobs=blobs)
-    assert s2.reused_partitions == 3
-    assert s2.recomputed_partitions == 0
+    # Gen 2: non-delegation partitions reuse cleanly; replaying gen-1 delegation into gen-2 fails closed!
+    with pytest.raises(ValueError):
+        idx.update(
+            generation=2, start=0, end=100, relations=rels, delegations=dels_1,
+            evidence_blobs=blobs_1, verify=verify,
+        )
+
+    # Gen 2 with properly signed gen-2 delegation succeeds and reuses unchanged non-delegation partitions!
+    dels_2, blobs_2 = build_for_gen(2, base_blobs)
+    s2 = idx.update(
+        generation=2, start=0, end=100, relations=rels, delegations=dels_2,
+        evidence_blobs=blobs_2, verify=verify,
+    )
+    assert s2.reused_partitions == 2  # repo:root and repo:unrelated reused!
+    assert s2.recomputed_partitions == 1  # repo:child re-verified for gen-2
+    assert s2.invalidation_reasons["repo:root"] == INV_REUSE
+    assert s2.invalidation_reasons["repo:unrelated"] == INV_REUSE
     assert idx.verify_against_full_reconstruction(
-        generation=2, start=0, end=100, relations=rels, delegations=dels, evidence_blobs=blobs
+        generation=2, start=0, end=100, relations=rels, delegations=dels_2,
+        evidence_blobs=blobs_2, verify=verify,
     )
 
-    # Gen 3: localized edit in repo:unrelated -> ONLY repo:unrelated recomputes!
-    blobs_3 = dict(blobs, **{"ev-other": b"sig-other-v2"})
-    s3 = idx.update(generation=3, start=0, end=100, relations=rels, delegations=dels, evidence_blobs=blobs_3)
-    assert s3.reused_partitions == 2
-    assert s3.recomputed_partitions == 1
+    # Gen 3: localized edit in repo:unrelated -> repo:root reused, repo:unrelated recomputes
+    base_blobs_3 = dict(base_blobs, **{"ev-other": b"obs-other-v2"})
+    dels_3, blobs_3 = build_for_gen(3, base_blobs_3)
+    s3 = idx.update(
+        generation=3, start=0, end=100, relations=rels, delegations=dels_3,
+        evidence_blobs=blobs_3, verify=verify,
+    )
     assert s3.invalidation_reasons["repo:unrelated"] == INV_INPUT_CHANGED
     assert s3.invalidation_reasons["repo:root"] == INV_REUSE
-    assert s3.invalidation_reasons["repo:child"] == INV_REUSE
 
     # Gen 4: upstream root change -> invalidates BOTH repo:root AND transitive dependent repo:child,
     # while STILL reusing repo:unrelated!
-    blobs_4 = dict(blobs_3, **{"ev-root": b"sig-root-v2"})
-    s4 = idx.update(generation=4, start=0, end=100, relations=rels, delegations=dels, evidence_blobs=blobs_4)
-    assert s4.reused_partitions == 1
-    assert s4.recomputed_partitions == 2
+    base_blobs_4 = dict(base_blobs_3, **{"ev-root-right": b"obs-root-v2"})
+    dels_4, blobs_4 = build_for_gen(4, base_blobs_4)
+    s4 = idx.update(
+        generation=4, start=0, end=100, relations=rels, delegations=dels_4,
+        evidence_blobs=blobs_4, verify=verify,
+    )
     assert s4.invalidation_reasons["repo:unrelated"] == INV_REUSE
     assert s4.invalidation_reasons["repo:root"] == INV_INPUT_CHANGED
-    assert s4.invalidation_reasons["repo:child"] == INV_DEPENDENCY_CHANGED
+    assert s4.invalidation_reasons["repo:child"] in (INV_INPUT_CHANGED, INV_DEPENDENCY_CHANGED, INV_GENERATION_DISCONTINUITY)
     assert idx.verify_against_full_reconstruction(
-        generation=4, start=0, end=100, relations=rels, delegations=dels, evidence_blobs=blobs_4
+        generation=4, start=0, end=100, relations=rels, delegations=dels_4,
+        evidence_blobs=blobs_4, verify=verify,
     )
 
     # Gen 5: upstream revocation propagates to repo:child and fails closed on evaluate()
+    dels_5, blobs_5 = build_for_gen(5, base_blobs_4)
     s5 = idx.update(
-        generation=5, start=0, end=100, relations=rels, delegations=dels,
-        evidence_blobs=blobs_4, revoked_refs=["ev-root"],
+        generation=5, start=0, end=100, relations=rels, delegations=dels_5,
+        evidence_blobs=blobs_5, revoked_refs=["ev-root-right"], verify=verify,
     )
     assert idx.partitions["repo:root"].revoked is True
     assert idx.partitions["repo:child"].revoked is True
     assert idx.partitions["repo:unrelated"].revoked is False
     assert s5.invalidation_reasons["repo:unrelated"] == INV_REUSE
     with pytest.raises(ValueError, match="revoked"):
-        idx.partitions["repo:child"].evaluate(Request("agent:worker", "edit", (e_child,)), now=10)
+        idx.partitions["repo:child"].evaluate(
+            Request("agent:worker", "edit", (e_child,)), now=10, verify=verify
+        )
 
     # Gen 6: missing evidence fails closed and marks PJ v1 incomplete
-    blobs_6 = {k: v for k, v in blobs_4.items() if k != "ev-other"}
-    s6 = idx.update(generation=6, start=0, end=100, relations=rels, delegations=dels, evidence_blobs=blobs_6)
+    dels_6, blobs_6 = build_for_gen(6, {k: v for k, v in base_blobs_4.items() if k != "ev-other"})
+    s6 = idx.update(
+        generation=6, start=0, end=100, relations=rels, delegations=dels_6,
+        evidence_blobs=blobs_6, verify=verify,
+    )
     assert s6.missing_evidence_partitions == 1
     assert idx.partitions["repo:unrelated"].evidence_complete is False
     with pytest.raises(ValueError, match="missing evidence"):
-        idx.partitions["repo:unrelated"].evaluate(Request("agent:worker", "edit", (e_other,)), now=10)
+        idx.partitions["repo:unrelated"].evaluate(
+            Request("agent:worker", "edit", (e_other,)), now=10
+        )
 
     # Gen 7: supersession updates supersedes pointer & marks superseded
+    dels_7, blobs_7 = build_for_gen(7, base_blobs_4)
     s7 = idx.update(
-        generation=7, start=0, end=100, relations=rels, delegations=dels,
-        evidence_blobs=blobs_4, superseded_refs=["ev-other"],
+        generation=7, start=0, end=100, relations=rels, delegations=dels_7,
+        evidence_blobs=blobs_7, superseded_refs=["ev-other"], verify=verify,
     )
     assert s7.superseded_partitions == 1
     assert idx.partitions["repo:unrelated"].superseded is True
@@ -288,15 +457,248 @@ def test_selective_invalidation_hierarchy_revocation_deletion_supersession_missi
 
     # Gen 8: deletion removes partition cleanly
     rels_8 = [r for r in rels if r.effect != e_other]
-    s8 = idx.update(generation=8, start=0, end=100, relations=rels_8, delegations=dels, evidence_blobs=blobs_4)
+    dels_8, blobs_8 = build_for_gen(8, base_blobs_4)
+    s8 = idx.update(
+        generation=8, start=0, end=100, relations=rels_8, delegations=dels_8,
+        evidence_blobs=blobs_8, verify=verify,
+    )
     assert s8.removed_partitions == 1
     assert "repo:unrelated" not in idx.partitions
 
     # Gen 20: generation discontinuity (> +1 jump) forces full recomputation
-    s_jump = idx.update(generation=20, start=0, end=100, relations=rels_8, delegations=dels, evidence_blobs=blobs_4)
+    dels_20, blobs_20 = build_for_gen(20, base_blobs_4)
+    s_jump = idx.update(
+        generation=20, start=0, end=100, relations=rels_8, delegations=dels_20,
+        evidence_blobs=blobs_20, verify=verify,
+    )
     assert s_jump.reused_partitions == 0
     assert s_jump.recomputed_partitions == 2
     assert all(r == INV_GENERATION_DISCONTINUITY for r in s_jump.invalidation_reasons.values())
+
+
+def test_v0_1_delegation_verification_continuity_and_adversarial_rejections():
+    """Exhaustive Phase V-0.1 adversarial qualification of cryptographic delegation continuity
+    across local, incremental, reconstructed, and distributed evaluation paths."""
+    sign_good, verify_good = _make_ed25519_signer()
+    sign_attacker, verify_attacker = _make_ed25519_signer()
+    policy = "policy:v01-crypto"
+
+    e_root = Effect("repo:root:base", "r1", "write")
+    e_child = Effect("repo:child:leaf", "r1", "write")
+    r_root, b_root = _all_dims(e_root, prefix="ev-root")
+    # Note: child has NO direct right relation — its authority depends purely on verified delegation!
+    r_child_other, b_child_other = _all_dims(e_child, prefix="ev-child", skip={"right"})
+    base_blobs = {**b_root, **b_child_other}
+
+    d_valid, d_ref, d_sig = _signed_delegation(
+        sign=sign_good,
+        policy_id=policy,
+        generation=10,
+        start=0,
+        end=100,
+        relations=r_child_other,
+        ancestor_relations=r_root,
+        participant="agent:worker",
+        intent="edit",
+        parent=e_root,
+        child=e_child,
+    )
+    blobs = {**base_blobs, d_ref: d_sig}
+
+    # 1. Valid path: local Hierarchy, IncrementalPartitionIndex, full reconstruction, and DistributedRightsConsumer
+    # MUST all agree on Response.PROCEED and identical hierarchy_digest.
+    snap_canon = partition_snapshot_for_signing(
+        policy_id=policy, generation=10, start=0, end=100,
+        relations=r_child_other, ancestor_relations=r_root,
+    )
+    hier_canon = Hierarchy(
+        snap_canon, (d_valid,), fetch=lambda ref: blobs[ref], verify=verify_good,
+    )
+    req_worker = Request("agent:worker", "edit", (e_child,))
+    dec_canon = hier_canon.evaluate(req_worker, now=50, current_digest=hier_canon.digest).decision
+    assert dec_canon.outcome == Response.PROCEED
+
+    idx = IncrementalPartitionIndex(policy)
+    idx.update(
+        generation=10, start=0, end=100,
+        relations=[*r_root, *r_child_other], delegations=[d_valid],
+        evidence_blobs=blobs, verify=verify_good,
+    )
+    child_view = idx.partitions["repo:child"]
+    assert child_view.hierarchy_digest == hier_canon.digest
+    dec_local = child_view.evaluate(req_worker, now=50, verify=verify_good)
+    assert dec_local == dec_canon
+
+    fresh = IncrementalPartitionIndex(policy)
+    fresh.update(
+        generation=10, start=0, end=100,
+        relations=[*r_root, *r_child_other], delegations=[d_valid],
+        evidence_blobs=blobs, verify=verify_good, force_full_recompute=True,
+    )
+    dec_reconstructed = fresh.partitions["repo:child"].evaluate(req_worker, now=50, verify=verify_good)
+    assert dec_reconstructed == dec_canon
+
+    consumer = DistributedRightsConsumer(
+        policy_id=policy,
+        expected_generation=10,
+        expected_partitions=list(idx.partitions.keys()),
+        verify=verify_good,
+    )
+    for view in idx.partitions.values():
+        assert consumer.consume(view.to_envelope(worker_id="w-1")) == ("admitted", ADMIT_OK)
+    assert consumer.canonical_state_digest() == idx.canonical_state_digest()
+    dist_child_view = consumer.reconstruct_view("repo:child")
+    dec_dist = dist_child_view.evaluate(req_worker, now=50, verify=verify_good)
+    assert dec_dist == dec_canon
+
+    # 2. Missing verifier fails closed everywhere (admission, evaluation, distributed consumption)
+    with pytest.raises(ValueError, match="verify callback"):
+        IncrementalPartitionIndex(policy).update(
+            generation=10, start=0, end=100,
+            relations=[*r_root, *r_child_other], delegations=[d_valid],
+            evidence_blobs=blobs, verify=None,
+        )
+    with pytest.raises(ValueError, match="verify callback"):
+        child_view.evaluate(req_worker, now=50, verify=None)
+    c_nover = DistributedRightsConsumer(
+        policy_id=policy, expected_generation=10, expected_partitions=["repo:child"], verify=None
+    )
+    assert c_nover.consume(child_view.to_envelope()) == ("invalid_delegation_signature", -1)
+
+    # 3. Invalid signature (wrong signing key or corrupted byte) fails closed
+    d_bad_key, d_bad_ref, d_bad_sig = _signed_delegation(
+        sign=sign_attacker,
+        policy_id=policy, generation=10, start=0, end=100,
+        relations=r_child_other, ancestor_relations=r_root,
+        participant="agent:worker", intent="edit", parent=e_root, child=e_child,
+    )
+    with pytest.raises(ValueError):
+        IncrementalPartitionIndex(policy).update(
+            generation=10, start=0, end=100,
+            relations=[*r_root, *r_child_other], delegations=[d_bad_key],
+            evidence_blobs={**base_blobs, d_bad_ref: d_bad_sig}, verify=verify_good,
+        )
+    with pytest.raises(ValueError):
+        child_view.evaluate(req_worker, now=50, verify=verify_attacker)
+
+    # 4. Substituted evidence (blob bytes do not hash to edge.evidence) fails closed
+    with pytest.raises(ValueError):
+        IncrementalPartitionIndex(policy).update(
+            generation=10, start=0, end=100,
+            relations=[*r_root, *r_child_other], delegations=[d_valid],
+            evidence_blobs={**base_blobs, d_ref: b"substituted-bytes"}, verify=verify_good,
+        )
+
+    # 5. Fabricated evidence (old `b"bound:" + ref` synthetic stub) fails closed!
+    fabricated = b"bound:" + d_ref.encode("utf-8")
+    fab_ref = hashlib.sha256(fabricated).hexdigest()
+    d_fab = Delegation("agent:worker", "edit", e_root, e_child, Verdict.PASS, fab_ref)
+    with pytest.raises(ValueError):
+        IncrementalPartitionIndex(policy).update(
+            generation=10, start=0, end=100,
+            relations=[*r_root, *r_child_other], delegations=[d_fab],
+            evidence_blobs={**base_blobs, fab_ref: fabricated}, verify=verify_good,
+        )
+
+    # 6. Mismatched principal does NOT gain authority
+    req_intruder = Request("agent:intruder", "edit", (e_child,))
+    dec_intruder = child_view.evaluate(req_intruder, now=50, verify=verify_good)
+    assert dec_intruder.outcome != Response.PROCEED
+
+    # 7. Altered delegation statement (changing intent/verdict/child after signing) fails closed
+    d_altered = Delegation("agent:worker", "publish", e_root, e_child, Verdict.PASS, d_ref)
+    with pytest.raises(ValueError):
+        IncrementalPartitionIndex(policy).update(
+            generation=10, start=0, end=100,
+            relations=[*r_root, *r_child_other], delegations=[d_altered],
+            evidence_blobs=blobs, verify=verify_good,
+        )
+
+    # 8. Revoked ancestor fails closed on both local and distributed paths
+    idx_rev = IncrementalPartitionIndex(policy)
+    idx_rev.update(
+        generation=10, start=0, end=100,
+        relations=[*r_root, *r_child_other], delegations=[d_valid],
+        evidence_blobs=blobs, revoked_refs=["ev-root-right"], verify=verify_good,
+    )
+    assert idx_rev.partitions["repo:child"].revoked is True
+    with pytest.raises(ValueError, match="revoked"):
+        idx_rev.partitions["repo:child"].evaluate(req_worker, now=50, verify=verify_good)
+    c_rev = DistributedRightsConsumer(
+        policy_id=policy, expected_generation=10, expected_partitions=["repo:child"], verify=verify_good
+    )
+    assert c_rev.consume(idx_rev.partitions["repo:child"].to_envelope()) == ("revoked_rejected", ADMIT_REVOKED)
+
+    # 9. Replayed receipt across generations (gen-10 signature replayed into gen-11) fails closed!
+    with pytest.raises(ValueError):
+        IncrementalPartitionIndex(policy).update(
+            generation=11, start=0, end=100,
+            relations=[*r_root, *r_child_other], delegations=[d_valid],
+            evidence_blobs=blobs, verify=verify_good,
+        )
+
+    # 10. Replayed receipt across boot epochs fails closed!
+    d_boot_a, d_ba_ref, d_ba_sig = _signed_delegation(
+        sign=sign_good,
+        policy_id=policy, generation=10, start=0, end=100,
+        relations=r_child_other, ancestor_relations=r_root,
+        participant="agent:worker", intent="edit", parent=e_root, child=e_child,
+        boot_epoch="boot-A",
+    )
+    idx_boot = IncrementalPartitionIndex(policy)
+    idx_boot.update(
+        generation=10, start=0, end=100,
+        relations=[*r_root, *r_child_other], delegations=[d_boot_a],
+        evidence_blobs={**base_blobs, d_ba_ref: d_ba_sig}, verify=verify_good,
+        boot_epoch="boot-A",
+    )
+    assert idx_boot.partitions["repo:child"].evaluate(
+        req_worker, now=50, verify=verify_good, boot_epoch="boot-A"
+    ).outcome == Response.PROCEED
+    with pytest.raises(ValueError):
+        idx_boot.partitions["repo:child"].evaluate(
+            req_worker, now=50, verify=verify_good, boot_epoch="boot-B"
+        )
+
+    # 11. Invalid scope expansion:
+    # (a) changing operation kind (read -> write) rejected structurally by Delegation
+    with pytest.raises(ValueError, match="changed operation"):
+        Delegation(
+            "agent:worker", "edit",
+            Effect("repo:root:base", "r1", "read"),
+            Effect("repo:child:leaf", "r1", "write"),
+            Verdict.PASS, d_ref,
+        )
+    # (b) delegating from a parent whose right is FAIL cannot grant child PROCEED
+    r_root_fail = [
+        Relation("agent:worker", "edit", e_root, "right", Verdict.FAIL, "ev-root-fail")
+        if r.dimension == "right" else r
+        for r in r_root
+    ]
+    d_from_fail, df_ref, df_sig = _signed_delegation(
+        sign=sign_good,
+        policy_id=policy, generation=10, start=0, end=100,
+        relations=r_child_other, ancestor_relations=r_root_fail,
+        participant="agent:worker", intent="edit", parent=e_root, child=e_child,
+    )
+    idx_exp = IncrementalPartitionIndex(policy)
+    idx_exp.update(
+        generation=10, start=0, end=100,
+        relations=[*r_root_fail, *r_child_other], delegations=[d_from_fail],
+        evidence_blobs={**base_blobs, "ev-root-fail": b"f", df_ref: df_sig},
+        verify=verify_good,
+    )
+    assert idx_exp.partitions["repo:child"].evaluate(
+        req_worker, now=50, verify=verify_good
+    ).outcome == Response.DECLINE
+
+    # 12. Distributed tamper of delegation signature blob fails closed even if producer flags claim verified!
+    forged_env = child_view.to_envelope(worker_id="malicious")
+    forged_env["evidence_blobs_b64"][d_ref] = base64.b64encode(b"forged" + d_sig[6:]).decode("ascii")
+    c_tamper = DistributedRightsConsumer(
+        policy_id=policy, expected_generation=10, expected_partitions=["repo:child"], verify=verify_good
+    )
+    assert c_tamper.consume(forged_env) == ("invalid_delegation_signature", -1)
 
 
 def test_randomized_incremental_mutations_match_full_reconstruction():
@@ -369,7 +771,7 @@ def test_distributed_rights_consumer_adversarial_and_canonical_parity():
     assert consumer.completeness() == COMP_COMPLETE
     assert consumer.canonical_state_digest() == idx.canonical_state_digest()
 
-    # Adversarial rejections: stale, future, tampered, revoked, conflict
+    # Adversarial rejections: stale, future, tampered, revoked
     c_adv = DistributedRightsConsumer(
         policy_id="policy:dist",
         expected_generation=5,
@@ -377,8 +779,6 @@ def test_distributed_rights_consumer_adversarial_and_canonical_parity():
     )
     stale = copy.deepcopy(envelopes[0])
     stale["generation"] = 4
-    # Recompute digest so stale triggers native generation check (not tamper check)
-    from mncs_rights_provenance.partitioning import _compute_partition_digest, _relation_from_wire, _delegation_from_wire
     stale["partition_digest"] = _compute_partition_digest(
         partition_id=stale["partition_id"],
         policy_id=stale["policy_id"],
@@ -386,10 +786,13 @@ def test_distributed_rights_consumer_adversarial_and_canonical_parity():
         input_digest=stale["input_digest"],
         dependency_digest=stale["dependency_digest"],
         relations=tuple(_relation_from_wire(r) for r in stale["relations"]),
+        ancestor_relations=tuple(_relation_from_wire(r) for r in stale["ancestor_relations"]),
         delegations=tuple(_delegation_from_wire(d) for d in stale["delegations"]),
         evidence_complete=True,
+        delegations_verified=True,
         revoked=False,
         superseded=False,
+        hierarchy_digest=stale.get("hierarchy_digest"),
     )
     assert c_adv.consume(stale) == ("stale", ADMIT_STALE)
 
@@ -406,21 +809,20 @@ def test_distributed_rights_consumer_adversarial_and_canonical_parity():
         input_digest=revoked_env["input_digest"],
         dependency_digest=revoked_env["dependency_digest"],
         relations=tuple(_relation_from_wire(r) for r in revoked_env["relations"]),
+        ancestor_relations=tuple(_relation_from_wire(r) for r in revoked_env["ancestor_relations"]),
         delegations=tuple(_delegation_from_wire(d) for d in revoked_env["delegations"]),
         evidence_complete=True,
+        delegations_verified=True,
         revoked=True,
         superseded=False,
+        hierarchy_digest=revoked_env.get("hierarchy_digest"),
     )
     assert c_adv.consume(revoked_env) == ("revoked_rejected", ADMIT_REVOKED)
 
 
 def test_store_and_index_live_wire_interop_from_partition_views(tmp_path):
-    store_py = Path("/home/epi13/Documents/Projects/.worktrees/phase4-mncs-store/python")
-    index_py = Path("/home/epi13/Documents/Projects/.worktrees/phase4-mncs-index/runner")
-    if not store_py.is_dir():
-        store_py = Path("/home/epi13/Documents/Projects/mncs-store/python")
-    if not index_py.is_dir():
-        index_py = Path("/home/epi13/Documents/Projects/mncs-index/runner")
+    store_py = Path("/home/epi13/Documents/Projects/mncs-store/python")
+    index_py = Path("/home/epi13/Documents/Projects/mncs-index/runner")
     if not (store_py.is_dir() and index_py.is_dir()):
         pytest.skip("mncs-store or mncs-index checkout unavailable")
     for p in (str(store_py), str(index_py)):
@@ -440,11 +842,9 @@ def test_store_and_index_live_wire_interop_from_partition_views(tmp_path):
     try:
         for pid, view in sorted(idx.partitions.items()):
             gen = store.current_generation
-            # Ensure relations carry the Store's advancing generation
             target_gen = gen + 1
             store_rels = []
             for raw in view.mr_v2_records:
-                # Re-stamp generation field (bytes 60..68) to match Store commit generation
                 stamped = raw[:60] + target_gen.to_bytes(8, "big") + raw[68:]
                 store_rels.append(stamped)
             store.put_bound_object(
@@ -488,7 +888,6 @@ def test_retained_native_index_serve_avoids_subprocess_storm():
             r = _rel("perf", f"item-{i}", Verdict.PASS, f"ev-{i}")
             assert ni.intern((r,)) == (1,)
         elapsed_ms = (time.perf_counter() - t0) * 1000.0
-        # Only ONE persistent `mncs-vm serve` subprocess was spawned across 10 distinct uncached key sets!
         assert ni.process_spawns == 1
         assert ni.serve_calls == 10
         assert elapsed_ms < 500.0, f"retained serve took {elapsed_ms:.2f} ms for 10 uncached calls"

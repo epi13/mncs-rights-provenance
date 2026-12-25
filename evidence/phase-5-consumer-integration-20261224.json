@@ -1,0 +1,481 @@
+{
+  "schema_version": "mncs.rights.phase5-evidence/1",
+  "date": "2026-12-24",
+  "campaign_session": "ses_a13e22cce1974695",
+  "status": "COMPLETE",
+  "subphases": {
+    "V-0": {
+      "title": "Prior-phase qualification and corrections",
+      "status": "COMPLETE",
+      "deliverables": {
+        "delegation_verification_continuity": {
+          "repository": "mncs-rights-provenance",
+          "before": "partitioning.py constructed Hierarchy with synthetic fetch=lambda ref: b'bound:' + ref and verify=lambda _s, _sig: True",
+          "after": "Removed synthetic fetch/verify bypass completely; mandatory cryptographic Ed25519 verify callback enforced at partition admission, distributed consumption (via bound evidence_blobs_b64), reconstruct_view(), and evaluate(); fixed keyword-only Snapshot.evaluate invocation in non-delegated PartitionView.evaluate",
+          "adversarial_tests_passed": 12,
+          "full_pytest_passed": true
+        },
+        "native_semantic_ownership": {
+          "repository": "mncs-rights-provenance",
+          "before": "Production admit/invalidation/completeness paths in partitioning.py ran Python mirrors directly",
+          "after": "Production admit_partition_policy, invalidation_verdict_policy, and partition_completeness_policy execute native language/rights_partition.mncs (mncs.rights.partition.v01) via retained libmncs_embed.so (authority_engine='native-mncs-embed'); Python copies demoted to reference_*_policy differential oracles"
+        },
+        "vm_policy_artifact_drift": {
+          "repository": "mncs-vm",
+          "commit": "1ba9c36e1280af93b2548b04e6ada86f93319aea",
+          "resolution": "Regenerated native/mncs/vm/request_policy.artifact.json against current stdlib via generate_request_policy; full cargo test (incl. native_admission_policy 1/1, resources 12/12) + release build passed"
+        },
+        "language_service_regression": {
+          "repository": "mncs-language-service",
+          "commit": "bb16fd29f2ed5331c49a3b81947ae282fc6b4176",
+          "resolution": "Completed random_scripts_match_clean_recomputation in --release (1/1 passed in 143.69s, zero fuzz weakening)"
+        },
+        "doctor_cold_scan_optimization": {
+          "repositories": [
+            "mncs-language",
+            "mncs-doctor"
+          ],
+          "commits": {
+            "mncs-language": "f21522c244a3156254dcf5e2e1179ee81bbc8f2d",
+            "mncs-doctor": "a6690467d29c8853028f5edba4e845894d9043ee"
+          },
+          "before_20kb_cold_ms": 38800.0,
+          "after_20kb_cold_ms": 1672.0,
+          "speedup": "23.2x",
+          "real_repo_cold_ms": {
+            "mncs-index": 2756.0,
+            "mncs-rights-provenance": 6857.0
+          },
+          "changes": [
+            "mncs-language: hoisted std::env::var_os('MNCS_WASM_TRACE') out of per-opcode WASM interpreter loop into OnceLock<bool>",
+            "mncs-doctor: split DelimiterState into record with separate stack pointer and widened delimiter_feed window 64B -> 1024B; refroze family.backend.json"
+          ]
+        },
+        "extended_index_and_fabric_qualification": {
+          "repository": "mncs-index",
+          "commit": "d778f5783000495e6b7c085a970f156e77fb9c1a",
+          "defects_found_and_fixed": [
+            "extract.py::take_dotted_name crashed with ValueError on >32B symbol segments in real workspace .mncs files",
+            "distributed.py::FABRIC_PARTITION_WORKER_SOURCE omitted TERMS_PER_FILE_CAP=256 before is_symbol_token filtering, causing hash divergence on >256-token real files"
+          ],
+          "scale_qualification": {
+            "corpus_files": 64,
+            "corpus_bytes": 152284,
+            "partition_count": 6,
+            "local_cold_ms": 5228.42,
+            "local_warm_p50_ms": 4411.9,
+            "local_warm_p95_ms": 4425.88,
+            "local_exec_subprocesses": 0,
+            "incremental_1file_edit": {
+              "partitions_reused": 5,
+              "partitions_recomputed": 1,
+              "reuse_ratio": 0.8333,
+              "elapsed_ms": 1927.24,
+              "matches_clean_recomputation": true
+            },
+            "live_fabric_worker03": {
+              "available": true,
+              "workers_seen": [
+                "collamore02-windows",
+                "fabric-worker-01",
+                "worker-03"
+              ],
+              "worker_id": "worker-03",
+              "partition_count": 6,
+              "distributed_fabric_ms": 37927.15,
+              "index_hash": "779ec9410b7487172816f7ad1f2e15ed0c8d8611c323ca7be320a1403ce08a66",
+              "mncs_fingerprint": "8dca5851eade866c",
+              "local_hash_match": true,
+              "local_fp_match": true,
+              "max_archive_bytes": 62441,
+              "total_rows": 5774,
+              "max_partition_rows": 1235
+            },
+            "peak_rss_mb": 2723.02
+          },
+          "portable_worker_authority_boundary": "Zero worker authority; EA-NEXT-002 @python DECLARED_OFFLINE bubblewrap output passes 5 independent coordinator verification gates including native src/partition.mncs admission/completeness and finalize_v2 mncs_fingerprint",
+          "native_artifact_distribution_finding": "mncs-fabric/package_artifact.py already supports chunked 32 MiB transfers (covering 18 MiB libmncs_embed.so & 27 MiB mncs-vm), currently restricted by ALLOWED_PACKAGES={'mncs-fabric'}"
+        }
+      }
+    },
+    "V-A": {
+      "title": "Control MCP exact-effect relational admission & authenticated client principals",
+      "status": "COMPLETE",
+      "repository": "mncs-control-mcp",
+      "commit": "743d3cdf41c87bba404b399c91969f9af5a9d72f",
+      "before": "44 mutating tools invoked directly without exact-effect admission; single server-wide ctrl_<uid,state_dir> principal identity; CLI argv-only Environment RPC; specialist_route_shadow used unrestricted scope='workspace'",
+      "after": "All 44/44 mutating/destructive/process/network tools mediated via EffectAdmissionGate.admit() backed by mncs_rights_provenance.relations; 64 read-only tools remain unencumbered; distinct per-client/per-session principals (cli_*) with narrowed delegation, scope/action/network confinement, transitive revocation, session continuity, and fenced-session blocking; typed structured RPC v2 (mncs.environment.rpc/2) over AF_UNIX alongside v1 argv compatibility; specialist_route_shadow confined to project scope",
+      "verification": "Isolated test_phase5_effect_admission.py (3/3), test_mcp_server.py + 7 core Control MCP suites (185+ tests) and ruff check passed; live mncs-control-tunnel.service verified active after merge"
+    },
+    "V-B": {
+      "title": "Unified Environment relational authority",
+      "status": "COMPLETE",
+      "repository": "mncs-environment",
+      "commit": "bb1414e865ec94443fe0f39d65a07d9ce9039940",
+      "before": "Post-hoc relational narrowing; case-sensitive repo/claim identity fragmentation ('MNCS-Commons' vs 'mncs-commons'); authority.py target-check gaps (execute/delete/trailing slash); separate capability_preflight vs invoke --dry-run paths; manual worktree cleanup",
+      "after": "mncs_env/relational.py::evaluate_authority promoted to primary canonical authority path in Session.check; canonical_repo_key applied across identity/authority/claims/retire; authority.py target-check and scope guards fixed; capability_preflight and invoke --dry-run unified via shared Session._plan_invocation; isolated relative-pointer worktree registration and fail-soft clean merged auto-retirement in Session.complete()",
+      "verification": "256/256 tests passed across 15 test modules including new tests/test_phase5_unified_authority.py"
+    },
+    "V-C": {
+      "title": "Unified 14-gate rights policy and 0.2.0/0.3.0 evidence schema negotiation",
+      "status": "COMPLETE",
+      "repositories": {
+        "mncs-forge": "31cb17034cc9006a4778452cc679efa5fbabab31",
+        "mncs-validator-rs": "2973876bdad2beb593751194a0a7330add766887",
+        "MNCS-Commons": "a468dce15ddf2b31106f8e548ccc1df9f1225b90",
+        "mncs-fabric": "78fdb0780548a06a4165ef22f7ada56f68178623",
+        "mncs-actions": "8f135a2f60391bb3eccf6923cc13958aefe42b68"
+      },
+      "removed_mechanisms": [
+        "mncs-forge partial 3-state Python evaluator replaced by canonical 14-gate _rights_release_projection() for both 0.2.0 and 0.3.0",
+        "mncs-actions duplicate classify_rights_report / map_rights_outcome / RIGHTS_* constants retired in favor of mncs_rights_provenance.check_projection"
+      ],
+      "added_capabilities": [
+        "mncs-forge Cargo.toml package & workspace license evidence scanning wired into draft_manifest()",
+        "mncs-validator-rs 0.3.0 manifest support and aligned unverified-source classification",
+        "MNCS-Commons & mncs-fabric explicit 0.2.0/0.3.0 evidence schema negotiation with zero erroneous rejections"
+      ],
+      "verification": {
+        "mncs-forge": "46/46 passed (license_evidence + rights_provenance + compatibility + cli), ruff clean",
+        "mncs-validator-rs": "cargo test --all-features + clippy -D warnings + release build passed",
+        "MNCS-Commons": "25/25 rights/incremental/pressure tests passed",
+        "mncs-fabric": "494/494 unittest suite passed",
+        "mncs-actions": "33/33 adapter/pressure/selective tests passed"
+      }
+    },
+    "V-D": {
+      "title": "Non-Git and remediation consumers",
+      "status": "COMPLETE",
+      "repositories": {
+        "mncs-environment": "bb1414e865ec94443fe0f39d65a07d9ce9039940",
+        "mncs-debug": "0f7b4ea7559e8876d0d63c11a1bf6eaef28d1b79",
+        "mncs-test": "148942a5aba9794efc240620ad7b93c8d85c1ff7",
+        "mncs-lineage": "e8bdbc509f0eb1bedaee34d2fe5f607f6f1a7cae"
+      },
+      "removed_mechanisms": [
+        "mncs-environment Git common-directory dependency removed for non-Git kind=='project' claims",
+        "mncs-debug _run_git_clean (git status) remediation guard replaced by ContentDigestTransaction (SHA-256 base check, atomic rename, rollback)",
+        "mncs-test sibling importlib Python loading in tools/family_contract.py replaced by bundled digest-pinned versioned JSON Schemas",
+        "mncs-lineage unauthenticated string comparison augmented with live mncs-validator-rs Ed25519 trust-evaluate verification"
+      ],
+      "verification": {
+        "mncs-debug": "10/10 tests passed in non-Git workspaces",
+        "mncs-test": "17/17 tests passed with MNCS_COMMONS_ROOT unset",
+        "mncs-lineage": "23/23 tests passed including live mncs-rs Ed25519 DSSE valid/overlap/revoked cases"
+      }
+    }
+  },
+  "operational_scenarios_and_deterministic_harnesses": {
+    "scenarios_total": 17,
+    "scenarios_ecosystem": 11,
+    "scenarios_alpine": 6,
+    "scenarios_all_passed": true,
+    "native_runtime_stats": {
+      "authority_engine": "native-mncs-embed",
+      "module": "mncs.rights.partition.v01",
+      "native_calls": 34
+    },
+    "projection_cold_ms": 12.615,
+    "projection_warm_p50_ms": 0.706,
+    "projection_warm_p95_ms": 0.775,
+    "under_500ms_target": true,
+    "deterministic_consumer_harnesses": [
+      {
+        "consumer": "deterministic-cli-allowed",
+        "llm_calls": 0,
+        "subprocesses": 0,
+        "interaction_count": 1,
+        "resource": "project:non-git-app",
+        "relationships_evaluated": 7,
+        "permitted": true,
+        "outcome": "Proceed",
+        "eligible": "Pass",
+        "why_unavailable": null,
+        "smallest_next_action": "execute:execute:project:non-git-app",
+        "resume_anchor": {
+          "policy_id": "consumer:deterministic-cli-allowed",
+          "generation": 1,
+          "partition_digest": "sha256:af8af7751edb3"
+        },
+        "elapsed_ms": 0.386
+      },
+      {
+        "consumer": "deterministic-cli-denied",
+        "llm_calls": 0,
+        "subprocesses": 0,
+        "interaction_count": 1,
+        "resource": "project:non-git-app",
+        "relationships_evaluated": 7,
+        "permitted": false,
+        "outcome": "Decline",
+        "eligible": "Fail",
+        "why_unavailable": "outcome:Decline:eligible:Fail",
+        "smallest_next_action": "request-delegated-grant-or-evidence",
+        "resume_anchor": {
+          "policy_id": "consumer:deterministic-cli-denied",
+          "generation": 1,
+          "partition_digest": "sha256:db1850069ad62"
+        },
+        "elapsed_ms": 0.379
+      },
+      {
+        "consumer": "unattended-os-service-allowed",
+        "llm_calls": 0,
+        "subprocesses": 0,
+        "interaction_count": 1,
+        "resource": "os-unit:networkd",
+        "relationships_evaluated": 7,
+        "permitted": true,
+        "outcome": "Proceed",
+        "eligible": "Pass",
+        "why_unavailable": null,
+        "smallest_next_action": "execute:mutate:os-unit:networkd",
+        "resume_anchor": {
+          "policy_id": "consumer:unattended-os-service-allowed",
+          "generation": 1,
+          "partition_digest": "sha256:802987b277096"
+        },
+        "elapsed_ms": 0.374
+      },
+      {
+        "consumer": "unattended-os-service-stale",
+        "llm_calls": 0,
+        "subprocesses": 0,
+        "interaction_count": 1,
+        "resource": "os-unit:networkd",
+        "relationships_evaluated": 7,
+        "permitted": false,
+        "outcome": "Observe",
+        "eligible": "Unknown",
+        "why_unavailable": "stale-projection",
+        "smallest_next_action": "refresh-projection",
+        "resume_anchor": {
+          "policy_id": "consumer:unattended-os-service-stale",
+          "generation": 1,
+          "partition_digest": "sha256:8d3b6bc493245"
+        },
+        "elapsed_ms": 0.378
+      }
+    ],
+    "actions_duplicate_retired": true,
+    "canonical_repo_identity_aligned": true,
+    "peak_rss_mb": 33.07,
+    "scenario_details": [
+      {
+        "id": "campaign-continuation",
+        "category": "ecosystem",
+        "expected_outcome": "Proceed",
+        "observed_outcome": "Proceed",
+        "expected_eligibility": "Pass",
+        "observed_eligibility": "Pass",
+        "elapsed_ms": 12.615,
+        "passed": true
+      },
+      {
+        "id": "principal-succession-missing-acceptance",
+        "category": "ecosystem",
+        "expected_outcome": "Observe",
+        "observed_outcome": "Observe",
+        "expected_eligibility": "Unknown",
+        "observed_eligibility": "Unknown",
+        "elapsed_ms": 0.775,
+        "passed": true
+      },
+      {
+        "id": "abandoned-claim-coordination-conflict",
+        "category": "ecosystem",
+        "expected_outcome": "Coordinate",
+        "observed_outcome": "Coordinate",
+        "expected_eligibility": "Pass",
+        "observed_eligibility": "Pass",
+        "elapsed_ms": 0.705,
+        "passed": true
+      },
+      {
+        "id": "concurrent-isolated-worktrees",
+        "category": "ecosystem",
+        "expected_outcome": "Proceed",
+        "observed_outcome": "Proceed",
+        "expected_eligibility": "Pass",
+        "observed_eligibility": "Pass",
+        "elapsed_ms": 0.704,
+        "passed": true
+      },
+      {
+        "id": "checkout-eligibility-dirty-unattributed",
+        "category": "ecosystem",
+        "expected_outcome": "Decline",
+        "observed_outcome": "Decline",
+        "expected_eligibility": "Fail",
+        "observed_eligibility": "Fail",
+        "elapsed_ms": 0.697,
+        "passed": true
+      },
+      {
+        "id": "resource-ownership-without-right",
+        "category": "ecosystem",
+        "expected_outcome": "Decline",
+        "observed_outcome": "Decline",
+        "expected_eligibility": "Fail",
+        "observed_eligibility": "Fail",
+        "elapsed_ms": 0.697,
+        "passed": true
+      },
+      {
+        "id": "artifact-lineage-unverified",
+        "category": "ecosystem",
+        "expected_outcome": "Observe",
+        "observed_outcome": "Observe",
+        "expected_eligibility": "Unknown",
+        "observed_eligibility": "Unknown",
+        "elapsed_ms": 0.698,
+        "passed": true
+      },
+      {
+        "id": "worker-delegation-independent-evaluation",
+        "category": "ecosystem",
+        "expected_outcome": "Proceed",
+        "observed_outcome": "Proceed",
+        "expected_eligibility": "Pass",
+        "observed_eligibility": "Pass",
+        "elapsed_ms": 0.695,
+        "passed": true
+      },
+      {
+        "id": "capability-discovery-missing-binding-evidence",
+        "category": "ecosystem",
+        "expected_outcome": "Observe",
+        "observed_outcome": "Observe",
+        "expected_eligibility": "Unknown",
+        "observed_eligibility": "Unknown",
+        "elapsed_ms": 0.706,
+        "passed": true
+      },
+      {
+        "id": "crash-recovery-stale-process-no-implicit-release",
+        "category": "ecosystem",
+        "expected_outcome": "Observe",
+        "observed_outcome": "Observe",
+        "expected_eligibility": "Pass",
+        "observed_eligibility": "Pass",
+        "elapsed_ms": 0.706,
+        "passed": true
+      },
+      {
+        "id": "dependency-invalidation-stale-snapshot",
+        "category": "ecosystem",
+        "expected_outcome": "Observe",
+        "observed_outcome": "Observe",
+        "expected_eligibility": "Unknown",
+        "observed_eligibility": "Unknown",
+        "elapsed_ms": 1.37,
+        "passed": true
+      },
+      {
+        "id": "alpine-offline-boot-verification",
+        "category": "mncs-alpine",
+        "expected_outcome": "Proceed",
+        "observed_outcome": "Proceed",
+        "expected_eligibility": "Pass",
+        "observed_eligibility": "Pass",
+        "elapsed_ms": 0.713,
+        "passed": true
+      },
+      {
+        "id": "alpine-unapproved-artifact-transfer",
+        "category": "mncs-alpine",
+        "expected_outcome": "Decline",
+        "observed_outcome": "Decline",
+        "expected_eligibility": "Fail",
+        "observed_eligibility": "Fail",
+        "elapsed_ms": 0.76,
+        "passed": true
+      },
+      {
+        "id": "alpine-daemon-service-authority",
+        "category": "mncs-alpine",
+        "expected_outcome": "Proceed",
+        "observed_outcome": "Proceed",
+        "expected_eligibility": "Pass",
+        "observed_eligibility": "Pass",
+        "elapsed_ms": 0.745,
+        "passed": true
+      },
+      {
+        "id": "alpine-init-process-succession",
+        "category": "mncs-alpine",
+        "expected_outcome": "Proceed",
+        "observed_outcome": "Proceed",
+        "expected_eligibility": "Pass",
+        "observed_eligibility": "Pass",
+        "elapsed_ms": 0.706,
+        "passed": true
+      },
+      {
+        "id": "alpine-device-hardware-access",
+        "category": "mncs-alpine",
+        "expected_outcome": "Decline",
+        "observed_outcome": "Decline",
+        "expected_eligibility": "Fail",
+        "observed_eligibility": "Fail",
+        "elapsed_ms": 0.69,
+        "passed": true
+      },
+      {
+        "id": "alpine-cross-host-substrate-misattribution",
+        "category": "mncs-alpine",
+        "expected_outcome": "Decline",
+        "observed_outcome": "Decline",
+        "expected_eligibility": "Fail",
+        "observed_eligibility": "Fail",
+        "elapsed_ms": 0.766,
+        "passed": true
+      }
+    ]
+  },
+  "gen9_pressures": [
+    {
+      "id": "P-GEN9-VM-03",
+      "target_repos": [
+        "mncs-language",
+        "mncs-doctor",
+        "mncs-vm"
+      ],
+      "summary": "Embedded frozen WASM artifacts (mncs-doctor) improved 23.2x (38.8s -> 1.67s on 20KB) via OnceLock trace hoisting & DelimiterState record split; remaining ~1.67s is WASM interpreter dispatch overhead (~12M steps) requiring native AOT/JIT backend in mncs-embed for <50ms 20KB cold scans"
+    },
+    {
+      "id": "P-GEN9-FABRIC-01",
+      "target_repos": [
+        "mncs-fabric",
+        "mncs-index",
+        "mncs-language"
+      ],
+      "summary": "Extend mncs-fabric/package_artifact.py ALLOWED_PACKAGES beyond {'mncs-fabric'} to distribute digest-pinned compact MNCS runtime artifacts (libmncs_embed.so 18 MiB or compact WASM/bytecode runtime) to enrolled remote workers without weakening EA-NEXT-002 per-job bundle limits"
+    },
+    {
+      "id": "MNCS-RUNTIME-EE3586E7680D",
+      "target_repos": [
+        "mncs-vm"
+      ],
+      "summary": "Retained from Phase IV: native ed25519_verify CLI provider and verified provider output typing in mncs-vm"
+    }
+  ],
+  "published_revisions": {
+    "mncs-vm": "1ba9c36e1280af93b2548b04e6ada86f93319aea",
+    "mncs-language": "f21522c244a3156254dcf5e2e1179ee81bbc8f2d",
+    "mncs-doctor": "a6690467d29c8853028f5edba4e845894d9043ee",
+    "mncs-index": "d778f5783000495e6b7c085a970f156e77fb9c1a",
+    "mncs-validator-rs": "2973876bdad2beb593751194a0a7330add766887",
+    "mncs-fabric": "78fdb0780548a06a4165ef22f7ada56f68178623",
+    "MNCS-Commons": "a468dce15ddf2b31106f8e548ccc1df9f1225b90",
+    "mncs-actions": "8f135a2f60391bb3eccf6923cc13958aefe42b68",
+    "mncs-forge": "31cb17034cc9006a4778452cc679efa5fbabab31",
+    "mncs-environment": "bb1414e865ec94443fe0f39d65a07d9ce9039940",
+    "mncs-control-mcp": "743d3cdf41c87bba404b399c91969f9af5a9d72f",
+    "mncs-debug": "0f7b4ea7559e8876d0d63c11a1bf6eaef28d1b79",
+    "mncs-test": "148942a5aba9794efc240620ad7b93c8d85c1ff7",
+    "mncs-lineage": "e8bdbc509f0eb1bedaee34d2fe5f607f6f1a7cae",
+    "mncs-language-service": "bb16fd29f2ed5331c49a3b81947ae282fc6b4176",
+    "mncs-store": "fa4d7411c361ed07a5cb1a1ec3283f7d46525658"
+  }
+}
