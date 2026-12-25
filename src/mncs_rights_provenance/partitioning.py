@@ -331,7 +331,8 @@ class _NativePartitionRuntime:
             lib.mncs_response_free(resp)
         if not isinstance(items, list) or len(items) != 1 or items[0].get("status") != "returned":
             raise RuntimeError(f"native {NATIVE_MODULE}::{function} returned non-ok: {items}")
-        self.call_count += 1
+        with self._lock:
+            self.call_count += 1
         return int(items[0]["returned"][0]["integer"]["value"])
 
     def close(self) -> None:
@@ -360,6 +361,7 @@ def native_runtime_stats() -> dict[str, Any]:
         "authority_engine": "native-mncs-embed",
         "module": NATIVE_MODULE,
         "native_calls": _NATIVE_RUNTIME.call_count,
+        "runtime_initialized": _NATIVE_RUNTIME._lib is not None,
     }
 
 
@@ -950,6 +952,12 @@ class UpdateStats:
     authority_engine: str = "native-mncs-embed"
 
 
+def _resolve_dep_pids(dep: str, grouped_keys: Sequence[str]) -> list[str]:
+    """Resolve an unsharded working-set dep key to all matching exact/sharded partition IDs."""
+    prefix = f"{dep}#"
+    return [k for k in grouped_keys if k == dep or k.startswith(prefix)]
+
+
 def _compute_partition_digest(
     *,
     partition_id: str,
@@ -965,6 +973,12 @@ def _compute_partition_digest(
     revoked: bool,
     superseded: bool,
     hierarchy_digest: str | None = None,
+    start: int = 0,
+    end: int = 0,
+    boot_epoch: str | None = None,
+    snapshot_digest: str | None = None,
+    supersedes_hex: str | None = None,
+    authority_engine: str = "native-mncs-embed",
 ) -> str:
     return _sha256_hex(
         _canonical_bytes(
@@ -973,6 +987,12 @@ def _compute_partition_digest(
                 "partition_id": partition_id,
                 "policy_id": policy_id,
                 "generation": generation,
+                "start": start,
+                "end": end,
+                "boot_epoch": boot_epoch,
+                "snapshot_digest": snapshot_digest,
+                "supersedes_hex": supersedes_hex,
+                "authority_engine": authority_engine,
                 "input_digest": input_digest,
                 "dependency_digest": dependency_digest,
                 "relations": [_relation_wire(r) for r in relations],
@@ -1148,22 +1168,6 @@ def _build_partition_view(
         )
         ordinal += 1
 
-    part_digest = _compute_partition_digest(
-        partition_id=partition_id,
-        policy_id=policy_id,
-        generation=generation,
-        input_digest=input_digest,
-        dependency_digest=dependency_digest,
-        relations=sorted_rels,
-        ancestor_relations=sorted_anc,
-        delegations=sorted_dels,
-        evidence_complete=evidence_complete,
-        delegations_verified=delegations_verified,
-        revoked=revoked,
-        superseded=superseded,
-        hierarchy_digest=hierarchy_digest,
-    )
-
     projection_id = _sha256_bytes(
         f"mncs.rights.partition/{policy_id}/{partition_id}".encode("utf-8")
     )
@@ -1176,6 +1180,35 @@ def _build_partition_view(
     else:
         pj_ver, pj_status = VERIFY_VERIFIED, STATUS_CURRENT
 
+    # Avoid self-referential PJ v1 supersedes pointers (same policy/partition id across generations).
+    effective_supersedes = (
+        supersedes_projection
+        if supersedes_projection != projection_id
+        else _sha256_bytes(f"mncs.rights.partition/{policy_id}/{partition_id}/gen/{generation - 1}".encode("utf-8"))
+        if generation > 1 and superseded
+        else b"\x00" * 32
+    )
+    part_digest = _compute_partition_digest(
+        partition_id=partition_id,
+        policy_id=policy_id,
+        generation=generation,
+        start=start,
+        end=end,
+        boot_epoch=boot_epoch,
+        snapshot_digest=snapshot_digest,
+        supersedes_hex=effective_supersedes.hex(),
+        authority_engine="native-mncs-embed",
+        input_digest=input_digest,
+        dependency_digest=dependency_digest,
+        relations=sorted_rels,
+        ancestor_relations=sorted_anc,
+        delegations=sorted_dels,
+        evidence_complete=evidence_complete,
+        delegations_verified=delegations_verified,
+        revoked=revoked,
+        superseded=superseded,
+        hierarchy_digest=hierarchy_digest,
+    )
     pj_bytes = encode_pj_v1(
         projection_id=projection_id,
         canonical_generation=generation,
@@ -1183,7 +1216,7 @@ def _build_partition_view(
         verification=pj_ver,
         status=pj_status,
         evidence=_sha256_bytes(part_digest.encode("utf-8")),
-        supersedes=supersedes_projection,
+        supersedes=effective_supersedes,
     )
 
     return PartitionView(
@@ -1213,7 +1246,7 @@ def _build_partition_view(
         snapshot_digest=snapshot_digest,
         hierarchy_digest=hierarchy_digest,
         boot_epoch=boot_epoch,
-        supersedes=supersedes_projection,
+        supersedes=effective_supersedes,
         authority_engine="native-mncs-embed",
     )
 
@@ -1313,6 +1346,7 @@ class IncrementalPartitionIndex:
         self.generation: int = 0
         self.partitions: dict[str, PartitionView] = {}
         self.last_stats: UpdateStats | None = None
+        self._last_verify_observations: bool = False
 
     def update(
         self,
@@ -1401,9 +1435,15 @@ class IncrementalPartitionIndex:
         superseded_cnt = 0
         reasons: dict[str, int] = {}
 
-        for pid in sorted(grouped):
+        grouped_keys = sorted(grouped)
+        for pid in grouped_keys:
             rels, anc_rels, dels = grouped[pid]
-            dep_ids = sorted(trans_deps.get(pid, set()))
+            raw_dep_ids = sorted(trans_deps.get(pid, set()))
+            dep_ids: list[str] = []
+            for dep in raw_dep_ids:
+                matches = _resolve_dep_pids(dep, grouped_keys)
+                dep_ids.extend(matches if matches else [dep])
+            dep_ids = sorted(set(dep_ids))
             dep_digest = _sha256_hex(
                 _canonical_bytes(
                     {dep: ws_input_digest.get(dep, "absent") for dep in dep_ids}
@@ -1430,7 +1470,7 @@ class IncrementalPartitionIndex:
                 and prev.boot_epoch == boot_epoch
                 and (not dels or prev.generation == generation)
             )
-            if prev is not None and not force_full_recompute:
+            if prev is not None and not force_full_recompute and not (verify_observations and not self._last_verify_observations):
                 prev_raw_input_digest = _sha256_hex(
                     _canonical_bytes(
                         {
@@ -1512,6 +1552,7 @@ class IncrementalPartitionIndex:
         removed = len(set(self.partitions) - set(new_partitions))
         self.partitions = new_partitions
         self.generation = generation
+        self._last_verify_observations = verify_observations
         stats = UpdateStats(
             generation=generation,
             total_partitions=len(new_partitions),
@@ -1641,6 +1682,12 @@ class DistributedRightsConsumer:
             partition_id=pid,
             policy_id=self.policy_id,
             generation=int(envelope["generation"]),
+            start=int(envelope["start"]),
+            end=int(envelope["end"]),
+            boot_epoch=envelope.get("boot_epoch"),
+            snapshot_digest=envelope.get("snapshot_digest"),
+            supersedes_hex=str(envelope.get("supersedes_hex", "00" * 32)),
+            authority_engine=str(envelope.get("authority_engine", "native-mncs-embed")),
             input_digest=str(envelope["input_digest"]),
             dependency_digest=str(envelope["dependency_digest"]),
             relations=rels,
@@ -1706,11 +1753,11 @@ class DistributedRightsConsumer:
             return ("invalid_evidence_encoding", -1)
 
         effective_verify = verify if verify is not None else self._verify
-        effective_boot = (
-            envelope.get("boot_epoch")
-            if envelope.get("boot_epoch") is not None
-            else self._boot_epoch
-        )
+        wire_boot = envelope.get("boot_epoch")
+        if self._boot_epoch is not None and wire_boot is not None and wire_boot != self._boot_epoch:
+            self.auth_rejected += 1
+            return ("boot_epoch_mismatch", -1)
+        effective_boot = self._boot_epoch if self._boot_epoch is not None else wire_boot
 
         if combined_rels:
             snap = Snapshot(
@@ -1763,10 +1810,16 @@ class DistributedRightsConsumer:
             self.auth_rejected += 1
             return ("delegation_without_snapshot", -1)
 
+        self._missing_evidence.discard(pid)
         self._admitted[pid] = envelope
         return ("admitted", ADMIT_OK)
 
-    def reconstruct_view(self, partition_id: str) -> PartitionView:
+    def reconstruct_view(
+        self,
+        partition_id: str,
+        *,
+        verify: cont.Verify | None = None,
+    ) -> PartitionView:
         """Reconstruct a verified `PartitionView` from an admitted wire envelope."""
         if partition_id not in self._admitted:
             raise KeyError(f"partition {partition_id} not admitted")
@@ -1781,6 +1834,28 @@ class DistributedRightsConsumer:
             (str(ref), base64.b64decode(val.encode("ascii"), validate=True))
             for ref, val in sorted(raw_blobs.items())
         )
+        eff_verify = verify if verify is not None else self._verify
+        eff_boot = self._boot_epoch if self._boot_epoch is not None else env.get("boot_epoch")
+        combined_rels = _dedup_sorted_relations([*rels, *anc_rels])
+        if dels and eff_verify is not None and combined_rels:
+            snap = Snapshot(
+                self.policy_id,
+                int(env["generation"]),
+                int(env["start"]),
+                int(env["end"]),
+                combined_rels,
+            )
+            hier = _verify_partition_hierarchy(
+                snap,
+                dels,
+                evidence_blobs=dict(blobs),
+                verify=eff_verify,
+                boot_epoch=eff_boot,
+            )
+            if env.get("hierarchy_digest") != hier.digest:
+                raise ValueError(f"partition {partition_id} hierarchy digest mismatch on reconstruction")
+        elif dels and bool(env.get("delegations_verified", False)) is not True:
+            raise ValueError(f"partition {partition_id} contains unverified delegations on reconstruction")
         return PartitionView(
             partition_id=str(env["partition_id"]),
             policy_id=str(env["policy_id"]),

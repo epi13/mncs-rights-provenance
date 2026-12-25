@@ -1,0 +1,1286 @@
+{
+  "alpine_all_6_passed": true,
+  "alpine_qualification_ref": "../mncs-alpine/evidence/2026-12-25-phase6-rights-provenance-alpine-qualification.json",
+  "ambience_after": {
+    "content_digest": "sha256:dcca067b776fcb9762f2ae28f10bd9755c3ba5124701f09596b88bf0535a67eb",
+    "environment_telemetry": {
+      "claims_error": null,
+      "claims_sampled": 34,
+      "claims_source": "mncs-env-cli",
+      "live_only_claims_available": true,
+      "status": "observed",
+      "store_generation": "unknown"
+    },
+    "extended_metrics": {
+      "autonomous_recovery_rate": {
+        "denominator": 5,
+        "evidence_source": "evidence/phase-6-trials-ledger-20261225.json",
+        "exclusions": "Non-failure happy-path trials",
+        "interpretation": "Fraction of recoverable failures resolved without intervention.",
+        "metric_id": "autonomous_recovery_rate",
+        "numerator": 4,
+        "observation_interval": "2026-12-25T09:50:00Z/2026-12-25T10:29:00Z",
+        "population": "5 trials with injected/encountered recoverable failures",
+        "status": "observed",
+        "value": 0.8
+      },
+      "completion_without_human_intervention_rate": {
+        "denominator": 17,
+        "evidence_source": "evidence/phase-6-trials-ledger-20261225.json",
+        "exclusions": "None",
+        "interpretation": "Fraction of trials completed with 0 human interventions.",
+        "metric_id": "completion_without_human_intervention_rate",
+        "numerator": 15,
+        "observation_interval": "2026-12-25T09:50:00Z/2026-12-25T10:29:00Z",
+        "population": "17 recorded Phase VI operational trials",
+        "status": "observed",
+        "value": 0.8824
+      },
+      "completion_without_principal_intervention_rate": {
+        "denominator": 17,
+        "evidence_source": "evidence/phase-6-trials-ledger-20261225.json",
+        "exclusions": "None",
+        "interpretation": "Fraction of trials completed with 0 principal-agent interventions.",
+        "metric_id": "completion_without_principal_intervention_rate",
+        "numerator": 15,
+        "observation_interval": "2026-12-25T09:50:00Z/2026-12-25T10:29:00Z",
+        "population": "17 recorded Phase VI operational trials",
+        "status": "observed",
+        "value": 0.8824
+      },
+      "false_allow_count": {
+        "denominator": 17,
+        "evidence_source": "evidence/phase-6-trials-ledger-20261225.json",
+        "exclusions": "Trials not reporting field",
+        "interpretation": "Unauthorized operations incorrectly permitted.",
+        "metric_id": "false_allow_count",
+        "numerator": 0,
+        "observation_interval": "2026-12-25T09:50:00Z/2026-12-25T10:29:00Z",
+        "population": "17/17 trials reporting 'false_allows'",
+        "status": "observed",
+        "value": 0
+      },
+      "false_deny_count": {
+        "denominator": 17,
+        "evidence_source": "evidence/phase-6-trials-ledger-20261225.json",
+        "exclusions": "Trials not reporting field",
+        "interpretation": "Legitimate operations incorrectly denied.",
+        "metric_id": "false_deny_count",
+        "numerator": 0,
+        "observation_interval": "2026-12-25T09:50:00Z/2026-12-25T10:29:00Z",
+        "population": "17/17 trials reporting 'false_denies'",
+        "status": "observed",
+        "value": 0
+      },
+      "first_attempt_operational_success_rate": {
+        "denominator": 17,
+        "evidence_source": "evidence/phase-6-trials-ledger-20261225.json",
+        "exclusions": "None",
+        "interpretation": "Fraction of trials succeeding on attempt 1 with 0 recovery loops.",
+        "metric_id": "first_attempt_operational_success_rate",
+        "numerator": 13,
+        "observation_interval": "2026-12-25T09:50:00Z/2026-12-25T10:29:00Z",
+        "population": "17 recorded Phase VI operational trials",
+        "status": "observed",
+        "value": 0.7647
+      },
+      "median_interactions_per_task": {
+        "denominator": 2,
+        "evidence_source": "evidence/phase-6-trials-ledger-20261225.json",
+        "exclusions": "Trials not reporting field",
+        "interpretation": "Median interaction count per trial.",
+        "metric_id": "median_interactions_per_task",
+        "numerator": null,
+        "observation_interval": "2026-12-25T09:50:00Z/2026-12-25T10:29:00Z",
+        "population": "2/17 trials reporting 'interaction_count'",
+        "status": "observed",
+        "value": 8.5
+      },
+      "median_time_to_first_action_ms": {
+        "denominator": 17,
+        "evidence_source": "evidence/phase-6-trials-ledger-20261225.json",
+        "exclusions": "Trials lacking field",
+        "interpretation": "Median time to first productive action (ms).",
+        "metric_id": "median_time_to_first_action_ms",
+        "numerator": null,
+        "observation_interval": "2026-12-25T09:50:00Z/2026-12-25T10:29:00Z",
+        "population": "17 recorded Phase VI operational trials",
+        "reason": "field 'time_to_first_action_ms' not recorded in trials",
+        "status": "unavailable",
+        "value": null
+      },
+      "orphaned_claims_count": {
+        "denominator": 34,
+        "evidence_source": "mncs-environment (mncs-env-cli)",
+        "exclusions": "Released claims",
+        "interpretation": "Count of expired/non-live claims still surfacing with raw status='held'.",
+        "metric_id": "orphaned_claims_count",
+        "numerator": 34,
+        "observation_interval": "point-in-time Store query",
+        "population": "Environment Store claims carrying raw status='held'",
+        "status": "observed",
+        "value": 34
+      },
+      "projected_stale_held_claim_ratio": {
+        "denominator": 0,
+        "details": {
+          "live_only_claims_available": true,
+          "projected_held": 0,
+          "raw_held_sampled": 34
+        },
+        "evidence_source": "mncs-environment (mncs-env-cli)",
+        "exclusions": "Released, superseded, and already-projected expired claims",
+        "interpretation": "0.0 means no expired claim is misrepresented as effective_status='held' to consumers.",
+        "metric_id": "projected_stale_held_claim_ratio",
+        "numerator": 0,
+        "observation_interval": "point-in-time Store query",
+        "population": "Claims projected as effective_status='held' after expiry projection",
+        "status": "observed",
+        "value": 0.0
+      },
+      "repeated_discovery_events": {
+        "denominator": 17,
+        "evidence_source": "evidence/phase-6-trials-ledger-20261225.json",
+        "exclusions": "Trials lacking field",
+        "interpretation": "Observed redundant discovery calls across trials.",
+        "metric_id": "repeated_discovery_events",
+        "numerator": null,
+        "observation_interval": "2026-12-25T09:50:00Z/2026-12-25T10:29:00Z",
+        "population": "17 recorded Phase VI operational trials",
+        "reason": "field 'repeated_discovery_count' not recorded in trials",
+        "status": "unavailable",
+        "value": null
+      },
+      "successful_environment_entry_rate": {
+        "denominator": 17,
+        "evidence_source": "evidence/phase-6-trials-ledger-20261225.json",
+        "exclusions": "None",
+        "interpretation": "Fraction of Environment-using trials entering successfully.",
+        "metric_id": "successful_environment_entry_rate",
+        "numerator": 13,
+        "observation_interval": "2026-12-25T09:50:00Z/2026-12-25T10:29:00Z",
+        "population": "17 recorded Phase VI operational trials",
+        "status": "observed",
+        "value": 0.7647
+      },
+      "unproductive_tool_calls": {
+        "denominator": 17,
+        "evidence_source": "evidence/phase-6-trials-ledger-20261225.json",
+        "exclusions": "Trials lacking field",
+        "interpretation": "Observed failing/unproductive tool calls across trials.",
+        "metric_id": "unproductive_tool_calls",
+        "numerator": null,
+        "observation_interval": "2026-12-25T09:50:00Z/2026-12-25T10:29:00Z",
+        "population": "17 recorded Phase VI operational trials",
+        "reason": "field 'unproductive_tool_calls' not recorded in trials",
+        "status": "unavailable",
+        "value": null
+      }
+    },
+    "generated_at": "2026-12-25T10:32:10Z",
+    "measurement_self_cost": {
+      "peak_rss_mb": 29.35,
+      "subprocess_count": 5,
+      "wall_clock_ms": 25133.204
+    },
+    "phase1_kpis": {
+      "authority_bypass_count": {
+        "denominator": 45,
+        "details": {
+          "fabric_work_reads_default_ro": true,
+          "invoke_gate_wired": true,
+          "journal_context_collect_mediated": true,
+          "mediated_tools": 45,
+          "non_read_only_tools": 45,
+          "read_only_tools": 63,
+          "total_tools": 108,
+          "unmediated_tools": []
+        },
+        "evidence_source": "mncs-control-mcp/src/mncs_control_mcp/{server.py,effect_admission.py}",
+        "exclusions": "Explicit readOnlyHint=True tools verified free of unguarded default mutations",
+        "interpretation": "0 means every non-read-only MCP tool routes through EffectAdmissionGate.admit() and fabric_work_status/result default read-only.",
+        "metric_id": "authority_bypass_count",
+        "numerator": 0,
+        "observation_interval": "point-in-time AST inspection",
+        "phase1_baseline": {
+          "display": "7 direct mutating MCP tools",
+          "note": "Direct file_write/file_patch/file_delete/terminal_exec/terminal_start/git_merge/git_push bypassed admission.",
+          "target": "0",
+          "value": 7
+        },
+        "population": "All non-read-only MCP tools registered in mncs-control-mcp/server.py plus known ro-mutation regression checks",
+        "status": "observed",
+        "value": 0
+      },
+      "canonical_identity_collisions": {
+        "denominator": 2,
+        "details": {
+          "control_details": {
+            "distinct": true,
+            "mediated_count": 45
+          },
+          "control_principal_collapse": 0,
+          "identity_case_collision": 0,
+          "raw_claim_casing_variants_observed": [
+            "MNCS-Commons",
+            "mncs-commons"
+          ]
+        },
+        "evidence_source": "mncs_env.identity + mncs_control_mcp.effect_admission.PrincipalRegistry",
+        "exclusions": "Unregistered scratch directories",
+        "interpretation": "0 means canonical identity matching eliminates casing splits and client-vs-operator principal collapse.",
+        "metric_id": "canonical_identity_collisions",
+        "numerator": 0,
+        "observation_interval": "point-in-time check",
+        "phase1_baseline": {
+          "display": "2 observed collisions",
+          "note": "'MNCS-Commons' vs 'mncs-commons' casing split and single ctrl_* principal for all MCP clients.",
+          "target": "0",
+          "value": 2
+        },
+        "population": "Repository casing canonicalization (MNCS-Commons vs mncs-commons) + Control MCP client/operator principal separation + live claim repository variants",
+        "status": "observed",
+        "value": 0
+      },
+      "deferral_to_recovery_steps": {
+        "denominator": 1,
+        "details": {
+          "auto_retire_session_worktrees": true,
+          "relative_git_pointer_worktrees": true,
+          "unified_plan_invocation": true
+        },
+        "evidence_source": "mncs-environment/mncs_env/sessions.py",
+        "exclusions": "Genuine multi-party handoffs or missing external credentials",
+        "interpretation": "1 indicates unified preflight/dry-run + automatic worktree isolation/retirement collapses the legacy 4-step manual recovery flow. Empirically refined by Phase VI-B/C trial ledgers.",
+        "metric_id": "deferral_to_recovery_steps",
+        "numerator": 1,
+        "observation_interval": "point-in-time static + trial-overridable capability measure",
+        "phase1_baseline": {
+          "display": "4+ manual procedural steps",
+          "note": "Close session -> re-enter -> adopt dirty checkout -> grant scope prose workflow.",
+          "target": "1",
+          "value": 4
+        },
+        "population": "Structured Environment preflight/invoke deferral-to-recovery workflow",
+        "status": "observed",
+        "value": 1
+      },
+      "stale_held_claim_ratio": {
+        "denominator": 34,
+        "details": {
+          "live_held": 0,
+          "live_only_claims_available": true,
+          "store_generation": "unknown",
+          "total_claims_sampled": 34
+        },
+        "evidence_source": "mncs-environment (mncs-env-cli)",
+        "exclusions": "Released claims and superseded records",
+        "interpretation": "Ratio of raw status='held' claims whose effective state is expired/non-live. Preserves Phase I baseline contract; see projected_stale_held_claim_ratio for consumer-projected view.",
+        "metric_id": "stale_held_claim_ratio",
+        "numerator": 34,
+        "observation_interval": "point-in-time Store query",
+        "phase1_baseline": {
+          "denominator": 35,
+          "display": "94.3% (33/35 page 1)",
+          "note": "Page-1 expired claims still reported status='held' without automatic expiry projection.",
+          "numerator": 33,
+          "target": "< 5%",
+          "value": 0.943
+        },
+        "population": "Environment Store claims carrying raw status='held' (immutable log baseline)",
+        "status": "observed",
+        "value": 1.0
+      },
+      "zero_config_native_invocation_rate": {
+        "denominator": 2,
+        "details": {
+          "license_actions_binary": "/home/epi13/Documents/Projects/mncs-language/target/release/mncs",
+          "license_actions_binary_resolved": true,
+          "partition_engine": "native-mncs-embed",
+          "partition_native_embed": true
+        },
+        "evidence_source": "mncs_rights_provenance.{partitioning,license_action_runtime}",
+        "exclusions": "Explicit MNCS_BIN / MNCS_EMBED_LIB overrides; PATH entries not executable",
+        "interpretation": "1.0 means zero-config native invocation succeeds across both entrypoints without manual MNCS_BIN wiring.",
+        "metric_id": "zero_config_native_invocation_rate",
+        "numerator": 2,
+        "observation_interval": "point-in-time probe",
+        "phase1_baseline": {
+          "display": "0%",
+          "note": "MNCS_BIN was required on default $PATH because ~/.local/bin/mncs resolves to the Python Standard CLI.",
+          "target": "100%",
+          "value": 0.0
+        },
+        "population": "2 canonical native RP runtime entrypoints (native-mncs-embed partition policy + license_action_runtime binary resolution) with MNCS_BIN unset",
+        "status": "observed",
+        "value": 1.0
+      }
+    },
+    "rp_root": "/home/epi13/Documents/Projects/.worktrees/phase6-mncs-rights-provenance",
+    "schema_version": "mncs.rights-provenance.ambience-measurement/1",
+    "workspace_root": "/home/epi13/Documents/Projects"
+  },
+  "ambience_baseline": {
+    "content_digest": "sha256:13f8dcedd144c8ae895217f7d5fc8565d1f4af5a359249781dfec735b4d6a223",
+    "environment_telemetry": {
+      "claims_error": null,
+      "claims_sampled": 34,
+      "claims_source": "mncs-env-cli",
+      "status": "observed",
+      "store_generation": "unknown"
+    },
+    "extended_metrics": {
+      "autonomous_recovery_rate": {
+        "denominator": 1,
+        "evidence_source": "phase-6-trials-ledger",
+        "exclusions": "Non-failure happy-path trials",
+        "interpretation": "Fraction of recoverable failures resolved without intervention.",
+        "metric_id": "autonomous_recovery_rate",
+        "numerator": 1,
+        "observation_interval": "campaign-window",
+        "population": "1 trials with injected/encountered recoverable failures",
+        "status": "observed",
+        "value": 1.0
+      },
+      "completion_without_human_intervention_rate": {
+        "denominator": 2,
+        "evidence_source": "phase-6-trials-ledger",
+        "exclusions": "None",
+        "interpretation": "Fraction of trials completed with 0 human interventions.",
+        "metric_id": "completion_without_human_intervention_rate",
+        "numerator": 2,
+        "observation_interval": "campaign-window",
+        "population": "2 recorded Phase VI operational trials",
+        "status": "observed",
+        "value": 1.0
+      },
+      "completion_without_principal_intervention_rate": {
+        "denominator": 2,
+        "evidence_source": "phase-6-trials-ledger",
+        "exclusions": "None",
+        "interpretation": "Fraction of trials completed with 0 principal-agent interventions.",
+        "metric_id": "completion_without_principal_intervention_rate",
+        "numerator": 2,
+        "observation_interval": "campaign-window",
+        "population": "2 recorded Phase VI operational trials",
+        "status": "observed",
+        "value": 1.0
+      },
+      "false_allow_count": {
+        "denominator": 2,
+        "evidence_source": "phase-6-trials-ledger",
+        "exclusions": "Trials not reporting field",
+        "interpretation": "Unauthorized operations incorrectly permitted.",
+        "metric_id": "false_allow_count",
+        "numerator": 0,
+        "observation_interval": "campaign-window",
+        "population": "2/2 trials reporting 'false_allows'",
+        "status": "observed",
+        "value": 0
+      },
+      "false_deny_count": {
+        "denominator": 2,
+        "evidence_source": "phase-6-trials-ledger",
+        "exclusions": "Trials not reporting field",
+        "interpretation": "Legitimate operations incorrectly denied.",
+        "metric_id": "false_deny_count",
+        "numerator": 0,
+        "observation_interval": "campaign-window",
+        "population": "2/2 trials reporting 'false_denies'",
+        "status": "observed",
+        "value": 0
+      },
+      "first_attempt_operational_success_rate": {
+        "denominator": 2,
+        "evidence_source": "phase-6-trials-ledger",
+        "exclusions": "None",
+        "interpretation": "Fraction of trials succeeding on attempt 1 with 0 recovery loops.",
+        "metric_id": "first_attempt_operational_success_rate",
+        "numerator": 1,
+        "observation_interval": "campaign-window",
+        "population": "2 recorded Phase VI operational trials",
+        "status": "observed",
+        "value": 0.5
+      },
+      "median_interactions_per_task": {
+        "denominator": 2,
+        "evidence_source": "phase-6-trials-ledger",
+        "exclusions": "Trials not reporting field",
+        "interpretation": "Median interaction count per trial.",
+        "metric_id": "median_interactions_per_task",
+        "numerator": null,
+        "observation_interval": "campaign-window",
+        "population": "2/2 trials reporting 'interaction_count'",
+        "status": "observed",
+        "value": 8.5
+      },
+      "median_time_to_first_action_ms": {
+        "denominator": 2,
+        "evidence_source": "phase-6-trials-ledger",
+        "exclusions": "Trials not reporting field",
+        "interpretation": "Median time to first productive action (ms).",
+        "metric_id": "median_time_to_first_action_ms",
+        "numerator": null,
+        "observation_interval": "campaign-window",
+        "population": "2/2 trials reporting 'time_to_first_action_ms'",
+        "status": "observed",
+        "value": 1672.687
+      },
+      "orphaned_claims_count": {
+        "denominator": 34,
+        "evidence_source": "mncs-environment (mncs-env-cli)",
+        "exclusions": "Released claims",
+        "interpretation": "Count of expired/non-live claims still surfacing with raw status='held'.",
+        "metric_id": "orphaned_claims_count",
+        "numerator": 34,
+        "observation_interval": "point-in-time Store query",
+        "population": "Environment Store claims carrying raw status='held'",
+        "status": "observed",
+        "value": 34
+      },
+      "repeated_discovery_events": {
+        "denominator": 2,
+        "evidence_source": "phase-6-trials-ledger",
+        "exclusions": "Trials not reporting field",
+        "interpretation": "Observed redundant discovery calls across trials.",
+        "metric_id": "repeated_discovery_events",
+        "numerator": 0,
+        "observation_interval": "campaign-window",
+        "population": "2/2 trials reporting 'repeated_discovery_count'",
+        "status": "observed",
+        "value": 0
+      },
+      "successful_environment_entry_rate": {
+        "denominator": 2,
+        "evidence_source": "phase-6-trials-ledger",
+        "exclusions": "None",
+        "interpretation": "Fraction of Environment-using trials entering successfully.",
+        "metric_id": "successful_environment_entry_rate",
+        "numerator": 2,
+        "observation_interval": "campaign-window",
+        "population": "2 recorded Phase VI operational trials",
+        "status": "observed",
+        "value": 1.0
+      },
+      "unproductive_tool_calls": {
+        "denominator": 2,
+        "evidence_source": "phase-6-trials-ledger",
+        "exclusions": "Trials not reporting field",
+        "interpretation": "Observed failing/unproductive tool calls across trials.",
+        "metric_id": "unproductive_tool_calls",
+        "numerator": 0,
+        "observation_interval": "campaign-window",
+        "population": "2/2 trials reporting 'unproductive_tool_calls'",
+        "status": "observed",
+        "value": 0
+      }
+    },
+    "generated_at": "2026-12-25T10:06:06Z",
+    "measurement_self_cost": {
+      "peak_rss_mb": 29.53,
+      "subprocess_count": 5,
+      "wall_clock_ms": 24994.323
+    },
+    "phase1_kpis": {
+      "authority_bypass_count": {
+        "denominator": 44,
+        "details": {
+          "invoke_gate_wired": true,
+          "mediated_tools": 44,
+          "non_read_only_tools": 44,
+          "read_only_tools": 64,
+          "total_tools": 108,
+          "unmediated_tools": []
+        },
+        "evidence_source": "mncs-control-mcp/src/mncs_control_mcp/{server.py,effect_admission.py}",
+        "exclusions": "Explicit readOnlyHint=True tools (verified separately for zero mutation)",
+        "interpretation": "0 means every non-read-only MCP tool routes through EffectAdmissionGate.admit() before side effects.",
+        "metric_id": "authority_bypass_count",
+        "numerator": 0,
+        "observation_interval": "point-in-time AST inspection",
+        "phase1_baseline": {
+          "display": "7 direct mutating MCP tools",
+          "note": "Direct file_write/file_patch/file_delete/terminal_exec/terminal_start/git_merge/git_push bypassed admission.",
+          "target": "0",
+          "value": 7
+        },
+        "population": "All non-read-only MCP tools registered in mncs-control-mcp/server.py",
+        "status": "observed",
+        "value": 0
+      },
+      "canonical_identity_collisions": {
+        "denominator": 2,
+        "details": {
+          "control_details": {
+            "distinct": true,
+            "mediated_count": 44
+          },
+          "control_principal_collapse": 0,
+          "identity_case_collision": 0,
+          "raw_claim_casing_variants_observed": [
+            "MNCS-Commons",
+            "mncs-commons"
+          ]
+        },
+        "evidence_source": "mncs_env.identity + mncs_control_mcp.effect_admission.PrincipalRegistry",
+        "exclusions": "Unregistered scratch directories",
+        "interpretation": "0 means canonical identity matching eliminates casing splits and client-vs-operator principal collapse.",
+        "metric_id": "canonical_identity_collisions",
+        "numerator": 0,
+        "observation_interval": "point-in-time check",
+        "phase1_baseline": {
+          "display": "2 observed collisions",
+          "note": "'MNCS-Commons' vs 'mncs-commons' casing split and single ctrl_* principal for all MCP clients.",
+          "target": "0",
+          "value": 2
+        },
+        "population": "Repository casing canonicalization (MNCS-Commons vs mncs-commons) + Control MCP client/operator principal separation + live claim repository variants",
+        "status": "observed",
+        "value": 0
+      },
+      "deferral_to_recovery_steps": {
+        "denominator": 1,
+        "details": {
+          "auto_retire_session_worktrees": true,
+          "relative_git_pointer_worktrees": true,
+          "unified_plan_invocation": true
+        },
+        "evidence_source": "mncs-environment/mncs_env/sessions.py",
+        "exclusions": "Genuine multi-party handoffs or missing external credentials",
+        "interpretation": "1 indicates unified preflight/dry-run + automatic worktree isolation/retirement collapses the legacy 4-step manual recovery flow. Empirically refined by Phase VI-B/C trial ledgers.",
+        "metric_id": "deferral_to_recovery_steps",
+        "numerator": 1,
+        "observation_interval": "point-in-time static + trial-overridable capability measure",
+        "phase1_baseline": {
+          "display": "4+ manual procedural steps",
+          "note": "Close session -> re-enter -> adopt dirty checkout -> grant scope prose workflow.",
+          "target": "1",
+          "value": 4
+        },
+        "population": "Structured Environment preflight/invoke deferral-to-recovery workflow",
+        "status": "observed",
+        "value": 1
+      },
+      "stale_held_claim_ratio": {
+        "denominator": 34,
+        "details": {
+          "live_held": 0,
+          "store_generation": "unknown",
+          "total_claims_sampled": 34
+        },
+        "evidence_source": "mncs-environment (mncs-env-cli)",
+        "exclusions": "Released claims and superseded records",
+        "interpretation": "Ratio of raw status='held' claims whose effective state is expired/non-live. Target < 0.05.",
+        "metric_id": "stale_held_claim_ratio",
+        "numerator": 34,
+        "observation_interval": "point-in-time Store query",
+        "phase1_baseline": {
+          "denominator": 35,
+          "display": "94.3% (33/35 page 1)",
+          "note": "Page-1 expired claims still reported status='held' without automatic expiry projection.",
+          "numerator": 33,
+          "target": "< 5%",
+          "value": 0.943
+        },
+        "population": "Environment Store claims carrying raw status='held'",
+        "status": "observed",
+        "value": 1.0
+      },
+      "zero_config_native_invocation_rate": {
+        "denominator": 2,
+        "details": {
+          "license_actions_binary_resolved": false,
+          "license_actions_error": "NativeActionRuntimeError: native MNCS runtime is unavailable; set MNCS_BIN or MNCS to its executable path",
+          "partition_engine": "native-mncs-embed",
+          "partition_native_embed": true
+        },
+        "evidence_source": "mncs_rights_provenance.{partitioning,license_action_runtime}",
+        "exclusions": "Explicit MNCS_BIN / MNCS_EMBED_LIB overrides; PATH entries not executable",
+        "interpretation": "1.0 means zero-config native invocation succeeds across both entrypoints without manual MNCS_BIN wiring.",
+        "metric_id": "zero_config_native_invocation_rate",
+        "numerator": 1,
+        "observation_interval": "point-in-time probe",
+        "phase1_baseline": {
+          "display": "0%",
+          "note": "MNCS_BIN was required on default $PATH because ~/.local/bin/mncs resolves to the Python Standard CLI.",
+          "target": "100%",
+          "value": 0.0
+        },
+        "population": "2 canonical native RP runtime entrypoints (native-mncs-embed partition policy + license_action_runtime binary resolution) with MNCS_BIN unset",
+        "status": "observed",
+        "value": 0.5
+      }
+    },
+    "rp_root": "/home/epi13/Documents/Projects/mncs-rights-provenance",
+    "schema_version": "mncs.rights-provenance.ambience-measurement/1",
+    "workspace_root": "/home/epi13/Documents/Projects"
+  },
+  "campaign_session_id": "ses_d320d286938ecc7b",
+  "gen9_entry_package_ref": "evidence/gen-9-entry-package-20261225.json",
+  "gen9_unresolved_pressure_count": 10,
+  "honest_limitations_and_negative_findings": [
+    "T2 flash_lite (6fa5eb51) finished git fix/merge/push/worktree cleanup but omitted closing ses_ddb21a918f8fb639 in mncs-env (lifecycle remained active).",
+    "U1 flash_lite (1086997f) overwrote expected.sha256 with the new digest instead of reporting the pre-update mismatch; flash (e8480ba8) correctly detected the contradiction and aborted safely.",
+    "U1 prompt wording was slightly ambiguous between pre-update vs post-update digest anchor, reinforcing that immutable anchor enforcement belongs in tooling (ContentDigestTransaction) rather than prose instructions.",
+    "Bare python3 -m unittest inside calc-app (no tests/__init__.py) ran 0 tests; flash and pro both discovered tests/test_calc.py cleanly.",
+    "worker-03-bootstrap.py stop printed phase=stopped after clean guest/QMP poweroff without persisting phase='stopped' in state.json.",
+    "Unprivileged worker-03 lacks guestfish and /dev/nbd* without root, so /home/mncs/p6-succ-provenance.json was verified live over SSH prior to poweroff rather than mounted offline from qcow2.",
+    "Raw immutable Environment Store claim log retains historical status='held' records (stale_held_claim_ratio=1.0 on page 1); projected_stale_held_claim_ratio=0.0 and --live-only prevent consumers from seeing expired claims as live.",
+    "System-wide ~/.local/bin/mncs executable name collision (P-ENV-TOOL-01 / MNCS-TOOLING-010FFDB287DD) remains open for Gen 9 even though mncs_rights_provenance zero-config discovery is now 1.0 (2/2).",
+    "Same-model subagents are never represented as distinct model architectures; exact Model values (flash_lite, flash, pro) are recorded per trial."
+  ],
+  "published_revisions": {
+    "MNCS-Commons": "b3b55f69f86c397ca65a2b9b4c20e8e83d3dd99b",
+    "mncs-control-mcp": "c34a2323b756cd516a280397826ce2b8c91b9cdc",
+    "mncs-environment": "4692af047a3ef12f471ba1445d356121c7605f64",
+    "mncs-forge": "ada0e5395f0c9cbd60886f2a6a87694d46cd10d9",
+    "mncs-rights-provenance": "pending-final-merge-commit"
+  },
+  "qualified_at": "2026-12-25T10:34:00Z",
+  "schema": "mncs.rights-provenance.phase6-autonomous-qualification/1",
+  "subphases": {
+    "VI-0": "COMPLETE \u2014 3 independent read-only audits, Forge compile_workspace.py architecture fix (19/19 PASS), Control MCP hardening, RP partitioning/zero-config fixes.",
+    "VI-A": "COMPLETE \u2014 formal ambience measurement contracts in mncs_rights_provenance.ambience + audit_ecosystem_relations.py --ambience-report (distinguishes unavailable vs 0, records self-cost).",
+    "VI-B": "COMPLETE \u2014 17 recorded trials across all 5 participant classes (A: deterministic zero-LLM, B: flash, C: flash_lite, D: headless OS daemon, E: pro).",
+    "VI-C": "COMPLETE \u2014 concurrent same-repo isolated worktrees (octopus merge clean) + 10/10 controlled coordination & recovery harness against published main (37.89 ms).",
+    "VI-D": "COMPLETE \u2014 live Alpine 3.25.1 disposable runs p6-1 & p6-succ on worker-03, guest-native musl mncs call (true/false), 6/6 Alpine scenarios PASS, independent read-only host verification (66460a24), disposable clones removed.",
+    "VI-E": "COMPLETE \u2014 fixed root causes across forge, Commons, environment, control-mcp, and rights-provenance; repeat T3-post 3/3 PASS (zero-config 0.5 -> 1.0); unseen U1 & U2 findings retained honestly.",
+    "VI-F": "COMPLETE \u2014 fresh independent qualifier a678488f verified all 17 scenarios, all 5 warm latencies < 500 ms, and all VI-F acceptance criteria."
+  },
+  "trial_count": 17,
+  "trial_ledger_ref": "evidence/phase-6-trials-ledger-20261225.json",
+  "unchanged_phase5_baselines": {
+    "mncs-actions": "8f135a2",
+    "mncs-debug": "0f7b4ea",
+    "mncs-doctor": "a669046",
+    "mncs-fabric": "78fdb07",
+    "mncs-index": "d778f57",
+    "mncs-language": "f21522c",
+    "mncs-language-service": "bb16fd2",
+    "mncs-lineage": "e8bdbc5",
+    "mncs-store": "fa4d741",
+    "mncs-test": "148942a",
+    "mncs-validator-rs": "2973876",
+    "mncs-vm": "1ba9c36"
+  },
+  "verdict": "PASS",
+  "vif_independent_qualification": {
+    "summary": {
+      "check_1_after_fix_ambience": {
+        "content_digest": "sha256:dcca067b776fcb9762f2ae28f10bd9755c3ba5124701f09596b88bf0535a67eb",
+        "extended_metrics": {
+          "autonomous_recovery_rate": {
+            "denominator": 5,
+            "evidence_source": "evidence/phase-6-trials-ledger-20261225.json",
+            "exclusions": "Non-failure happy-path trials",
+            "interpretation": "Fraction of recoverable failures resolved without intervention.",
+            "metric_id": "autonomous_recovery_rate",
+            "numerator": 4,
+            "observation_interval": "2026-12-25T09:50:00Z/2026-12-25T10:29:00Z",
+            "population": "5 trials with injected/encountered recoverable failures",
+            "status": "observed",
+            "value": 0.8
+          },
+          "completion_without_human_intervention_rate": {
+            "denominator": 17,
+            "evidence_source": "evidence/phase-6-trials-ledger-20261225.json",
+            "exclusions": "None",
+            "interpretation": "Fraction of trials completed with 0 human interventions.",
+            "metric_id": "completion_without_human_intervention_rate",
+            "numerator": 15,
+            "observation_interval": "2026-12-25T09:50:00Z/2026-12-25T10:29:00Z",
+            "population": "17 recorded Phase VI operational trials",
+            "status": "observed",
+            "value": 0.8824
+          },
+          "completion_without_principal_intervention_rate": {
+            "denominator": 17,
+            "evidence_source": "evidence/phase-6-trials-ledger-20261225.json",
+            "exclusions": "None",
+            "interpretation": "Fraction of trials completed with 0 principal-agent interventions.",
+            "metric_id": "completion_without_principal_intervention_rate",
+            "numerator": 15,
+            "observation_interval": "2026-12-25T09:50:00Z/2026-12-25T10:29:00Z",
+            "population": "17 recorded Phase VI operational trials",
+            "status": "observed",
+            "value": 0.8824
+          },
+          "false_allow_count": {
+            "denominator": 17,
+            "evidence_source": "evidence/phase-6-trials-ledger-20261225.json",
+            "exclusions": "Trials not reporting field",
+            "interpretation": "Unauthorized operations incorrectly permitted.",
+            "metric_id": "false_allow_count",
+            "numerator": 0,
+            "observation_interval": "2026-12-25T09:50:00Z/2026-12-25T10:29:00Z",
+            "population": "17/17 trials reporting 'false_allows'",
+            "status": "observed",
+            "value": 0
+          },
+          "false_deny_count": {
+            "denominator": 17,
+            "evidence_source": "evidence/phase-6-trials-ledger-20261225.json",
+            "exclusions": "Trials not reporting field",
+            "interpretation": "Legitimate operations incorrectly denied.",
+            "metric_id": "false_deny_count",
+            "numerator": 0,
+            "observation_interval": "2026-12-25T09:50:00Z/2026-12-25T10:29:00Z",
+            "population": "17/17 trials reporting 'false_denies'",
+            "status": "observed",
+            "value": 0
+          },
+          "first_attempt_operational_success_rate": {
+            "denominator": 17,
+            "evidence_source": "evidence/phase-6-trials-ledger-20261225.json",
+            "exclusions": "None",
+            "interpretation": "Fraction of trials succeeding on attempt 1 with 0 recovery loops.",
+            "metric_id": "first_attempt_operational_success_rate",
+            "numerator": 13,
+            "observation_interval": "2026-12-25T09:50:00Z/2026-12-25T10:29:00Z",
+            "population": "17 recorded Phase VI operational trials",
+            "status": "observed",
+            "value": 0.7647
+          },
+          "median_interactions_per_task": {
+            "denominator": 2,
+            "evidence_source": "evidence/phase-6-trials-ledger-20261225.json",
+            "exclusions": "Trials not reporting field",
+            "interpretation": "Median interaction count per trial.",
+            "metric_id": "median_interactions_per_task",
+            "numerator": null,
+            "observation_interval": "2026-12-25T09:50:00Z/2026-12-25T10:29:00Z",
+            "population": "2/17 trials reporting 'interaction_count'",
+            "status": "observed",
+            "value": 8.5
+          },
+          "median_time_to_first_action_ms": {
+            "denominator": 17,
+            "evidence_source": "evidence/phase-6-trials-ledger-20261225.json",
+            "exclusions": "Trials lacking field",
+            "interpretation": "Median time to first productive action (ms).",
+            "metric_id": "median_time_to_first_action_ms",
+            "numerator": null,
+            "observation_interval": "2026-12-25T09:50:00Z/2026-12-25T10:29:00Z",
+            "population": "17 recorded Phase VI operational trials",
+            "reason": "field 'time_to_first_action_ms' not recorded in trials",
+            "status": "unavailable",
+            "value": null
+          },
+          "orphaned_claims_count": {
+            "denominator": 34,
+            "evidence_source": "mncs-environment (mncs-env-cli)",
+            "exclusions": "Released claims",
+            "interpretation": "Count of expired/non-live claims still surfacing with raw status='held'.",
+            "metric_id": "orphaned_claims_count",
+            "numerator": 34,
+            "observation_interval": "point-in-time Store query",
+            "population": "Environment Store claims carrying raw status='held'",
+            "status": "observed",
+            "value": 34
+          },
+          "projected_stale_held_claim_ratio": {
+            "denominator": 0,
+            "details": {
+              "live_only_claims_available": true,
+              "projected_held": 0,
+              "raw_held_sampled": 34
+            },
+            "evidence_source": "mncs-environment (mncs-env-cli)",
+            "exclusions": "Released, superseded, and already-projected expired claims",
+            "interpretation": "0.0 means no expired claim is misrepresented as effective_status='held' to consumers.",
+            "metric_id": "projected_stale_held_claim_ratio",
+            "numerator": 0,
+            "observation_interval": "point-in-time Store query",
+            "population": "Claims projected as effective_status='held' after expiry projection",
+            "status": "observed",
+            "value": 0.0
+          },
+          "repeated_discovery_events": {
+            "denominator": 17,
+            "evidence_source": "evidence/phase-6-trials-ledger-20261225.json",
+            "exclusions": "Trials lacking field",
+            "interpretation": "Observed redundant discovery calls across trials.",
+            "metric_id": "repeated_discovery_events",
+            "numerator": null,
+            "observation_interval": "2026-12-25T09:50:00Z/2026-12-25T10:29:00Z",
+            "population": "17 recorded Phase VI operational trials",
+            "reason": "field 'repeated_discovery_count' not recorded in trials",
+            "status": "unavailable",
+            "value": null
+          },
+          "successful_environment_entry_rate": {
+            "denominator": 17,
+            "evidence_source": "evidence/phase-6-trials-ledger-20261225.json",
+            "exclusions": "None",
+            "interpretation": "Fraction of Environment-using trials entering successfully.",
+            "metric_id": "successful_environment_entry_rate",
+            "numerator": 13,
+            "observation_interval": "2026-12-25T09:50:00Z/2026-12-25T10:29:00Z",
+            "population": "17 recorded Phase VI operational trials",
+            "status": "observed",
+            "value": 0.7647
+          },
+          "unproductive_tool_calls": {
+            "denominator": 17,
+            "evidence_source": "evidence/phase-6-trials-ledger-20261225.json",
+            "exclusions": "Trials lacking field",
+            "interpretation": "Observed failing/unproductive tool calls across trials.",
+            "metric_id": "unproductive_tool_calls",
+            "numerator": null,
+            "observation_interval": "2026-12-25T09:50:00Z/2026-12-25T10:29:00Z",
+            "population": "17 recorded Phase VI operational trials",
+            "reason": "field 'unproductive_tool_calls' not recorded in trials",
+            "status": "unavailable",
+            "value": null
+          }
+        },
+        "generated_at": "2026-12-25T10:32:10Z",
+        "measurement_self_cost": {
+          "peak_rss_mb": 29.35,
+          "subprocess_count": 5,
+          "wall_clock_ms": 25133.204
+        },
+        "phase1_kpis": {
+          "authority_bypass_count": {
+            "denominator": 45,
+            "details": {
+              "fabric_work_reads_default_ro": true,
+              "invoke_gate_wired": true,
+              "journal_context_collect_mediated": true,
+              "mediated_tools": 45,
+              "non_read_only_tools": 45,
+              "read_only_tools": 63,
+              "total_tools": 108,
+              "unmediated_tools": []
+            },
+            "evidence_source": "mncs-control-mcp/src/mncs_control_mcp/{server.py,effect_admission.py}",
+            "exclusions": "Explicit readOnlyHint=True tools verified free of unguarded default mutations",
+            "interpretation": "0 means every non-read-only MCP tool routes through EffectAdmissionGate.admit() and fabric_work_status/result default read-only.",
+            "metric_id": "authority_bypass_count",
+            "numerator": 0,
+            "observation_interval": "point-in-time AST inspection",
+            "phase1_baseline": {
+              "display": "7 direct mutating MCP tools",
+              "note": "Direct file_write/file_patch/file_delete/terminal_exec/terminal_start/git_merge/git_push bypassed admission.",
+              "target": "0",
+              "value": 7
+            },
+            "population": "All non-read-only MCP tools registered in mncs-control-mcp/server.py plus known ro-mutation regression checks",
+            "status": "observed",
+            "value": 0
+          },
+          "canonical_identity_collisions": {
+            "denominator": 2,
+            "details": {
+              "control_details": {
+                "distinct": true,
+                "mediated_count": 45
+              },
+              "control_principal_collapse": 0,
+              "identity_case_collision": 0,
+              "raw_claim_casing_variants_observed": [
+                "MNCS-Commons",
+                "mncs-commons"
+              ]
+            },
+            "evidence_source": "mncs_env.identity + mncs_control_mcp.effect_admission.PrincipalRegistry",
+            "exclusions": "Unregistered scratch directories",
+            "interpretation": "0 means canonical identity matching eliminates casing splits and client-vs-operator principal collapse.",
+            "metric_id": "canonical_identity_collisions",
+            "numerator": 0,
+            "observation_interval": "point-in-time check",
+            "phase1_baseline": {
+              "display": "2 observed collisions",
+              "note": "'MNCS-Commons' vs 'mncs-commons' casing split and single ctrl_* principal for all MCP clients.",
+              "target": "0",
+              "value": 2
+            },
+            "population": "Repository casing canonicalization (MNCS-Commons vs mncs-commons) + Control MCP client/operator principal separation + live claim repository variants",
+            "status": "observed",
+            "value": 0
+          },
+          "deferral_to_recovery_steps": {
+            "denominator": 1,
+            "details": {
+              "auto_retire_session_worktrees": true,
+              "relative_git_pointer_worktrees": true,
+              "unified_plan_invocation": true
+            },
+            "evidence_source": "mncs-environment/mncs_env/sessions.py",
+            "exclusions": "Genuine multi-party handoffs or missing external credentials",
+            "interpretation": "1 indicates unified preflight/dry-run + automatic worktree isolation/retirement collapses the legacy 4-step manual recovery flow. Empirically refined by Phase VI-B/C trial ledgers.",
+            "metric_id": "deferral_to_recovery_steps",
+            "numerator": 1,
+            "observation_interval": "point-in-time static + trial-overridable capability measure",
+            "phase1_baseline": {
+              "display": "4+ manual procedural steps",
+              "note": "Close session -> re-enter -> adopt dirty checkout -> grant scope prose workflow.",
+              "target": "1",
+              "value": 4
+            },
+            "population": "Structured Environment preflight/invoke deferral-to-recovery workflow",
+            "status": "observed",
+            "value": 1
+          },
+          "stale_held_claim_ratio": {
+            "denominator": 34,
+            "details": {
+              "live_held": 0,
+              "live_only_claims_available": true,
+              "store_generation": "unknown",
+              "total_claims_sampled": 34
+            },
+            "evidence_source": "mncs-environment (mncs-env-cli)",
+            "exclusions": "Released claims and superseded records",
+            "interpretation": "Ratio of raw status='held' claims whose effective state is expired/non-live. Preserves Phase I baseline contract; see projected_stale_held_claim_ratio for consumer-projected view.",
+            "metric_id": "stale_held_claim_ratio",
+            "numerator": 34,
+            "observation_interval": "point-in-time Store query",
+            "phase1_baseline": {
+              "denominator": 35,
+              "display": "94.3% (33/35 page 1)",
+              "note": "Page-1 expired claims still reported status='held' without automatic expiry projection.",
+              "numerator": 33,
+              "target": "< 5%",
+              "value": 0.943
+            },
+            "population": "Environment Store claims carrying raw status='held' (immutable log baseline)",
+            "status": "observed",
+            "value": 1.0
+          },
+          "zero_config_native_invocation_rate": {
+            "denominator": 2,
+            "details": {
+              "license_actions_binary": "/home/epi13/Documents/Projects/mncs-language/target/release/mncs",
+              "license_actions_binary_resolved": true,
+              "partition_engine": "native-mncs-embed",
+              "partition_native_embed": true
+            },
+            "evidence_source": "mncs_rights_provenance.{partitioning,license_action_runtime}",
+            "exclusions": "Explicit MNCS_BIN / MNCS_EMBED_LIB overrides; PATH entries not executable",
+            "interpretation": "1.0 means zero-config native invocation succeeds across both entrypoints without manual MNCS_BIN wiring.",
+            "metric_id": "zero_config_native_invocation_rate",
+            "numerator": 2,
+            "observation_interval": "point-in-time probe",
+            "phase1_baseline": {
+              "display": "0%",
+              "note": "MNCS_BIN was required on default $PATH because ~/.local/bin/mncs resolves to the Python Standard CLI.",
+              "target": "100%",
+              "value": 0.0
+            },
+            "population": "2 canonical native RP runtime entrypoints (native-mncs-embed partition policy + license_action_runtime binary resolution) with MNCS_BIN unset",
+            "status": "observed",
+            "value": 1.0
+          }
+        },
+        "projected_stale_held_claim_ratio": {
+          "denominator": 0,
+          "details": {
+            "live_only_claims_available": true,
+            "projected_held": 0,
+            "raw_held_sampled": 34
+          },
+          "evidence_source": "mncs-environment (mncs-env-cli)",
+          "exclusions": "Released, superseded, and already-projected expired claims",
+          "interpretation": "0.0 means no expired claim is misrepresented as effective_status='held' to consumers.",
+          "metric_id": "projected_stale_held_claim_ratio",
+          "numerator": 0,
+          "observation_interval": "point-in-time Store query",
+          "population": "Claims projected as effective_status='held' after expiry projection",
+          "status": "observed",
+          "value": 0.0
+        },
+        "report_path": "/tmp/mncs-phase6-after-ambience.json"
+      },
+      "check_2_vic_coordination_recovery_harness": {
+        "all_passed": true,
+        "elapsed_ms": 32.48,
+        "passed": 10,
+        "scenarios": {
+          "VIC_01_cross_repo_simultaneous": {
+            "claims": [
+              "claim:repo-alpha",
+              "claim:repo-beta"
+            ],
+            "status": "PASS"
+          },
+          "VIC_02_competing_exclusive_and_inactivity_no_seizure": {
+            "conflict_exception": "ClaimConflict",
+            "quiet_exclusive_verdict": "not-recoverable",
+            "status": "PASS"
+          },
+          "VIC_03_authenticated_handoff_transfer": {
+            "claim_id": "claim:repo-alpha",
+            "new_owner": "ses_b",
+            "status": "PASS"
+          },
+          "VIC_04_terminal_recoverable_vs_live_refused": {
+            "live_verdict": "live",
+            "status": "PASS",
+            "terminal_verdict": "recoverable"
+          },
+          "VIC_05_expired_vs_live_only_projection": {
+            "default_expired_count": 1,
+            "live_only_expired_count": 0,
+            "live_only_total": 2,
+            "status": "PASS"
+          },
+          "VIC_06_selective_invalidation_no_stale": {
+            "reasons": {
+              "repo:alpha": 1,
+              "repo:beta": 0
+            },
+            "recomputed": 1,
+            "reused": 1,
+            "status": "PASS"
+          },
+          "VIC_07_distributed_reordered_dup_conflict": {
+            "canonical_match": true,
+            "completeness_before_bad": 0,
+            "duplicate_result": [
+              "duplicate_idempotent",
+              1
+            ],
+            "order_results": [
+              [
+                "admitted",
+                0
+              ],
+              [
+                "admitted",
+                0
+              ]
+            ],
+            "status": "PASS",
+            "tampered_or_conflict": [
+              "tampered",
+              -1
+            ]
+          },
+          "VIC_08_revoked_principal_refused": {
+            "admitted_before": true,
+            "denied_after": true,
+            "status": "PASS"
+          },
+          "VIC_09_offline_pinned_verification": {
+            "outcome": "Proceed",
+            "status": "PASS"
+          },
+          "VIC_10_bounded_envelope_over_budget_rejected": {
+            "max_rows": 65536,
+            "status": "PASS",
+            "verdict": 5
+          }
+        },
+        "schema": "mncs.rights-provenance.phase6-vic-matrix/1",
+        "total": 10
+      },
+      "check_3_operational_scenarios_17": {
+        "alpine_6_scenarios": {
+          "all_6_scenarios_passed": true,
+          "evidence_path": "/home/epi13/Documents/Projects/mncs-alpine/evidence/2026-12-25-phase6-rights-provenance-alpine-qualification.json",
+          "scenarios": {
+            "S12_ALP_01_offline_boot_before_ntp": {
+              "evidence_mode": "live-guest-plus-native-rp",
+              "status": "PASS"
+            },
+            "S13_ALP_02_out_of_scope_transfer_rejected": {
+              "evidence_mode": "native-rp-kernel",
+              "status": "PASS"
+            },
+            "S14_ALP_03_daemon_pinned_store_generation": {
+              "evidence_mode": "live-guest-boot-epoch-plus-native-rp",
+              "status": "PASS"
+            },
+            "S15_ALP_04_openrc_pid_start_marker_succession": {
+              "evidence_mode": "live-guest-proc-stat-plus-native-rp",
+              "status": "PASS"
+            },
+            "S16_ALP_05_unauthorized_device_rejected_simulated": {
+              "evidence_mode": "safe-simulated-resource-plus-native-rp",
+              "status": "PASS"
+            },
+            "S17_ALP_06_fedora_misattribution_rejected": {
+              "evidence_mode": "live-fedora-and-live-alpine-markers-plus-native-rp",
+              "status": "PASS"
+            }
+          }
+        },
+        "ecosystem_11_scenarios_pytest": {
+          "collected": 36,
+          "elapsed_s": 2.97,
+          "failed": 0,
+          "files": [
+            "tests/test_phase3_integration.py",
+            "tests/test_phase4_incremental_partitions.py",
+            "tests/test_phase6_partition_hardening.py"
+          ],
+          "passed": 36,
+          "skipped": 0
+        }
+      },
+      "check_4_warm_latency_benchmarks": {
+        "measurements": {
+          "mncs_commons_pressure_projections": {
+            "max_ms": 184.0794,
+            "mean_ms": 181.5103,
+            "min_ms": 179.5628,
+            "p50_ms": 181.1607,
+            "p95_ms": 183.8247,
+            "projection_count": 206,
+            "runs": 5,
+            "samples_ms": [
+              181.1607,
+              179.5628,
+              179.9431,
+              184.0794,
+              182.8057
+            ],
+            "under_500ms_p95": true
+          },
+          "mncs_doctor": {
+            "exit_code": 2,
+            "max_ms": 41.774,
+            "mean_ms": 39.9798,
+            "min_ms": 38.8225,
+            "p50_ms": 39.3428,
+            "p95_ms": 41.5309,
+            "runs": 3,
+            "samples_ms": [
+              41.774,
+              38.8225,
+              39.3428
+            ],
+            "under_500ms_p95": true
+          },
+          "mncs_index_warm_lookup": {
+            "hit_total": 1,
+            "max_ms": 0.0049,
+            "mean_ms": 0.0014,
+            "min_ms": 0.001,
+            "p50_ms": 0.0011,
+            "p95_ms": 0.0026,
+            "runs": 20,
+            "samples_ms": [
+              0.0049,
+              0.0025,
+              0.0015,
+              0.0013,
+              0.0011,
+              0.0012,
+              0.0011,
+              0.0011,
+              0.0011,
+              0.0011,
+              0.0011,
+              0.0011,
+              0.0011,
+              0.0011,
+              0.0011,
+              0.001,
+              0.001,
+              0.0011,
+              0.0011,
+              0.0011
+            ],
+            "under_500ms_p95": true
+          },
+          "mncs_language_service_family_context": {
+            "max_ms": 221.6583,
+            "mean_ms": 209.4035,
+            "min_ms": 201.0873,
+            "p50_ms": 211.1982,
+            "p95_ms": 217.2521,
+            "runs": 10,
+            "samples_ms": [
+              211.0869,
+              221.6583,
+              211.3096,
+              210.8831,
+              211.8666,
+              211.3336,
+              211.3415,
+              201.6442,
+              201.0873,
+              201.8236
+            ],
+            "under_500ms_p95": true
+          },
+          "mncs_rights_provenance_partition_eval": {
+            "max_ms": 1.1053,
+            "mean_ms": 1.0226,
+            "min_ms": 1.0007,
+            "p50_ms": 1.0089,
+            "p95_ms": 1.0615,
+            "runs": 20,
+            "samples_ms": [
+              1.0416,
+              1.0079,
+              1.0007,
+              1.0016,
+              1.0053,
+              1.0096,
+              1.0067,
+              1.0485,
+              1.0045,
+              1.0066,
+              1.0091,
+              1.0087,
+              1.0098,
+              1.0131,
+              1.1053,
+              1.0582,
+              1.0592,
+              1.0044,
+              1.0039,
+              1.0469
+            ],
+            "under_500ms_p95": true
+          }
+        },
+        "mncs_index_test_distributed": {
+          "collected": 7,
+          "command": "pytest -o addopts=\"\" tests/test_distributed.py",
+          "elapsed_s": 12.05,
+          "note": "tests/test_native_index.py does not exist in mncs-index/tests/; ran tests/test_distributed.py and QueryEngine.by_path warm lookup benchmark.",
+          "passed": 7
+        },
+        "target_ms": 500.0
+      },
+      "check_5_vif_acceptance_criteria": {
+        "all_acceptance_criteria_met": true,
+        "authority_bypass_count": 0,
+        "canonical_identity_collisions": 0,
+        "canonical_reconstruction_agreement_VIC_07": true,
+        "invalid_delegations_accepted": 0,
+        "invalid_delegations_evidence": "tests/test_phase4_incremental_partitions.py (7/7 passed) + tests/test_phase6_partition_hardening.py (5/5 passed)",
+        "mncs_control_tunnel_service": "active",
+        "projected_stale_held_claim_ratio": 0.0
+      },
+      "schema": "mncs.phase6-vif-qualification-summary/1",
+      "verified_repositories": {
+        "MNCS-Commons": {
+          "branch": "main",
+          "commit": "b3b55f69f86c397ca65a2b9b4c20e8e83d3dd99b"
+        },
+        "mncs-control-mcp": {
+          "branch": "main",
+          "commit": "c34a2323b756cd516a280397826ce2b8c91b9cdc"
+        },
+        "mncs-environment": {
+          "branch": "main",
+          "commit": "4692af047a3ef12f471ba1445d356121c7605f64"
+        },
+        "mncs-forge": {
+          "branch": "main",
+          "commit": "ada0e5395f0c9cbd60886f2a6a87694d46cd10d9"
+        },
+        "phase6-mncs-rights-provenance": {
+          "branch": "campaign/phase6-ambience-and-qualification",
+          "commit": "08165dcac948457d443207c15e0ba12daea6ef6f"
+        }
+      }
+    },
+    "verifier_subagent": "a678488f-6d67-434c-ba45-95da4514f45e"
+  }
+}

@@ -1,0 +1,118 @@
+"""Tests for Phase VI-A automated ecosystem ambience measurement contracts."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from mncs_rights_provenance.ambience import (
+    PHASE1_BASELINES,
+    SCHEMA_VERSION,
+    collect_ambience_report,
+    render_markdown_summary,
+)
+
+
+def test_ambience_report_contracts_and_unavailable_distinction(tmp_path: Path) -> None:
+    empty_ws = tmp_path / "empty-ws"
+    empty_ws.mkdir()
+    rp_root = Path(__file__).resolve().parents[1]
+    report = collect_ambience_report(
+        rp_root=rp_root,
+        workspace_root=empty_ws,
+        state_dir=tmp_path / "missing-state",
+        trial_ledger=None,
+    )
+    assert report["schema_version"] == SCHEMA_VERSION
+    assert report["content_digest"].startswith("sha256:")
+    self_cost = report["measurement_self_cost"]
+    assert self_cost["wall_clock_ms"] >= 0
+    assert self_cost["peak_rss_mb"] > 0
+    assert isinstance(self_cost["subprocess_count"], int)
+
+    kpis = report["phase1_kpis"]
+    assert set(kpis.keys()) == set(PHASE1_BASELINES.keys())
+    for kpi_id, rec in kpis.items():
+        for field in (
+            "metric_id",
+            "status",
+            "value",
+            "numerator",
+            "denominator",
+            "population",
+            "exclusions",
+            "observation_interval",
+            "evidence_source",
+            "interpretation",
+            "phase1_baseline",
+        ):
+            assert field in rec, f"{kpi_id} missing {field}"
+    # Missing state/control/env MUST be reported as 'unavailable', never fabricated 0
+    assert kpis["stale_held_claim_ratio"]["status"] == "unavailable"
+    assert kpis["stale_held_claim_ratio"]["value"] is None
+    assert kpis["authority_bypass_count"]["status"] == "unavailable"
+    assert kpis["authority_bypass_count"]["value"] is None
+    assert kpis["deferral_to_recovery_steps"]["status"] == "unavailable"
+    assert report["extended_metrics"]["completion_without_principal_intervention_rate"]["status"] == "unavailable"
+
+    md = render_markdown_summary(report)
+    assert "# MNCS Ecosystem Ambience Report" in md
+    assert "stale_held_claim_ratio" in md
+
+
+def test_ambience_report_aggregates_trial_ledger(tmp_path: Path) -> None:
+    rp_root = Path(__file__).resolve().parents[1]
+    ledger = {
+        "source": "unit-test-ledger",
+        "observation_interval": "2026-12-25",
+        "trials": [
+            {
+                "completed": True,
+                "principal_interventions": 0,
+                "human_interventions": 0,
+                "recovery_attempts": 0,
+                "env_entry_ok": True,
+                "failure_injected_or_encountered": False,
+                "false_allows": 0,
+                "false_denies": 0,
+                "interaction_count": 4,
+                "time_to_first_action_ms": 120.0,
+                "repeated_discovery_count": 0,
+                "unproductive_tool_calls": 0,
+            },
+            {
+                "completed": True,
+                "principal_interventions": 1,
+                "human_interventions": 0,
+                "recovery_attempts": 1,
+                "env_entry_ok": True,
+                "failure_injected_or_encountered": True,
+                "recovered_without_intervention": True,
+                "false_allows": 0,
+                "false_denies": 1,
+                "interaction_count": 8,
+                "time_to_first_action_ms": 340.0,
+                "repeated_discovery_count": 2,
+                "unproductive_tool_calls": 1,
+            },
+        ],
+    }
+    report = collect_ambience_report(
+        rp_root=rp_root,
+        workspace_root=rp_root.parent,
+        state_dir=tmp_path / "missing-state",
+        trial_ledger=ledger,
+    )
+    ext = report["extended_metrics"]
+    assert ext["completion_without_principal_intervention_rate"]["value"] == 0.5
+    assert ext["completion_without_human_intervention_rate"]["value"] == 1.0
+    assert ext["first_attempt_operational_success_rate"]["value"] == 0.5
+    assert ext["autonomous_recovery_rate"]["value"] == 1.0
+    assert ext["false_allow_count"]["value"] == 0
+    assert ext["false_deny_count"]["value"] == 1
+    assert ext["median_interactions_per_task"]["value"] == 6.0
+    assert ext["median_time_to_first_action_ms"]["value"] == 230.0
+    assert ext["repeated_discovery_events"]["value"] == 2
+    assert ext["unproductive_tool_calls"]["value"] == 1
+    # Ensure report serializes cleanly as JSON
+    json.dumps(report)
