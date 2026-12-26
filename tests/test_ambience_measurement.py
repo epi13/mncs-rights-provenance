@@ -165,3 +165,36 @@ def test_claim_population_distinguishes_empty_live_expired_and_failure(tmp_path,
     assert measure([{**live, "live": False}])[1]["value"] == 1
     for metric in measure(None):
         assert metric["value"] is None and metric["status"] != "empty_population"
+
+
+def test_trial_projection_does_not_infer_recovery_or_entry(monkeypatch):
+    import subprocess
+    from mncs_rights_provenance.ambience import observe_trials
+
+    def unexpected(*args, **kwargs):
+        raise AssertionError("unexpected live probe")
+
+    monkeypatch.setattr(subprocess, "run", unexpected)
+    ledger = {"trials": [{"completed": True}, {"entry_route": "ambient",
+              "direct_popen_events": 0}, {"entry_route": "required_missing"}]}
+    first = observe_trials(ledger)
+    assert first["metrics"]["deferral_to_recovery_steps"]["value"] is None
+    assert first["entry_routes"] == {"unobserved": 1, "ambient": 1, "required_missing": 1}
+    assert first["metrics"]["direct_popen_events"] == {"observed": 1, "population": 3, "sum": 0}
+    ledger["trials"][0]["deferral_to_recovery_steps"] = 3
+    second = observe_trials(ledger)
+    assert second["input_sha256"] != first["input_sha256"]
+    assert second["metrics"]["deferral_to_recovery_steps"]["value"] == 3
+
+
+def test_trial_counts_exclude_invalid_and_preserve_metric_contract():
+    from mncs_rights_provenance.ambience import observe_trials
+
+    metrics = observe_trials({"trials": [
+        {"unproductive_tool_calls": True, "interaction_count": -1, "false_allows": -1},
+        {"unproductive_tool_calls": 0, "interaction_count": 2, "false_allows": False},
+    ]})["metrics"]
+    assert metrics["unproductive_tool_calls"]["value"] == 0
+    assert metrics["unproductive_tool_calls_coverage"]["observed"] == 1
+    assert metrics["false_allow_count"]["value"] is None
+    assert metrics["median_interactions_per_task"]["value"] == 2

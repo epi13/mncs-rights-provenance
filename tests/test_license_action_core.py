@@ -61,6 +61,7 @@ def mncs_bin() -> str:
 
 
 def test_language_cli_selection(tmp_path, monkeypatch):
+    monkeypatch.delenv("MNCS_BIN_SHA256", raising=False)
     validator = tmp_path / "standard" / "mncs"
     language = tmp_path / "language" / "mncs"
     for path, help_text in [(validator, "offline validator"), (language, "mncs experiment run")]:
@@ -75,7 +76,27 @@ def test_language_cli_selection(tmp_path, monkeypatch):
     monkeypatch.setenv("PATH", os.pathsep.join(map(str, [validator.parent, language.parent])))
     assert _selected_binary()[0] == language.resolve()
     monkeypatch.setenv("MNCS_BIN", str(validator))
-    assert _selected_binary()[0] == validator.resolve()
+    with pytest.raises(NativeActionRuntimeError, match="experiment run"):
+        _selected_binary()
+    monkeypatch.delenv("MNCS_BIN")
+    monkeypatch.delenv("MNCS")
+    alias = validator.with_name("mncs-language")
+    alias.write_text("#!/bin/sh\necho 'mncs experiment run'\n")
+    alias.chmod(0o755)
+    assert _selected_binary()[0] == alias
+    import hashlib
+    monkeypatch.setenv("MNCS_BIN_SHA256", hashlib.sha256(language.read_bytes()).hexdigest())
+    alias.write_text("#!/bin/sh\n/usr/bin/touch " + str(tmp_path / "executed") + "\necho 'mncs experiment run'\n")
+    assert _selected_binary()[0] == language
+    assert not (tmp_path / "executed").exists()
+    monkeypatch.setenv("MNCS_BIN_SHA256", "0" * 64)
+    monkeypatch.setenv("MNCS_BIN", str(language))
+    with pytest.raises(NativeActionRuntimeError, match="digest"):
+        _selected_binary()
+    monkeypatch.delenv("MNCS_BIN")
+    monkeypatch.delenv("MNCS_BIN_SHA256")
+    alias.write_text("#!/bin/sh\necho 'mncs experiment run'\nexit 1\n")
+    assert _selected_binary()[0] == language
 
 
 def native_runtime_configured() -> bool:

@@ -74,7 +74,8 @@ def _run_class_a_full_lifecycle(workspace_root: Path) -> dict[str, Any]:
     _git(repo, "commit", "-m", "add project manifest")
 
     sys_env = dict(os.environ)
-    projects_root = Path(__file__).resolve().parents[2]
+    projects_root = next(root for root in Path(__file__).resolve().parents
+                         if (root / "mncs-environment/scripts/mncs-env").is_file())
     # Resolve sibling providers from the primary checkout in a linked worktree.
     if projects_root.name == ".worktrees":
         projects_root = projects_root.parent.parent
@@ -122,7 +123,7 @@ def _run_class_a_full_lifecycle(workspace_root: Path) -> dict[str, Any]:
     # 2. Environment entry + session establishment
     env_cli = projects_root / "mncs-environment" / "scripts" / "mncs-env"
     sub_env = dict(sys_env)
-    sub_env["PYTHONPATH"] = f"{projects_root / 'mncs-environment'}:{projects_root / 'mncs-rights-provenance/src'}"
+    sub_env["PYTHONPATH"] = f"{projects_root / 'mncs-environment'}:{Path(__file__).resolve().parents[1] / 'src'}"
     rc, out, err, _ = _run(
         [sys.executable, str(env_cli), "--state-dir", str(state_dir), "--persistence", "store",
          "enter", "--definition", str(repo / ".mncs/environment.json"), "--workspace", str(lab), "--consumer", "det-class-a", "--new-session"],
@@ -275,6 +276,7 @@ def _run_class_a_full_lifecycle(workspace_root: Path) -> dict[str, Any]:
         "context_supplied": "fixed sample mutation and machine-readable Environment entry",
         "objective": "Full lifecycle: enter -> refuse stale/missing/out-of-scope/revoked -> worktree -> fix -> verify -> merge -> retire -> non-Git tx -> complete",
         "env_entry_ok": env_entry_ok,
+        "entry_route": "explicit",
         "session_closed": closed,
         "completed": env_entry_ok and closed and false_allows == 0 and false_denies == 0,
         "principal_interventions": 0,

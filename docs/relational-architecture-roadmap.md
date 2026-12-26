@@ -1,7 +1,9 @@
 # Rights & Provenance Relational Architecture Roadmap (Phases II–VI)
 
-**Status:** Actionable Post-Gen-8 Implementation Roadmap  
-**Date:** 2026-12-24  
+**READY FOR GEN 9** for experimental advancement. No generation was started.
+The [entry package](gen-9-entry-package.md) and [final qualification record](../evidence/phase-6-final-20261225.json) supersede the historical checklist below for priority and current status. Canonical promotion remains a separate governance decision.
+
+**Updated** 2026-12-25
 **Grounded In:** [`docs/phase-1-relational-responsibility-audit.md`](phase-1-relational-responsibility-audit.md)  
 **Machine-Readable Evidence:** [`evidence/phase-1-relational-responsibility-audit-20261224.json`](../evidence/phase-1-relational-responsibility-audit-20261224.json)  
 **Regression Spec:** [`conformance/phase-1-operational-scenarios.json`](../conformance/phase-1-operational-scenarios.json)
@@ -151,6 +153,8 @@
 
 ## Concrete Gen 9 Compiler Pressure Checklist
 
+This is the historical checklist. Use the final disposition below for current priorities.
+
 | Pressure ID | Target Repo(s) | Canonical Commons Link | Summary & Phase Unblocked |
 |---|---|---|---|
 | **`P-GEN9-LANG-01`** | `mncs-language`, `mncs-compiler`, `mncs-vm` | `MNCS-LANG-6EADB5B43079` | Realize Profile 0.18 `structured_read`/`structured_write`/`structured_digest` on compiled backends (`wasm`, `c11`, `llvm-ir`, `cranelift`). Unblocks **Phase II**. |
@@ -178,10 +182,22 @@
 4. Execute Phase II Priority 1 immediately (re-enable `gate-severities-corpus.json` on `portable-wasm`, widen `language/run_backend_tests.sh` to `c11`/`llvm-ir`/`cranelift`, fix `mncs` binary resolution in `license_action_runtime.py` and `tests/test_claims.py`).
 5. Track `P-GEN9-*` pressures in `MNCS-Commons/pressures/` and retire Python host mirrors incrementally as `P-GEN9-VM-01` and `P-GEN9-LANG-01..03` land.
 
-### Independent Phase VI requalification in progress
+### Historical independent Phase VI measurements
 
 The [independent ledger](../evidence/phase-6-independent-20261225.json) separates deterministic repetitions, signed fixtures and model trials. No Luna trial has run. The original Phase VI report remains a historical observation. Its daemon fixture did not enter Environment, and the three completed T1 records with false entry flags do not identify their route.
 
 Run `python3 scripts/deterministic_lifecycle_consumer.py` from the sibling workspace with the Environment, Control, Debug and Rights providers present. Each run creates an isolated repository, checks the selected writable scope, tests refusal paths, verifies a known repair, publishes to a temporary bare repository, checks the resulting revision and closes the session. The supervisor separately replaces a terminated process. This measures scripted restart, not autonomous succession.
 
 The three runs measure elapsed time from fixture setup through each workload. The first action is the first completed scoped entry or daemon response. Direct Popen events count driver requests, excluding descendants. Interaction counts are instrumented logical steps. Memory is driver VmHWM in MiB. The p95 uses nearest rank and equals the maximum at this sample size. No historical speedup is inferred. The latest-record claim query excludes superseded versions. An empty projected population yields a null rate.
+
+
+## Final Phase VI disposition
+
+The compiler provider now selects the product after acquiring its preparation lock and detects input movement during inspection. The two sealed compiler artifacts and all 13 component receipts matched. Keep the signed parent immutable and use explicit verification for deferred suites.
+
+1. Address imported nominal typing and nested bounded records before implementing typed signature verification.
+2. Extend compiled structured operations and incremental receipt checks. Optimize wide-record execution against the 17,327-byte Doctor program. The 5,977-byte pair already meets the warm target.
+3. Prove sequence and iteration capacity, standard library encoding and graph parity, capability selection and native testing.
+4. Deliver signed Fabric runtime distribution and guest-native Alpine succession after those capabilities pass. Host-assisted stopped-image parity does not close this work.
+
+The current pressure register is the ordered machine package. CP-0029 and CP-0032 are closed for this baseline. CP-0030 has a bounded workaround. CP-0031 and CP-0033 retain executable acceptance criteria. Preserve separate MNCS engineering and MNCDS assurance decisions.

@@ -23,8 +23,8 @@ import ast
 import hashlib
 import json
 import os
+import statistics
 import resource
-import shutil
 import subprocess
 import sys
 import time
@@ -634,45 +634,47 @@ def _measure_authority_bypass_count(workspace_root: Path) -> dict[str, Any]:
         )
 
 
-def _measure_deferral_to_recovery_steps(workspace_root: Path) -> dict[str, Any]:
-    """Check whether Environment unifies preflight/dry-run and exposes machine-executable next actions."""
-    sessions_py = workspace_root / "mncs-environment" / "mncs_env" / "sessions.py"
-    if not sessions_py.is_file():
-        return _contract(
-            metric_id="deferral_to_recovery_steps",
-            status="unavailable",
-            value=None,
-            numerator=None,
-            denominator=None,
-            population="Deferral diagnostics emitted by mncs-environment Session._plan_invocation",
-            exclusions="Manual operator escalations requiring external consent",
-            observation_interval="point-in-time capability inspection",
-            evidence_source="mncs-environment/mncs_env/sessions.py",
-            interpretation="Minimum steps from structured deferral to legitimate next action (target = 1).",
-            reason="mncs_env/sessions.py unavailable",
-        )
-    src = sessions_py.read_text(encoding="utf-8", errors="replace")
-    has_unified_plan = "def _plan_invocation(" in src
-    has_auto_retire = "def _auto_retire_session_worktrees(" in src
-    has_relative_wt = "ensure_relative_git_pointer" in src
-    steps = 1 if (has_unified_plan and has_auto_retire and has_relative_wt) else 4
+def _measure_deferral_to_recovery_steps(ledger):
+    trials = (ledger or {}).get("trials", [])
+    steps = [r["deferral_to_recovery_steps"] for r in trials
+             if type(r.get("deferral_to_recovery_steps")) is int
+             and r["deferral_to_recovery_steps"] >= 0]
     return _contract(
         metric_id="deferral_to_recovery_steps",
-        status="observed",
-        value=steps,
-        numerator=steps,
-        denominator=1,
-        population="Structured Environment preflight/invoke deferral-to-recovery workflow",
-        exclusions="Genuine multi-party handoffs or missing external credentials",
-        observation_interval="point-in-time static + trial-overridable capability measure",
-        evidence_source="mncs-environment/mncs_env/sessions.py",
-        interpretation="1 indicates unified preflight/dry-run + automatic worktree isolation/retirement collapses the legacy 4-step manual recovery flow. Empirically refined by Phase VI-B/C trial ledgers.",
-        details={
-            "unified_plan_invocation": has_unified_plan,
-            "auto_retire_session_worktrees": has_auto_retire,
-            "relative_git_pointer_worktrees": has_relative_wt,
-        },
+        status="observed" if steps else "unavailable",
+        value=statistics.median(steps) if steps else None,
+        numerator=None, denominator=len(steps),
+        population=f"{len(steps)}/{len(trials)} trials with explicit recovery traces",
+        exclusions="Missing, negative or invalid step observations",
+        observation_interval=(ledger or {}).get("observation_interval", "campaign-window"),
+        evidence_source=(ledger or {}).get("source", "trial_ledger"),
+        interpretation="Median observed steps from deferral to legitimate recovery.",
+        reason=None if steps else "No observed recovery step counts",
     )
+
+
+def observe_trials(ledger):
+    """Project only supplied evidence. No Store, process or authority probes."""
+    begin = time.perf_counter()
+    rows = ledger["trials"]
+    routes = Counter()
+    allowed = {"explicit", "ambient", "direct", "required_missing",
+               "not_applicable_direct_partition_consumer"}
+    for row in rows:
+        route = row.get("entry_route")
+        routes[route if route in allowed else "unobserved"] += 1
+    metrics = _aggregate_trial_ledger(ledger)
+    metrics["deferral_to_recovery_steps"] = _measure_deferral_to_recovery_steps(ledger)
+    for field in ("direct_popen_events", "principal_interventions", "human_interventions",
+                  "recovery_attempts", "repeated_discovery_count", "unproductive_tool_calls"):
+        values = [row[field] for row in rows if type(row.get(field)) is int and row[field] >= 0]
+        metrics[field + "_coverage" if field in metrics else field] = {"observed": len(values), "population": len(rows),
+                          "sum": sum(values) if values else None}
+    return {"schema": "mncs.rights.trial-observation/1", "population": len(rows),
+            "entry_routes": dict(routes), "metrics": metrics,
+            "input_sha256": hashlib.sha256(json.dumps(ledger, sort_keys=True,
+                allow_nan=False, separators=(",", ":")).encode()).hexdigest(),
+            "elapsed_ms": (time.perf_counter() - begin) * 1000}
 
 
 def _aggregate_trial_ledger(trial_ledger: Mapping[str, Any] | None) -> dict[str, dict[str, Any]]:
@@ -752,7 +754,7 @@ def _aggregate_trial_ledger(trial_ledger: Mapping[str, Any] | None) -> dict[str,
         )
 
     def _sum_opt(field: str, metric_id: str, desc: str) -> dict[str, Any]:
-        vals = [t[field] for t in trials if isinstance(t.get(field), (int, float))]
+        vals = [t[field] for t in trials if type(t.get(field)) is int and t[field] >= 0]
         if not vals:
             return _contract(
                 metric_id=metric_id,
@@ -782,7 +784,8 @@ def _aggregate_trial_ledger(trial_ledger: Mapping[str, Any] | None) -> dict[str,
         )
 
     def _median_opt(field: str, metric_id: str, desc: str) -> dict[str, Any]:
-        vals = sorted(float(t[field]) for t in trials if isinstance(t.get(field), (int, float)))
+        vals = sorted(float(t[field]) for t in trials if type(t.get(field)) in (int, float) and t[field] >= 0
+                      and (field != 'interaction_count' or type(t[field]) is int))
         if not vals:
             return _contract(
                 metric_id=metric_id,
@@ -899,7 +902,7 @@ def collect_ambience_report(
         subprocess_counter=subprocess_counter,
     )
     bypass_kpi = _measure_authority_bypass_count(resolved_ws)
-    recovery_kpi = _measure_deferral_to_recovery_steps(resolved_ws)
+    recovery_kpi = _measure_deferral_to_recovery_steps(trial_ledger)
 
     phase1_kpis = {
         "zero_config_native_invocation_rate": zero_cfg,
@@ -983,6 +986,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--workspace-root", type=Path, default=None)
     parser.add_argument("--state-dir", type=Path, default=None)
     parser.add_argument("--session-id", type=str, default=None)
+    parser.add_argument("--trials-only", action="store_true")
     parser.add_argument("--trial-ledger", type=Path, default=None)
     parser.add_argument("--format", choices=("json", "markdown"), default="json")
     parser.add_argument("--output", type=Path, default=None)
@@ -991,7 +995,9 @@ def main(argv: list[str] | None = None) -> int:
     ledger = None
     if args.trial_ledger is not None and args.trial_ledger.is_file():
         ledger = json.loads(args.trial_ledger.read_text(encoding="utf-8"))
-    report = collect_ambience_report(
+    if args.trials_only and (ledger is None or args.format != "json"):
+        parser.error("--trials-only requires an existing --trial-ledger and JSON output")
+    report = observe_trials(ledger) if args.trials_only else collect_ambience_report(
         rp_root=args.rp_root,
         workspace_root=args.workspace_root,
         state_dir=args.state_dir,

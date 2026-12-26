@@ -103,33 +103,43 @@ def native_action_contract_inputs() -> dict[str, Any]:
 
 
 @lru_cache(maxsize=16)
-def _supports_experiment(path: Path, identity: tuple[int, ...]) -> bool:
+def _probe_experiment(path: Path, identity: tuple[int, ...], pin: str | None) -> bool:
     # Include executable metadata in the cache key so rebuilds trigger a probe.
     try:
+        if pin is not None:
+            with path.open("rb") as executable:
+                if hashlib.file_digest(executable, "sha256").hexdigest() != pin:
+                    return False
         probe = subprocess.run(
             [str(path), "--help"], stdin=subprocess.DEVNULL,
             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=3,
         )
     except (OSError, subprocess.TimeoutExpired):
         return False
-    return b"experiment run" in probe.stdout
+    return probe.returncode == 0 and b"experiment run" in probe.stdout
+
+
+def _supports_experiment(path: Path, identity: tuple[int, ...]) -> bool:
+    # A deployment may bind discovery to its independently provisioned digest.
+    return _probe_experiment(path, identity, os.environ.get("MNCS_BIN_SHA256"))
 
 
 def _language_binary_on_path() -> Path:
     # The offline validator also installs an executable named mncs.
-    for directory in os.get_exec_path():
-        if not os.path.isabs(directory):
-            continue
-        located = shutil.which("mncs", path=directory)
-        if located:
-            path = Path(located)
-            try:
-                info = path.stat()
-                identity = (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns)
-                if _supports_experiment(path, identity):
-                    return path
-            except OSError:
+    for name in ("mncs-language", "mncs"):
+        for directory in os.get_exec_path():
+            if not os.path.isabs(directory):
                 continue
+            located = shutil.which(name, path=directory)
+            if located:
+                path = Path(located)
+                try:
+                    info = path.stat()
+                    identity = (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns)
+                    if _supports_experiment(path, identity):
+                        return path
+                except OSError:
+                    continue
     raise NativeActionRuntimeError(
         "no mncs language CLI supporting experiment run on PATH; "
         "set MNCS_BIN to the language executable path"
@@ -155,7 +165,7 @@ def _sibling_language_binary() -> Path | None:
             seen.add(cand)
             try:
                 info = cand.stat()
-                identity = (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns)
+                identity = (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns)
                 if _supports_experiment(cand, identity):
                     return cand
             except OSError:
@@ -192,7 +202,10 @@ def _selected_binary() -> tuple[Path, tuple[Any, ...]]:
         info.st_ino,
         info.st_size,
         info.st_mtime_ns,
+        info.st_ctime_ns,
     )
+    if not _supports_experiment(resolved, identity[1:]):
+        raise NativeActionRuntimeError("selected MNCS runtime failed digest or experiment run capability check")
     return resolved, identity
 
 
@@ -366,11 +379,7 @@ def _run_all_relations(binary: Path, source: bytes) -> dict[tuple[str, str], str
 def _cached_relations() -> dict[tuple[str, str], str]:
     source = _source_bytes()
     source_identity = hashlib.sha256(source).hexdigest()
-    raw_selected = os.environ.get("MNCS_BIN") or os.environ.get("MNCS")
-    try:
-        binary, binary_identity = _selected_binary()
-    except NativeActionRuntimeError:
-        raise
+    binary, binary_identity = _selected_binary()
 
     runtime_key = (binary_identity, source_identity)
     with _CACHE_LOCK:

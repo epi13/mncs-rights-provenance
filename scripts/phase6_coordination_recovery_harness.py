@@ -25,7 +25,11 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
 import importlib.util
 
-WORKSPACE = Path(__file__).resolve().parents[2]
+WORKSPACE = next(
+    (root for root in Path(__file__).resolve().parents
+     if (root / "mncs-environment/scripts/mncs-env").is_file()),
+    Path(__file__).resolve().parents[2],
+)
 RP_ROOT = Path(__file__).resolve().parents[1]
 if importlib.util.find_spec("mncs_rights_provenance") is None and (RP_ROOT / "src").is_dir():
     sys.path.insert(0, str(RP_ROOT / "src"))

@@ -1,8 +1,11 @@
 {
-  "schema": "mncs.rights-provenance.gen-9-entry-package/1",
-  "generated_at": "2026-12-25T10:29:00Z",
-  "source_campaign_session": "ses_d320d286938ecc7b",
+  "schema": "mncs.rights-provenance.gen-9-entry-package/2",
+  "generated_at": "2026-12-26T00:15:07.947443+00:00",
+  "source_campaign_session": "ses_90e1021432237559",
+  "decision": "READY FOR GEN 9",
   "gen9_compilation_initiated": false,
+  "canonical_promotion": false,
+  "pre_gen9_blockers": [],
   "verified_gen8_baselines": {
     "mncs_compiler_gen8": "52c1a708a110235ca26a99e8f966f2ef266c9f8a",
     "mncs_compiler_checkpoint": "chk_4c5364e68b5859a3",
@@ -21,6 +24,377 @@
       "mx4-native-musl-builder-20261220": "6ecd049394866d5f02cd3bc4355e5523ae4d9da0b0eaf86c7be374c31994d4ac"
     }
   },
+  "custody": {
+    "baseline": {
+      "generation": "gen8_839a18e71119",
+      "artifact_sha256": "3d7af717132881f77f85c34464d258d8c5c01aa7ddf40add3a2ffe798641734f",
+      "artifact_id": "sha256:1e5b6e792ab8d902e167c5cee3a4610dc41a782d1e44ea722953284a254d05e1",
+      "manifest_sha256": "839a18e71119522dc5ca2886ab6091e82999074d1ca902633390d03565d0842e",
+      "fixed_point_receipt": {
+        "path": "evidence/stage2-gen8-839a18e71119-fixed-point-20261224.json",
+        "sha256": "caa5f5175a0810a68c6e51c2057d29f9f39e1dd07ea27cc94004cf374a4feec0"
+      }
+    },
+    "production_sha256": "0e58a9ee0d5d3c7f02759fc881c3f6b76ec2afe46793cc87490f331fa33bf27a",
+    "receipts": {
+      "fixed_point": {
+        "path": "evidence/stage2-gen8-839a18e71119-fixed-point-20261224.json",
+        "sha256": "caa5f5175a0810a68c6e51c2057d29f9f39e1dd07ea27cc94004cf374a4feec0"
+      },
+      "core_conformance": {
+        "path": "evidence/gen8-core-conformance-15-20261224.json",
+        "sha256": "717490868ef88dc6fcda9e70d455b9d737a19399ba26aa1cdc8e78ad4b711333"
+      },
+      "baseline_expansion": {
+        "path": "evidence/gen8-baseline-expansion-precheck-20261224.json",
+        "sha256": "7cf46a1725699f662cc7c8b5240fae33cfee90bf56c0d7359c6c8914279c2110"
+      },
+      "ecosystem_expansion": {
+        "path": "evidence/phase3-gen8-ecosystem-expansion-20261224.json",
+        "sha256": "6f314c39cf1f676d63b7389368244f7b85d39c2c2026cd924625d7fc7175f272"
+      },
+      "crypto_regression": {
+        "path": "evidence/gen8-crypto-helper-regression-20261224.json",
+        "sha256": "482b92fd64382de1d43eef6734373510268c46939189709947fc26860042d3c5"
+      },
+      "diagnostics": {
+        "path": "evidence/gen8-diagnostic-recovery-precheck-20261224.json",
+        "sha256": "b01eac8f6fb2a35a18494abdabad7d53d6b41f4b9d4e57a8c4d306eb40af54fc"
+      },
+      "non_vm_c11": {
+        "path": "evidence/gen8-non-vm-c11-qualification-20261224.json",
+        "sha256": "9d60860888e7e88348e748f2194e8f65aab8471d88f7793b1ad04b1429987385"
+      },
+      "native_fixed_point": {
+        "path": "evidence/gen8-native-compiler-fixed-point-20261224.json",
+        "sha256": "3c111643ac85ff3cd95378196a91b59f8ff66737c35dbba3bca2005aefe7d166"
+      },
+      "native_payload_parity": {
+        "path": "evidence/gen8-native-payload-parity-20261224.json",
+        "sha256": "7d31b13d26e09e6d749a98b7c51f8a12dbf1516a20b136054b400b0ba9e97fce"
+      },
+      "ssa_regressions": {
+        "path": "evidence/gen8-ssa-regression-suite-20261224.json",
+        "sha256": "91d70ea30c55dd4d37c83fc24d52ebe63605e266d7de8799d266842700fa25d9"
+      },
+      "sequence_focused": {
+        "path": "evidence/gen8-sequence-replace-focused-20261224.json",
+        "sha256": "988e2cba92ffa07d772cc09c07529283f671e9bc4876f1a0f6570037f881fc91"
+      },
+      "rollback": {
+        "path": "evidence/gen8-opt-in-rollback-verification-20261224.json",
+        "sha256": "51cabd375fde40fb693e49268ab5862c56b043f7cf547ebbf26e548fc0e58ede"
+      },
+      "inventory": {
+        "path": "evidence/ecosystem-production-inventory-20261220.json",
+        "sha256": "63fe482d310e10eab6498bc3245868db34444cf25f2ee0a8ba667241c4d9b076"
+      }
+    },
+    "qualified": {
+      "core_conformance_passed": 15,
+      "core_conformance_total": 15,
+      "baseline_expansion_passed": 91,
+      "baseline_expansion_total": 92,
+      "ecosystem_expansion_passed": 374,
+      "ecosystem_expansion_total": 387,
+      "supplemental_crypto_cases_passed": 4,
+      "cumulative_behaviorally_verified_modules": 384,
+      "cumulative_behaviorally_verified_percent": 80.33,
+      "verified_repositories_count": 44,
+      "distinct_behaviorally_verified_entrypoints": 449,
+      "ecosystem_behavioral_cases_passed": 1522,
+      "gen7_verified_modules_retained": 383,
+      "gen7_regressions": 0,
+      "modules_gained_vs_gen7": [
+        "mncs.std.text_utf8.v1"
+      ],
+      "genuine_compiler_discrepancies": 0,
+      "hosted_compiler_runtime_traps": 0,
+      "resource_and_infrastructure_failures": 0,
+      "diagnostic_and_recovery_controls_verified": 17,
+      "non_vm_backends_qualified": 1,
+      "opt_in_rollback_all_checks_passed": true
+    },
+    "copies": {
+      "existing_generation": {
+        "path": ".build/artifact-custody/compiler-succession/gen-839a18e71119-from-93a3e0c68825/vm_emit_4096_1024_gen_839a18e71119.artifact.json",
+        "bytes": 79614308,
+        "provenance_sha256": "7a8a9977177226f6af018082099b1564181ee202e1e3eb501b0ec1f1c39eb544",
+        "locked_stage0_revision": "6a3f6907e4acd4a98afd4a9421548a978ff266e6",
+        "locked_stage0_sha256": "66b38f1aa1c3f452a0fcfc49db55a53f4dc42c23d75a48b0590c8ce8b6be2bc9",
+        "canonical_vm_revision": "cad115463cb52d61125dc5f8b9b94bf35a01d878",
+        "execution_vm_sha256": "8d4dd4476c2d9ce195fdf502ffbb3d1fc370459710329184621c3106c835bf2d",
+        "admission_vm_sha256": "e8e71aae56f730cfb028839d420a4107acdd5eda470f8efcbc748a14bd577530",
+        "producer_artifact_sha256": "93a3e0c68825f0e6869a24589fb1d55c87eeaae80fe5c61ffc5031dc7ffa99e4",
+        "sealing_compiler_revision": "b33b101fdb286fb14143aef0f78253d0dac47684"
+      },
+      "rebuilt_generation": {
+        "path": ".build/artifact-custody/compiler-succession/fixed-point-3d7af7171328-manifest-839a18e71119/vm_emit_4096_1024_gen_839a18e71119_fixed_point.artifact.json",
+        "bytes": 79614308,
+        "provenance_sha256": "80bd1ca437682fcffc02edea5056e35527c5d5299be76242ac4ffc0e4f847d19",
+        "locked_stage0_revision": "6a3f6907e4acd4a98afd4a9421548a978ff266e6",
+        "locked_stage0_sha256": "66b38f1aa1c3f452a0fcfc49db55a53f4dc42c23d75a48b0590c8ce8b6be2bc9",
+        "canonical_vm_revision": "cad115463cb52d61125dc5f8b9b94bf35a01d878",
+        "execution_vm_sha256": "e8e71aae56f730cfb028839d420a4107acdd5eda470f8efcbc748a14bd577530",
+        "admission_vm_sha256": "e8e71aae56f730cfb028839d420a4107acdd5eda470f8efcbc748a14bd577530",
+        "producer_artifact_sha256": "3d7af717132881f77f85c34464d258d8c5c01aa7ddf40add3a2ffe798641734f",
+        "sealing_compiler_revision": "b33b101fdb286fb14143aef0f78253d0dac47684"
+      }
+    },
+    "sources": [
+      {
+        "source_id": "00_utf8_primitives.mncs",
+        "bytes": 1084,
+        "pages": 2,
+        "sha256": "6f6cf43073cbd7d0e2fe22977845b38311dc3a61e2b8806607b4c4ab8c267a45"
+      },
+      {
+        "source_id": "01_utf8_scalar.mncs",
+        "bytes": 3808,
+        "pages": 4,
+        "sha256": "43821c9e71cd5ac64d49baed55501ceacbfe4290c54bf3068f23474c4abae28c"
+      },
+      {
+        "source_id": "02_text_utf8.mncs",
+        "bytes": 57577,
+        "pages": 57,
+        "sha256": "e1be1e5c4fc75571e82276d2343ff38ece1df20df326f63c6d821abfa19a67c3"
+      },
+      {
+        "source_id": "03_source.mncs",
+        "bytes": 64483,
+        "pages": 63,
+        "sha256": "a616f236c1520912917aab72bf5d94499f986277c208895fb551716e3b836d52"
+      },
+      {
+        "source_id": "04_decl_lex.mncs",
+        "bytes": 85969,
+        "pages": 84,
+        "sha256": "06147236f2597527aa76f24fa62cf9e6f6bd34781bc365473a7afede778da030"
+      },
+      {
+        "source_id": "04_lexer.mncs",
+        "bytes": 84606,
+        "pages": 83,
+        "sha256": "10eea791c77b17c364b7cfa5ab85a591e50e93bb58a30ed304961814af4253e3"
+      },
+      {
+        "source_id": "04_parser.mncs",
+        "bytes": 8038,
+        "pages": 8,
+        "sha256": "4c29394be5c5fed1ca257464a1fc5dd9d138006ea3aa718932b60aafb51e9745"
+      },
+      {
+        "source_id": "05_decl.mncs",
+        "bytes": 665108,
+        "pages": 650,
+        "sha256": "80cc7b4d4b7b01271347b74743efbdba345da120657df99ac483196181088d1d"
+      },
+      {
+        "source_id": "05_decl_prove.mncs",
+        "bytes": 370020,
+        "pages": 362,
+        "sha256": "a79daf61712137bba97a45c5622f36aee7a82ef7135d0a0380749497382d8647"
+      },
+      {
+        "source_id": "05_segment.mncs",
+        "bytes": 2430,
+        "pages": 3,
+        "sha256": "c7c9c17135bc358405504bf72d5aa2b0b9d7bc0666d48e2863c4f0ba91df28a5"
+      },
+      {
+        "source_id": "06_flow.mncs",
+        "bytes": 42125,
+        "pages": 42,
+        "sha256": "7999e528508dd34f3d8f806bf19e4dd2ba5d44fce5d80f23a78dab2516291723"
+      },
+      {
+        "source_id": "07_ssa.mncs",
+        "bytes": 449113,
+        "pages": 439,
+        "sha256": "372b8e0eed37697284301278552a11338d6c060c02fa41b20b7599ed731b2037"
+      },
+      {
+        "source_id": "08_project.mncs",
+        "bytes": 330454,
+        "pages": 323,
+        "sha256": "682d4d06dd304b64c25a239dc582dd35292d7b1e9ecd2a4a4a28bdef6a88a7d0"
+      },
+      {
+        "source_id": "09_vm_emit.mncs",
+        "bytes": 527501,
+        "pages": 516,
+        "sha256": "51f8da38ae3021a3d2b0ae8046dfa876b5a8182dc0f7e40740858e8ff09ea909"
+      },
+      {
+        "source_id": "10_vm_emit_4096_compiler_caller.mncs",
+        "bytes": 581,
+        "pages": 1,
+        "sha256": "01e58fa769fa1a24107e8684671368261c76f19541b8fb7e67bb3a8aab6d1ff2"
+      }
+    ],
+    "resources": {
+      "mode": "mncs-vm batch --calls FILE --workload-profile compiler",
+      "reused_verified_checkpoint": false,
+      "producer_artifact_sha256": "3d7af717132881f77f85c34464d258d8c5c01aa7ddf40add3a2ffe798641734f",
+      "producer_artifact_id": "sha256:1e5b6e792ab8d902e167c5cee3a4610dc41a782d1e44ea722953284a254d05e1",
+      "vm_workload_profile": "compiler",
+      "execution_vm_sha256": "e8e71aae56f730cfb028839d420a4107acdd5eda470f8efcbc748a14bd577530",
+      "admission_vm_sha256": "e8e71aae56f730cfb028839d420a4107acdd5eda470f8efcbc748a14bd577530",
+      "canonical_memory_cells_limit": 30000000,
+      "canonical_step_budget": 100000000000,
+      "effective_resource_limits": [
+        {
+          "dimension": "call_depth",
+          "limit": 1024
+        },
+        {
+          "dimension": "effects",
+          "limit": 1024
+        },
+        {
+          "dimension": "iterations",
+          "limit": 1000000
+        },
+        {
+          "dimension": "memory_cells",
+          "limit": 30000000
+        },
+        {
+          "dimension": "steps",
+          "limit": 100000000000
+        }
+      ],
+      "outcome": "completed",
+      "steps": 51206793606,
+      "max_memory_cells": 24022419,
+      "peak_rss_bytes": 3461173248,
+      "execution_wall_seconds": 4959.8107,
+      "batch_output_bytes": 907986862,
+      "host_decode_seconds": 16.1236,
+      "wire_result_sha256": "5d124d11ca6739df61bfb3b4cbd2b21e22ba8c09510ea3606a931473ca083fd6",
+      "return_digest": "sha256:e58f88553188b97a16b89c945680b4dbe5ce112a13c39e379007c139ead0e204",
+      "result_type_identity": "mncs:0.2:record-type:mncs.compiler.vm_emit.v1::VmEmitResult::block_count%3Au64%3Berror_block%3Au64%3Berror_code%3Au64%3Berror_detail%3AVmEmitFailureDetail%3Berror_function%3Au64%3Berror_instruction%3Au64%3Bfinite_type_count%3Au64%3Bfinite_type_ids%3Amncs%3A0.2%3Afinite-type%3Amncs.compiler.ssa.v1%3A%3AIdList%3Bfinite_types%3AVmFiniteTypeList%3Bfunction_count%3Au64%3Bfunctions%3AVmFunctionList%3Binstruction_count%3Au64%3Blong_identities%3Amncs%3A0.2%3Afinite-type%3Amncs.compiler.decl.v1%3A%3ALongIdentityList%3Bmodule_name_end%3Au64%3Bmodule_name_start%3Au64%3Bok%3Abool%3Brecord_type_count%3Au64%3Brecord_type_ids%3Amncs%3A0.2%3Afinite-type%3Amncs.compiler.ssa.v1%3A%3AIdList%3Brecord_types%3AVmRecordTypeList%3B",
+      "emitted_function_count": 3154,
+      "emitted_record_type_count": 761,
+      "emitted_finite_type_count": 115,
+      "emitted_block_count": 31528,
+      "emitted_instruction_count": 84506,
+      "phase_timings": {
+        "vm_execution_and_serialization_seconds": 4959.8107,
+        "host_decode_seconds": 16.1236,
+        "packaging_seconds": 18.166,
+        "sealing_write_seconds": 10.2514,
+        "vm_admission_seconds": 2.0105
+      }
+    },
+    "seconds": 5018.059
+  },
+  "provider": {
+    "state": "ready",
+    "executable_sha256": "298663ba6ebb2968c84f4d62ed001b0eb0f8ed18dd08d9b816cafc4c87189a8a",
+    "current_source_revision": "0234a2e340ff0d70d349548707cf3f2cc4d287cf",
+    "build_origin": "locally-observed-compiled-inputs",
+    "mismatches": [],
+    "artifact_schema": "mncs.vm.artifact/1",
+    "ssa_schema": "0.5",
+    "vm_contract": "mncs.vm/0.1"
+  },
+  "provider_identity": "sha256:bf3d6b2cb265f2e4c1ea3d8c234bc824f73217024b3f812d16679a7f33380f59",
+  "provider_stage0": "6a3f6907e4acd4a98afd4a9421548a978ff266e6",
+  "verified_product": {
+    "cold_reused": [
+      false,
+      true
+    ],
+    "before": "sha256:3032221478a2a0bc5a6fdda6480c538cd1f02653aaddd073b6a89c304ad718cd",
+    "lock_boundary": "sha256:f876f0a9545b4d8c5ca1fed4ee9d9790fff109d64b084dd6ab2d49d6762b1efb",
+    "current": "sha256:f876f0a9545b4d8c5ca1fed4ee9d9790fff109d64b084dd6ab2d49d6762b1efb",
+    "stale_reuse": false,
+    "interrupted_recovered": true,
+    "relocated": "sha256:f876f0a9545b4d8c5ca1fed4ee9d9790fff109d64b084dd6ab2d49d6762b1efb",
+    "relocated_receipt_changed": true
+  },
+  "entry": [
+    "Select mncs-compiler development intent through Environment. For isolated CLI use mncs-environment/scripts/mncs-env enter --consumer NAME in the selected checkout.",
+    "Use continuation by exact session_id following uncertain delivery. Inspect claims and checkout, revalidate capability and readiness, then verify deferred work explicitly.",
+    "Run python3 scripts/verify_gen8_inputs.py ../mncs-compiler from Rights main. Check python3 tools/vm_provider.py inspect in Compiler. Never refresh the sealed generation to repair a development provider.",
+    "Use authorized long jobs and checkpoint digests for succession. Verify exact producer, source closure, admission VM and output digest before reuse. Stop on any mismatch."
+  ],
+  "commons": {
+    "MNCS-COMPILER-1476DE199040": {
+      "status": "discovered",
+      "event": null,
+      "digest": "sha256:2a58fde7a12302589ac16aea2332d819d87475cd028896540816b025b96855bf",
+      "signature": "gen9:codegen:compact-jit-frozen-artifacts.v1"
+    },
+    "MNCS-COMPILER-F124E232DEB3": {
+      "status": "discovered",
+      "event": null,
+      "digest": "sha256:6d4faea5f4c452cffb14acb4c4ebdcac6ac22c427ee67bce36702d180d10206e",
+      "signature": "gen9:codegen:nested-up-to-seq-in-record.v1"
+    },
+    "MNCS-LANG-3125AEBBC1C3": {
+      "status": "confirmed",
+      "event": "EVT-F80B3A8EE1F31F6F",
+      "digest": "sha256:8e65925f1f55cd8642dec23a22c047180178f9a3c1826b0b536011d14db5021d",
+      "signature": "legacy:mncs-index:PRESS-015"
+    },
+    "MNCS-LANG-510A137D824C": {
+      "status": "discovered",
+      "event": null,
+      "digest": "sha256:ce739d909b06a29a7ab212a6e8e1a453fa276074105d8d12ff5f0a9aae5da2f4",
+      "signature": "rp-phase1:profile-019.4096-and-iterate-bound.v1"
+    },
+    "MNCS-LANG-52A5E0C72A39": {
+      "status": "obsolete",
+      "event": "EVT-9590C6BABA48D334",
+      "digest": "sha256:9237cbf2522fa5e39e15ad636da9ae8cf82bc482e28940141b1bc146f0f99554",
+      "signature": "legacy:mncs-store:P1-016"
+    },
+    "MNCS-LANG-6EADB5B43079": {
+      "status": "discovered",
+      "event": null,
+      "digest": "sha256:7c9e76b8b6a78b63b90db5fd293c6fdd692ec6d93f0afa4819d2df987d71e46e",
+      "signature": "rp-phase1:structured-artifact-effects.compiled-backends.v1"
+    },
+    "MNCS-LANG-7EE649AA6711": {
+      "status": "discovered",
+      "event": null,
+      "digest": "sha256:10a4e66c83da1bb585ded48d8ea038b17db7b4e0e351b4b1c94496eb03be3b1c",
+      "signature": "legacy:mncs-service:SVC-P-007"
+    },
+    "MNCS-LANG-CB28F5A4290B": {
+      "status": "discovered",
+      "event": null,
+      "digest": "sha256:41d63aa2199c1218f3091eef3e522d5469afa6b8ecf47fa94fb4ccaab8a3fbe2",
+      "signature": "rp-phase1:syntax.module-level-const.v1"
+    },
+    "MNCS-RUNTIME-1424E0F55483": {
+      "status": "discovered",
+      "event": null,
+      "digest": "sha256:4ec41934af611c281732306b58413e7ad3be47c6e3776f53e2a92bc8012d1126",
+      "signature": "gen9:fabric:p-gen9-fabric-01-native-artifact-distribution.v1"
+    },
+    "MNCS-RUNTIME-EE3586E7680D": {
+      "status": "discovered",
+      "event": null,
+      "digest": "sha256:8c0df7e3af67aa419952ee82e23419a15af0322ce7491b546b79dd9566a4b917",
+      "signature": "gen9:vm:p-gen9-vm-02-ed25519-provider-output-typing.v1"
+    },
+    "MNCS-TOOLING-010FFDB287DD": {
+      "status": "discovered",
+      "event": null,
+      "digest": "sha256:728d8d9bae709bbf002f980fe652efb469d636653927d7f8aac2f80a4f66c19f",
+      "signature": "rp-phase1:tooling.path-mncs-binary-collision.v1"
+    },
+    "MNCS-TOOLING-146FB6F4BBC6": {
+      "status": "confirmed",
+      "event": "EVT-1A51999819AC3649",
+      "digest": "sha256:f5f48a8be3e2e7781857fc1b6f24f8516f5ad931c3c9a6b2f1183d82f5642a19",
+      "signature": "legacy:mncs-doctor:DOC-P-010"
+    }
+  },
   "retired_or_obsolete_pressures": [
     {
       "roadmap_id": "P-GEN9-VM-01",
@@ -29,129 +403,274 @@
       "reason": "In-process libmncs_embed.so execution delivered in Phase IV; superseded via OBS-ABA8E2E6F36A."
     }
   ],
+  "compiler_history": {
+    "CP-0029": "Resolved and covered by 1,889-instruction SSA receipt",
+    "CP-0030": "Closure corrected. 16 MiB worker stack workaround remains.",
+    "CP-0031": "Checkpoint recovery demonstrated. Execution window remains a throughput objective.",
+    "CP-0032": "Corrected finite decoder limit 9,000,000. Existing generation verified.",
+    "CP-0033": "Open compiler refusal, distinct from signature provider."
+  },
   "prioritized_unresolved_pressures": [
     {
-      "rank": 1,
-      "roadmap_id": "P-GEN9-VM-02",
-      "commons_id": "MNCS-RUNTIME-EE3586E7680D",
+      "roadmap_id": "CP-0033",
       "severity": "major",
+      "affected_repositories": [
+        "mncs-compiler",
+        "mncs-crypto"
+      ],
+      "reproducer": "mncs-compiler/pressure/0033-imported-crypto-call-type-mismatch.md, verify_status span [2153,2225)",
+      "measured_cost": "Gen 8 refused the imported nominal verification call before execution (phase 8, SSA kind 3, observed type 1 vs expected 0).",
+      "acceptance_test": "Run the pinned oracle for verify_status through both producers, compare typed values and retain negative type-mismatch refusal.",
+      "rank": 1,
       "wave": 1,
-      "affected_repositories": ["mncs-vm", "mncs-rights-provenance"],
-      "reproducer": "mncs-vm/src/bin/mncs-vm.rs",
-      "measured_cost": "Ed25519 delegation/observation verification still crosses Python cryptography host callbacks.",
-      "acceptance_test": "Verify Ed25519 delegations purely inside retained VM session; reject tampered sigs, wrong keys, and untyped provider outputs."
+      "classification": "B",
+      "depends_on_waves": []
     },
     {
       "rank": 2,
-      "roadmap_id": "P-GEN9-LANG-01",
-      "commons_id": "MNCS-LANG-6EADB5B43079",
-      "severity": "major",
-      "wave": 2,
-      "affected_repositories": ["mncs-compiler", "mncs-language", "mncs-rights-provenance"],
-      "reproducer": "mncs-language/crates/mncs-codegen/src/matrix.rs:166-181",
-      "measured_cost": "structured_read/write/digest restricted to mncs-research-bytecode; blocks compiled c11/wasm canonical cores.",
-      "acceptance_test": "Differential parity across research-bytecode, portable-wasm, and c11."
-    },
-    {
-      "rank": 3,
-      "roadmap_id": "P-ENV-TOOL-01",
-      "commons_id": "MNCS-TOOLING-010FFDB287DD",
-      "severity": "major",
-      "wave": 1,
-      "affected_repositories": ["machine-native-complexity-standard", "mncs-environment", "mncs-language", "mncs-rights-provenance"],
-      "reproducer": "which mncs && mncs --help",
-      "measured_cost": "Phase VI-E raised RP zero-config rate 0.5 -> 1.0 via sibling/PATH probe (OBS-63F0A84EDC1E), but ~/.local/bin/mncs name collision remains system-wide.",
-      "acceptance_test": "Default PATH with MNCS_BIN/MNCS/MNCS_EMBED_LIB unset resolves Language CLI unambiguously across all consumers."
-    },
-    {
-      "rank": 4,
-      "roadmap_id": "P-GEN9-VM-03",
-      "commons_id": "MNCS-COMPILER-1476DE199040",
-      "severity": "major",
-      "wave": 2,
-      "affected_repositories": ["mncs-doctor", "mncs-language", "mncs-vm"],
-      "reproducer": "mncs-doctor/docs/HEALTH-EPOCH.md",
-      "measured_cost": "20 KiB Doctor cold scan is 1,672 ms on WASM interpreter (23.2x faster than Phase IV 38.8 s; native target < 50 ms).",
-      "acceptance_test": "20 KiB Doctor cold scan < 50 ms with zero policy regressions."
-    },
-    {
-      "rank": 5,
       "roadmap_id": "DOC-LOWER-01",
       "commons_id": "MNCS-COMPILER-F124E232DEB3",
       "severity": "major",
       "wave": 1,
-      "affected_repositories": ["mncs-doctor", "mncs-compiler"],
+      "affected_repositories": [
+        "mncs-doctor",
+        "mncs-compiler"
+      ],
       "reproducer": "mncs-doctor/mncs/doctor/discovery.mncs",
       "measured_cost": "Forces fixed-width [byte; 64] workaround in TextView.",
-      "acceptance_test": "Compile doctor.discovery.v1 with nested [byte; up_to 64] and pass all 166 doctor tests."
+      "acceptance_test": "Compile nested bounded byte records without widening or a fixed array and pass current Doctor tests with identical diagnostics.",
+      "classification": "B",
+      "depends_on_waves": []
+    },
+    {
+      "rank": 3,
+      "roadmap_id": "P-GEN9-VM-02",
+      "commons_id": "MNCS-RUNTIME-EE3586E7680D",
+      "severity": "major",
+      "wave": 1,
+      "affected_repositories": [
+        "mncs-vm",
+        "mncs-rights-provenance"
+      ],
+      "reproducer": "mncs-vm/src/bin/mncs-vm.rs",
+      "measured_cost": "Ed25519 delegation/observation verification still crosses Python cryptography host callbacks.",
+      "acceptance_test": "Verify Ed25519 delegations purely inside retained VM session; reject tampered sigs, wrong keys, and untyped provider outputs.",
+      "classification": "B",
+      "depends_on_waves": []
+    },
+    {
+      "rank": 4,
+      "roadmap_id": "P-GEN9-LANG-01",
+      "commons_id": "MNCS-LANG-6EADB5B43079",
+      "severity": "major",
+      "wave": 2,
+      "affected_repositories": [
+        "mncs-compiler",
+        "mncs-language",
+        "mncs-rights-provenance"
+      ],
+      "reproducer": "mncs-language/crates/mncs-codegen/src/matrix.rs:166-181",
+      "measured_cost": "structured_read/write/digest restricted to mncs-research-bytecode; blocks compiled c11/wasm canonical cores.",
+      "acceptance_test": "Differential parity across research-bytecode, portable-wasm, and c11.",
+      "classification": "B",
+      "depends_on_waves": [
+        1
+      ]
+    },
+    {
+      "roadmap_id": "BUILD-REUSE",
+      "affected_repositories": [
+        "mncs-compiler",
+        "mncs-debug",
+        "mncs-test"
+      ],
+      "reproducer": "mncs-compiler/tools/test_vm_provider.py and mncs-debug/tests/test_compiler_product.py",
+      "measured_cost": "Two consumers produce one cold publication. A source change at lock acquisition previously reused an obsolete artifact. Host transport now rejects stale producer inputs and recovers malformed cache entries.",
+      "acceptance_test": "Native incremental build must match the clean artifact, change receipt after relocation or dependency edits, reuse unchanged output, and refuse moved inputs. Preserve source-map stop, step and tamper tests.",
+      "rank": 5,
+      "wave": 2,
+      "classification": "B",
+      "depends_on_waves": [
+        1
+      ]
     },
     {
       "rank": 6,
-      "roadmap_id": "P-GEN9-FABRIC-01",
-      "commons_id": "MNCS-RUNTIME-1424E0F55483",
+      "roadmap_id": "P-GEN9-VM-03",
+      "commons_id": "MNCS-COMPILER-1476DE199040",
       "severity": "major",
-      "wave": 4,
-      "affected_repositories": ["mncs-fabric", "mncs-index", "mncs-rights-provenance"],
-      "reproducer": "mncs-index/evidence/fabric-scale-gate.json",
-      "measured_cost": "Remote Fabric workers rely on portable Python admission wrapper delegating to libmncs_embed.so when present.",
-      "acceptance_test": "Enrolled Alpine musl worker executes signed partition artifact matching canonical local digest without loosening resource limits."
+      "wave": 2,
+      "affected_repositories": [
+        "mncs-doctor",
+        "mncs-language",
+        "mncs-vm"
+      ],
+      "reproducer": "mncs-doctor doctor --root mncs-rights-provenance --json --changed-path language/rights_agent_governance.mncs",
+      "measured_cost": "17,327-byte source, warm median 1,333.97 ms. One 1,024-byte ASCII delimiter window alone took 66.87 ms.",
+      "acceptance_test": "Same diagnostic bytes and offsets with fresh policy, p95 below 500 ms on 15 warm CLI runs, target below 50 ms for a 20 KiB native scan.",
+      "classification": "B",
+      "depends_on_waves": [
+        1
+      ]
     },
     {
       "rank": 7,
+      "roadmap_id": "P-GEN9-COMP-01",
+      "severity": "major",
+      "wave": 2,
+      "affected_repositories": [
+        "mncs-compiler"
+      ],
+      "reproducer": "mncs-compiler/evidence/stage2-gen8-839a18e71119-fixed-point-20261224.json",
+      "measured_cost": "4,959.8107 s inside VM, 5,018.059 s overall. The default job window is 1,800 s. Large SSA probes use a 16 MiB worker stack.",
+      "acceptance_test": "Fixed-point Gen 9 self-host pass < 1,800 s with zero Gen 8 regressions.",
+      "compiler_records": [
+        "CP-0030",
+        "CP-0031"
+      ],
+      "classification": "B",
+      "depends_on_waves": [
+        1
+      ]
+    },
+    {
+      "rank": 8,
       "roadmap_id": "P-GEN9-LANG-03",
       "commons_id": "MNCS-LANG-510A137D824C",
       "severity": "major",
       "wave": 3,
-      "affected_repositories": ["mncs-compiler", "mncs-language", "mncs-rights-provenance", "mncs-stdlib"],
+      "affected_repositories": [
+        "mncs-compiler",
+        "mncs-language",
+        "mncs-rights-provenance",
+        "mncs-stdlib"
+      ],
       "reproducer": "mncs-language/crates/mncs-codegen/src/matrix.rs:134,179",
-      "measured_cost": "Forces manual 4x/8x chunked loops for manifests, SPDX expressions, and multi-claim graphs.",
-      "acceptance_test": "4,096-element sequence and single iterate loop execute across bytecode, wasm, and c11."
+      "measured_cost": "Profile 0.19 admits the wider type. The compiled support matrix still explicitly lists sequence_capacity_4096_execution. A compiler traversal fix does not prove general execution.",
+      "acceptance_test": "4,096-element sequence and single iterate loop execute across bytecode, wasm, and c11.",
+      "classification": "B",
+      "depends_on_waves": [
+        1,
+        2
+      ]
     },
     {
-      "rank": 8,
+      "rank": 9,
       "roadmap_id": "P-GEN9-LANG-02",
       "commons_id": "MNCS-LANG-CB28F5A4290B",
       "related_legacy_commons_id": "MNCS-LANG-7EE649AA6711",
       "severity": "moderate",
       "wave": 3,
-      "affected_repositories": ["mncs-compiler", "mncs-language", "mncs-rights-provenance", "mncs-service"],
+      "affected_repositories": [
+        "mncs-compiler",
+        "mncs-language",
+        "mncs-rights-provenance",
+        "mncs-service"
+      ],
       "reproducer": "MNCS-Commons/pressures/records/MNCS-LANG-CB28F5A4290B.json",
       "measured_cost": "Missing module-level const and finite-match wildcard _ => inflate normative .mncs modules.",
-      "acceptance_test": "Compile governance/validation ports using module const and wildcard arms."
+      "acceptance_test": "Compile governance/validation ports using module const and wildcard arms.",
+      "classification": "B",
+      "depends_on_waves": [
+        1,
+        2
+      ]
     },
     {
-      "rank": 9,
+      "rank": 10,
       "roadmap_id": "P-GEN9-STDLIB-01",
       "commons_id": "MNCS-LANG-3125AEBBC1C3",
       "related_commons_id": "MNCS-TOOLING-146FB6F4BBC6",
       "severity": "major",
       "wave": 3,
-      "affected_repositories": ["mncs-stdlib", "mncs-index", "mncs-doctor", "mncs-rights-provenance"],
+      "affected_repositories": [
+        "mncs-stdlib",
+        "mncs-index",
+        "mncs-doctor",
+        "mncs-rights-provenance"
+      ],
       "reproducer": "MNCS-Commons/pressures/records/MNCS-LANG-3125AEBBC1C3.json",
       "measured_cost": "RFC 8785 JSON encoding and bounded relation/graph traversal remain host-implemented.",
-      "acceptance_test": "Cross-backend JCS byte equality and bounded relation graph walk parity."
+      "acceptance_test": "Cross-backend JCS byte equality and bounded relation graph walk parity.",
+      "classification": "B",
+      "depends_on_waves": [
+        1,
+        2
+      ]
     },
     {
-      "rank": 10,
-      "roadmap_id": "P-GEN9-COMP-01",
-      "commons_id": "gen8:pressure/0029..0031",
+      "roadmap_id": "TEST-NATIVE",
+      "affected_repositories": [
+        "mncs-test",
+        "mncs-environment",
+        "mncs-compiler"
+      ],
+      "reproducer": "mncs-compiler/.mncs/verification-obligations.json and mncs-environment/evidence/entry-contention-20261225.json",
+      "measured_cost": "Four malformed dependency lists corrected. 89/90 selected obligations deferred in the no-execution entry. Explicit verification remains necessary.",
+      "acceptance_test": "Enumerate all declared compiler obligations with no invalid entries. Compare cold and incremental selection after changing one dependency. Zero execution leaves unknown results. Explicit verification must evaluate selected stale suites.",
+      "rank": 11,
+      "wave": 3,
+      "classification": "B",
+      "depends_on_waves": [
+        1,
+        2
+      ]
+    },
+    {
+      "rank": 12,
+      "roadmap_id": "P-ENV-TOOL-01",
+      "commons_id": "MNCS-TOOLING-010FFDB287DD",
       "severity": "major",
-      "wave": 2,
-      "affected_repositories": ["mncs-compiler"],
-      "reproducer": "mncs-compiler Gen 8 pressure records 0029..0031",
-      "measured_cost": "Self-host compiler pass duration > 1,800 s without native C11 stage-1 execution.",
-      "acceptance_test": "Fixed-point Gen 9 self-host pass < 1,800 s with zero Gen 8 regressions."
+      "wave": 3,
+      "affected_repositories": [
+        "machine-native-complexity-standard",
+        "mncs-environment",
+        "mncs-language",
+        "mncs-rights-provenance"
+      ],
+      "reproducer": "which mncs && mncs --help",
+      "measured_cost": "Standalone Rights wheel selects the language alias and verifies 22 relations. Bare mncs may still select the offline validator. The standalone Environment launcher needs its Rights package.",
+      "acceptance_test": "Fresh service environment selects the intended compatible binary, rejects mismatched pins before execution and resolves registered relocated projects. Read-only intent never obtains write access.",
+      "classification": "B",
+      "depends_on_waves": [
+        1,
+        2
+      ]
+    },
+    {
+      "rank": 13,
+      "roadmap_id": "P-GEN9-FABRIC-01",
+      "commons_id": "MNCS-RUNTIME-1424E0F55483",
+      "severity": "major",
+      "wave": 4,
+      "affected_repositories": [
+        "mncs-fabric",
+        "mncs-index",
+        "mncs-rights-provenance"
+      ],
+      "reproducer": "mncs-index/evidence/fabric-scale-gate.json",
+      "measured_cost": "Remote Fabric workers rely on portable Python admission wrapper delegating to libmncs_embed.so when present.",
+      "acceptance_test": "Enrolled Alpine musl worker executes signed partition artifact matching canonical local digest without loosening resource limits.",
+      "classification": "C",
+      "depends_on_waves": [
+        1,
+        2,
+        3
+      ]
     }
   ],
-  "alpine_followups": [
-    "Fix worker-03-bootstrap.py stop to persist phase='stopped' in state.json after clean QMP/guest poweroff (observed in Phase VI-D independent verification 66460a24)."
+  "post_gen9": [
+    "Native signed Fabric runtime distribution after typed providers and compiled codecs",
+    "Guest-native Alpine construction and independent successor after musl toolchain parity",
+    "Port host JSON, relation walks, test adapters and provider transport after differential conformance. Preserve independent reference behavior."
   ],
-  "independent_requalification": {
-    "status": "partial",
-    "ledger": "evidence/phase-6-independent-20261225.json",
-    "cross_model_readiness": "unknown",
-    "model_trials": 0,
-    "pressure_ranking_revalidated": false,
-    "compiler_advancement_started": false
-  }
+  "optional_evidence": [
+    "Repeated shared-service tail distribution under real load",
+    "Additional participant comparisons and effective model telemetry",
+    "Unassisted dependency repair and production authenticated daemon succession",
+    "Full Environment regression sweep beyond focused suites",
+    "Standalone refusal diagnostics for undeclared projects are tested locally. Publication status is tracked separately."
+  ],
+  "coverage": "Commons state from canonical records and event heads. Status is not an executable conformance claim. Pending backend, syntax and library objectives require differential tests before closure. MNCDS conformance remains separately assessed.",
+  "qualification_ledger": "evidence/phase-6-final-20261225.json"
 }

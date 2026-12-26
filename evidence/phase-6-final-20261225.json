@@ -1,0 +1,2244 @@
+{
+  "schema": "mncs.rights-provenance.final-phase6/1",
+  "observed_at": "2026-12-26T00:15:07.947443+00:00",
+  "decision": "READY FOR GEN 9",
+  "compiler_advancement_started": false,
+  "session": "ses_90e1021432237559",
+  "checkpoint": "chk_30ece754fc88faf7",
+  "revision_observations": {
+    "mncs-compiler": {
+      "tested": "0234a2e340ff0d70d349548707cf3f2cc4d287cf",
+      "remote": "0234a2e340ff0d70d349548707cf3f2cc4d287cf"
+    },
+    "mncs-doctor": {
+      "tested": "e08b6d74915b0628e77cd5e85fb1b42959f8cb51",
+      "remote": "e08b6d74915b0628e77cd5e85fb1b42959f8cb51"
+    },
+    "mncs-environment": {
+      "tested": "8f0b7dd002bbf5584fe867d084ed7ea3480a0d94",
+      "remote": "8f0b7dd002bbf5584fe867d084ed7ea3480a0d94"
+    },
+    "mncs-language": {
+      "tested": "af1839c961086edc5061086c7b5070bdfcedfb32",
+      "remote": "1ebbe36652691d579f24e7a767b360aeb2bdf2da"
+    },
+    "mncs-control-mcp": {
+      "tested": "caad8940f8601c1969c08a75209656d3ad7a735b",
+      "remote": "caad8940f8601c1969c08a75209656d3ad7a735b"
+    },
+    "mncs-debug": {
+      "tested": "670f4a449b123340edc1e378b222140b13669007",
+      "remote": "670f4a449b123340edc1e378b222140b13669007"
+    },
+    "mncs-rights-provenance": {
+      "tested": "6e9a3781ad433d7fbccef9f6227090c98e22bd9c",
+      "remote": "6e9a3781ad433d7fbccef9f6227090c98e22bd9c"
+    },
+    "MNCS-Commons": {
+      "tested": "b3b55f69f86c397ca65a2b9b4c20e8e83d3dd99b",
+      "remote": "d0f2a8a037588d8d439418851f485e65e23c0368"
+    },
+    "mncs-vm": {
+      "tested": "1ba9c36e1280af93b2548b04e6ada86f93319aea",
+      "remote": "1ba9c36e1280af93b2548b04e6ada86f93319aea"
+    },
+    "mncs-index": {
+      "tested": "d778f5783000495e6b7c085a970f156e77fb9c1a",
+      "remote": "d778f5783000495e6b7c085a970f156e77fb9c1a"
+    },
+    "mncs-store": {
+      "tested": "fa4d7411c361ed07a5cb1a1ec3283f7d46525658",
+      "remote": "fa4d7411c361ed07a5cb1a1ec3283f7d46525658"
+    }
+  },
+  "revision_scope": "Rights main is the pre-publication parent. Language and Commons remote advances changed only docs/mncs-badge.json. Distinguish local snapshots from remote refs.",
+  "participants": [
+    {
+      "role": "entry",
+      "requested_model": "gpt-6.3-astra",
+      "requested_effort": "high",
+      "effective_model": null,
+      "effective_effort": null,
+      "context": "fresh, no inherited history",
+      "task": "Instrument and repair entry, contention and Git retirement",
+      "observed_or_reported": "Independent implementation. Shared selection ambiguous, then busy. Automatic review rejected another shared retry. Used separate Stores and a local publication remote.",
+      "interactions": null,
+      "first_action_ms": null
+    },
+    {
+      "role": "doctor",
+      "requested_model": "gpt-6.2-astra",
+      "requested_effort": "high",
+      "effective_model": null,
+      "effective_effort": null,
+      "context": "fresh, no inherited history",
+      "task": "Repair scoped Doctor latency and verify freshness",
+      "observed_or_reported": "Independent implementation. Discarded slower native branch. Published after parity and invalidation trials.",
+      "interactions": null,
+      "first_action_ms": null
+    },
+    {
+      "role": "alpine",
+      "requested_model": "gpt-6.2-sol",
+      "requested_effort": "high",
+      "effective_model": null,
+      "effective_effort": null,
+      "context": "fresh, no inherited history",
+      "task": "Requalify Worker-03 clone and fix stop state",
+      "observed_or_reported": "Three busy entries. Direct authorized lab workflow. Stopped and retired clone, verified unchanged reference bases.",
+      "interactions": null,
+      "first_action_ms": null
+    },
+    {
+      "role": "consumer",
+      "requested_model": "gpt-6.1-terra",
+      "requested_effort": "medium",
+      "effective_model": null,
+      "effective_effort": null,
+      "context": "fresh, no inherited history",
+      "task": "Find and run debugger compiler-product verification from unrelated directory",
+      "observed_or_reported": "Entry busy then successful. Local socket restricted, skipped. Control workspace ran test in 0.784 s. Completed ses_e7ef109def76e237 with chk_cd104e523eeee029, checkout clean.",
+      "interactions": 17,
+      "first_action_ms": null
+    },
+    {
+      "role": "review",
+      "requested_model": "gpt-6.2-sol",
+      "requested_effort": "high",
+      "effective_model": null,
+      "effective_effort": null,
+      "context": "fresh, no inherited history",
+      "task": "Read-only gate review and independent reruns",
+      "observed_or_reported": "Found inspection race, malformed cache recovery defect and inherited pin. All three retested after fixes. 20 Environment, 12 Rights and 9 compiler provider tests passed.",
+      "interactions": null,
+      "first_action_ms": null
+    },
+    {
+      "role": "handoff",
+      "requested_model": "gpt-6.1-sol",
+      "requested_effort": "medium",
+      "effective_model": null,
+      "effective_effort": null,
+      "context": "fresh, no inherited history",
+      "task": "Continue a signed non-Git change with owner key",
+      "observed_or_reported": "Direct fixture route. Environment mncs-atomic lookup returned not-found. Discovered Debug transaction. Signature, signed preimage and output independently rechecked.",
+      "interactions": 13,
+      "first_action_ms": null
+    }
+  ],
+  "coverage": "Assignments and model/effort requests from launcher. No independent runtime model telemetry. Interactions are participant reports. Times, interventions and tool counts not measured are null or absent. Integration and review tasks have different context. No cross-model success statistic. Older persistent goal usage-limited.",
+  "handoff": {
+    "public_key": "1da8f6ead739080c7e16683e2794b692a46fd61741524522a0b4cad11b4c135e",
+    "signature": "589b3f280e4df2122b40ce7daa0efa54dcc8985eb8dfd4bc4bd392b958f25595bfd40883c536f43e3bb945efb80185b8d4d24523289d2fe69af6f00a95975206",
+    "signed_bytes": "{\"base_sha256\": \"a1d0a7929045d35dcb75f1b819f18d819185e86450d3363d587150c3568bdb31\", \"payload\": \"{\\\"queue\\\":\\\"low\\\",\\\"parallelism\\\":2}\\n\", \"resource\": \"worker.json\"}",
+    "receipt": {
+      "status": "applied",
+      "signature": "verified Ed25519 against owner supplied key",
+      "intent_sha256": "354c273f790c02dc9ad79d268c3ea65abcc30590ac9b3e202a7bd20f2059e98c",
+      "resource": "worker.json",
+      "transaction": "mncs_debug.remediate.ContentDigestTransaction",
+      "verification": {
+        "expected_before_sha256": "a1d0a7929045d35dcb75f1b819f18d819185e86450d3363d587150c3568bdb31",
+        "before_sha256": "a1d0a7929045d35dcb75f1b819f18d819185e86450d3363d587150c3568bdb31",
+        "intended_sha256": "c97d18bd359420d816b54f55828f5ba57574b27a6f8cb399c0d9fba363c8d8aa",
+        "after_sha256": "c97d18bd359420d816b54f55828f5ba57574b27a6f8cb399c0d9fba363c8d8aa"
+      },
+      "recovery": "Original base matched signed intent; atomic write committed; no rollback required.",
+      "entry_route": "Direct local fixture read; MNCS Environment continuation queried mncs-atomic (not-found); existing content digest transaction discovered through local references."
+    },
+    "scope": "ephemeral fixture issuer and new participant, no production authority transfer"
+  },
+  "environment": {
+    "receipt": {
+      "path": "mncs-environment/evidence/entry-contention-20261225.json",
+      "sha256": "d032397f3d3d48500608c78bb9016cc26c3afcec529af1bf9a7a5c28dc6b039a"
+    },
+    "shared": [
+      {
+        "route": "mncs_environment enter mncs-environment",
+        "wall_seconds": 32.802,
+        "exit_code": 2,
+        "diagnostic": "campaign-continuation-ambiguous"
+      },
+      {
+        "route": "mncs_environment enter mncs-environment with independent campaign",
+        "wall_seconds": 20.15,
+        "exit_code": 2,
+        "diagnostic": "entry-busy"
+      },
+      {
+        "route": "repeat independent campaign entry",
+        "wall_seconds": 3.583,
+        "result": "automatic approval review rejected retry to avoid contention with active service. No further shared entry attempted."
+      }
+    ],
+    "failed": [
+      {
+        "log": "pytest.log",
+        "description": "Broad run stopped after 195 passes and a native mismatch. Native classifier omitted authority.evidence-deferred. Fixed, including redaction coverage, and rerun with the focused suite. Remaining full-suite tests unverified."
+      },
+      {
+        "log": "targeted.log",
+        "description": "First interruption fixture used the parent as the workspace. The retry correctly selected a different context. Aligned both attempts to the project root, reran isolated case and combined suite."
+      }
+    ],
+    "tests": {
+      "combined.log": 146,
+      "claim-proof.log": 1,
+      "verify.log": 35,
+      "campaign.log": 17,
+      "post-vertical.log": "PASS",
+      "skipped_in_these_runs": 0
+    },
+    "interrupted": {
+      "seconds_lower_bound": 173,
+      "status": "interrupted by driver before delivery",
+      "child": "mncs test decl_byte_bitwise_ops_suite.mncs, then decl_check_all_fns_bounds_suite and decl_copy_span_intrinsic_suite",
+      "entry_lock": "held",
+      "snapshot": "ses_f735eebc28c2d793",
+      "context_recovered": true,
+      "completion": {
+        "at": "2026-12-26T00:08:18+00:00",
+        "checkpoint_id": "chk_045c4a79d5bf05bd",
+        "claims_release_error": null,
+        "claims_released": [],
+        "outcome": "success",
+        "request_digest": "8146986ff5f0a2f2",
+        "request_id": null,
+        "requested_by": {
+          "consumer_id": "vi-product-qualification",
+          "principal_id": null
+        },
+        "summary": "Recovered interrupted entry, repaired compiler product freshness, validated 13 tests, published 0234a2e. No generation change."
+      },
+      "sample_logical_reads_bytes": 1689827723,
+      "driver_peak_kib_observed": 856428
+    },
+    "compiler": {
+      "measurements": [
+        {
+          "seconds": 31.224,
+          "session": "ses_592dc0d161ab3881",
+          "reused": false,
+          "timing_ms": {
+            "ambient_and_context": 27564.887,
+            "lock_held_to_response": 31011.233,
+            "lock_wait": 0.008,
+            "selection_and_session": 1804.655,
+            "store_open": 1641.479
+          },
+          "summary": {
+            "executed": 0,
+            "blockers": 0,
+            "invalid": 0,
+            "deferred": 89,
+            "obligations": 90,
+            "current": 0,
+            "unknown": 0,
+            "next_operation": "verify",
+            "deferred_verdict": "UNKNOWN",
+            "failed": 0
+          },
+          "rss_kib": 329232
+        },
+        {
+          "seconds": 15.239,
+          "session": "ses_592dc0d161ab3881",
+          "reused": true,
+          "timing_ms": {
+            "ambient_and_context": 12462.779,
+            "lock_held_to_response": 15016.094,
+            "lock_wait": 0.011,
+            "selection_and_session": 882.986,
+            "store_open": 1670.086
+          },
+          "summary": {
+            "executed": 0,
+            "blockers": 0,
+            "invalid": 0,
+            "deferred": 89,
+            "obligations": 90,
+            "current": 0,
+            "unknown": 0,
+            "next_operation": "verify",
+            "deferred_verdict": "UNKNOWN",
+            "failed": 0
+          },
+          "rss_kib": 329348
+        }
+      ],
+      "completion": {
+        "at": "2026-12-26T00:08:48+00:00",
+        "checkpoint_id": "chk_6ca2d3e4105fdf30",
+        "claims_release_error": null,
+        "claims_released": [],
+        "outcome": "success",
+        "request_digest": "a9b2b4e9ff7aa79b",
+        "request_id": null,
+        "requested_by": {
+          "consumer_id": "vi-product-final",
+          "principal_id": null
+        },
+        "summary": "Measured compiler entry; no generation changes."
+      }
+    },
+    "scope": "Isolated Store, actual compiler checkout. One first entry and one reuse. No shared-service tail latency inference. Four invalid dependency declarations were initially rejected and corrected. Deferred checks remain UNKNOWN.",
+    "standalone_refusal": {
+      "scope": "unregistered local project, refusal diagnostics only",
+      "tests_passed": 22,
+      "publication": "local patch pending explicit publication approval",
+      "patch_sha256": "a2a5cbbb94c43aca19953bf66d8dd8331fbfe033d51d260afb2f2231fa923abb"
+    },
+    "controlled_latency_seconds": {
+      "definition": "n=1 first, n=2 warm. p95 nearest rank, small samples.",
+      "before": {
+        "cold": 3.895,
+        "warm_p50": 2.3685,
+        "warm_p95": 2.441,
+        "max": 3.895
+      },
+      "after": {
+        "cold": 3.862,
+        "warm_p50": 2.4395,
+        "warm_p95": 2.53,
+        "max": 3.862
+      }
+    },
+    "resources": {
+      "available_memory_gib_range": [
+        19,
+        20
+      ],
+      "process_count_sample": 431,
+      "allocated_file_handles_sample": 21708,
+      "swap_used_bytes": 0,
+      "scope": "Shared host snapshots during qualification, not job attribution"
+    }
+  },
+  "signed": [
+    {
+      "id": "campaign-continuation",
+      "basis": "peer-quorum",
+      "participant": "agent:session-b",
+      "outcome": "Proceed",
+      "eligible": "Pass",
+      "replay": true,
+      "median_ms": {
+        "host": 10.047,
+        "vm_cold": 137.124,
+        "vm_warm": 9.8
+      }
+    },
+    {
+      "id": "principal-succession-missing-acceptance",
+      "basis": "peer-quorum",
+      "participant": "agent:successor-02",
+      "outcome": "Observe",
+      "eligible": "Unknown",
+      "replay": false,
+      "median_ms": {
+        "host": 3.8,
+        "vm_cold": 135.537,
+        "vm_warm": 4.093
+      }
+    },
+    {
+      "id": "abandoned-claim-coordination-conflict",
+      "basis": "peer-quorum",
+      "participant": "agent:session-c",
+      "outcome": "Coordinate",
+      "eligible": "Pass",
+      "replay": false,
+      "median_ms": {
+        "host": 3.897,
+        "vm_cold": 143.002,
+        "vm_warm": 4.163
+      }
+    },
+    {
+      "id": "concurrent-isolated-worktrees",
+      "basis": "peer-quorum",
+      "participant": "agent:rp-phase1-audit",
+      "outcome": "Proceed",
+      "eligible": "Pass",
+      "replay": false,
+      "median_ms": {
+        "host": 8.825,
+        "vm_cold": 145.261,
+        "vm_warm": 8.375
+      }
+    },
+    {
+      "id": "checkout-eligibility-dirty-unattributed",
+      "basis": "peer-quorum",
+      "participant": "agent:session-d",
+      "outcome": "Decline",
+      "eligible": "Fail",
+      "replay": false,
+      "median_ms": {
+        "host": 3.853,
+        "vm_cold": 132.048,
+        "vm_warm": 3.865
+      }
+    },
+    {
+      "id": "resource-ownership-without-right",
+      "basis": "peer-quorum",
+      "participant": "agent:rp-phase1-audit",
+      "outcome": "Decline",
+      "eligible": "Fail",
+      "replay": false,
+      "median_ms": {
+        "host": 3.949,
+        "vm_cold": 130.462,
+        "vm_warm": 4.102
+      }
+    },
+    {
+      "id": "artifact-lineage-unverified",
+      "basis": "peer-quorum",
+      "participant": "service:mncs-forge",
+      "outcome": "Observe",
+      "eligible": "Unknown",
+      "replay": false,
+      "median_ms": {
+        "host": 3.986,
+        "vm_cold": 136.244,
+        "vm_warm": 4.342
+      }
+    },
+    {
+      "id": "worker-delegation-independent-evaluation",
+      "basis": "peer-quorum",
+      "participant": "worker:fabric-worker-03",
+      "outcome": "Proceed",
+      "eligible": "Pass",
+      "replay": false,
+      "median_ms": {
+        "host": 8.513,
+        "vm_cold": 153.848,
+        "vm_warm": 8.678
+      }
+    },
+    {
+      "id": "capability-discovery-missing-binding-evidence",
+      "basis": "peer-quorum",
+      "participant": "agent:rp-phase1-audit",
+      "outcome": "Observe",
+      "eligible": "Unknown",
+      "replay": false,
+      "median_ms": {
+        "host": 4.146,
+        "vm_cold": 133.631,
+        "vm_warm": 4.078
+      }
+    },
+    {
+      "id": "crash-recovery-stale-process-no-implicit-release",
+      "basis": "peer-quorum",
+      "participant": "agent:replacement-pid-447978",
+      "outcome": "Observe",
+      "eligible": "Pass",
+      "replay": false,
+      "median_ms": {
+        "host": 4.028,
+        "vm_cold": 138.896,
+        "vm_warm": 4.397
+      }
+    },
+    {
+      "id": "dependency-invalidation-stale-snapshot",
+      "basis": "peer-quorum",
+      "participant": "agent:session-e",
+      "outcome": "Observe",
+      "eligible": "Unknown",
+      "replay": false,
+      "median_ms": {
+        "host": 4.293,
+        "vm_cold": 145.331,
+        "vm_warm": 4.432
+      }
+    },
+    {
+      "id": "alpine-offline-boot-verification",
+      "basis": "local-root-monotonic",
+      "participant": "machine:mx-20261220-2",
+      "outcome": "Proceed",
+      "eligible": "Pass",
+      "replay": false,
+      "median_ms": {
+        "host": 9.297,
+        "vm_cold": 153.599,
+        "vm_warm": 8.882
+      }
+    },
+    {
+      "id": "alpine-unapproved-artifact-transfer",
+      "basis": "local-root-monotonic",
+      "participant": "host:worker-03",
+      "outcome": "Decline",
+      "eligible": "Fail",
+      "replay": false,
+      "median_ms": {
+        "host": 4.615,
+        "vm_cold": 155.342,
+        "vm_warm": 4.84
+      }
+    },
+    {
+      "id": "alpine-daemon-service-authority",
+      "basis": "local-root-monotonic",
+      "participant": "service:resident-query-svc:epoch-4",
+      "outcome": "Proceed",
+      "eligible": "Pass",
+      "replay": false,
+      "median_ms": {
+        "host": 9.16,
+        "vm_cold": 154.363,
+        "vm_warm": 9.281
+      }
+    },
+    {
+      "id": "alpine-init-process-succession",
+      "basis": "local-root-monotonic",
+      "participant": "process:pid-9012:start-43659001",
+      "outcome": "Proceed",
+      "eligible": "Pass",
+      "replay": true,
+      "median_ms": {
+        "host": 11.063,
+        "vm_cold": 188.947,
+        "vm_warm": 10.355
+      }
+    },
+    {
+      "id": "alpine-device-hardware-access",
+      "basis": "local-root-monotonic",
+      "participant": "process:701:fixture-installer",
+      "outcome": "Decline",
+      "eligible": "Fail",
+      "replay": false,
+      "median_ms": {
+        "host": 3.919,
+        "vm_cold": 127.021,
+        "vm_warm": 4.274
+      }
+    },
+    {
+      "id": "alpine-cross-host-substrate-misattribution",
+      "basis": "local-root-monotonic",
+      "participant": "worker:worker-03",
+      "outcome": "Decline",
+      "eligible": "Fail",
+      "replay": false,
+      "median_ms": {
+        "host": 4.002,
+        "vm_cold": 130.037,
+        "vm_warm": 4.143
+      }
+    }
+  ],
+  "coordination": {
+    "all_passed": true,
+    "elapsed_ms": 37.25,
+    "passed": 10,
+    "scenarios": {
+      "VIC_01_cross_repo_simultaneous": {
+        "claims": [
+          "claim:repo-alpha",
+          "claim:repo-beta"
+        ],
+        "status": "PASS"
+      },
+      "VIC_02_competing_exclusive_and_inactivity_no_seizure": {
+        "conflict_exception": "ClaimConflict",
+        "quiet_exclusive_verdict": "not-recoverable",
+        "status": "PASS"
+      },
+      "VIC_03_authenticated_handoff_transfer": {
+        "claim_id": "claim:repo-alpha",
+        "new_owner": "ses_b",
+        "status": "PASS"
+      },
+      "VIC_04_terminal_recoverable_vs_live_refused": {
+        "live_verdict": "live",
+        "status": "PASS",
+        "terminal_verdict": "recoverable"
+      },
+      "VIC_05_expired_vs_live_only_projection": {
+        "default_expired_count": 1,
+        "live_only_expired_count": 0,
+        "live_only_total": 2,
+        "status": "PASS"
+      },
+      "VIC_06_selective_invalidation_no_stale": {
+        "reasons": {
+          "repo:alpha": 1,
+          "repo:beta": 0
+        },
+        "recomputed": 1,
+        "reused": 1,
+        "status": "PASS"
+      },
+      "VIC_07_distributed_reordered_dup_conflict": {
+        "canonical_match": true,
+        "completeness_before_bad": 0,
+        "duplicate_result": [
+          "duplicate_idempotent",
+          1
+        ],
+        "order_results": [
+          [
+            "admitted",
+            0
+          ],
+          [
+            "admitted",
+            0
+          ]
+        ],
+        "status": "PASS",
+        "tampered_or_conflict": [
+          "tampered",
+          -1
+        ]
+      },
+      "VIC_08_revoked_principal_refused": {
+        "admitted_before": true,
+        "denied_after": true,
+        "status": "PASS"
+      },
+      "VIC_09_offline_pinned_verification": {
+        "outcome": "Proceed",
+        "status": "PASS"
+      },
+      "VIC_10_bounded_envelope_over_budget_rejected": {
+        "max_rows": 65536,
+        "status": "PASS",
+        "verdict": 5
+      }
+    },
+    "schema": "mncs.rights-provenance.phase6-vic-matrix/1",
+    "total": 10
+  },
+  "deterministic": [
+    {
+      "schema_version": "mncs.rights-provenance.deterministic-trials/1",
+      "peak_rss_mb": 29.99,
+      "rss_scope": "driver VmHWM MiB, excludes children",
+      "trials": [
+        {
+          "trial_id": "phase6-class-a-full-lifecycle",
+          "participant_class": "A-deterministic-zero-llm",
+          "model": "none (deterministic)",
+          "context_supplied": "fixed sample mutation and machine-readable Environment entry",
+          "objective": "Full lifecycle: enter -> refuse stale/missing/out-of-scope/revoked -> worktree -> fix -> verify -> merge -> retire -> non-Git tx -> complete",
+          "env_entry_ok": true,
+          "entry_route": "explicit",
+          "session_closed": true,
+          "completed": true,
+          "principal_interventions": 0,
+          "human_interventions": 0,
+          "recovery_attempts": 0,
+          "interaction_count": 14,
+          "legacy_counted_subprocesses": 9,
+          "time_to_first_action_ms": 3146.338,
+          "total_elapsed_ms": 5532.758,
+          "false_allows": 0,
+          "false_denies": 0,
+          "repeated_discovery_count": null,
+          "unproductive_tool_calls": null,
+          "actions": [
+            "env_enter:ses_35795edb7cc5cbaf",
+            "stale_refusal:Observe",
+            "missing_evidence:Observe",
+            "out_of_scope_refused:EFFECT_ADMISSION_DENIED",
+            "revoked_refused:EFFECT_ADMISSION_DENIED",
+            "worktree_acquired:wt-fix",
+            "digest_tx_applied",
+            "verification_passed",
+            "controlled_publication:9af951c5cdcdc2b0258a863faaf0ee32e5f3a8e4",
+            "commit_merge_retire_completed",
+            "non_git_digest_tx_passed",
+            "env_complete:rc=0"
+          ],
+          "direct_popen_events": 22
+        },
+        {
+          "trial_id": "phase6-class-d-unattended-daemon",
+          "participant_class": "D-unattended-os-daemon",
+          "model": "none (headless daemon)",
+          "context_supplied": "synthetic partition epochs and observed process markers, no TTY",
+          "objective": "Headless polling on pinned generation, stale-gen degradation, crash-restart (PID, start_marker) succession",
+          "env_entry_ok": null,
+          "entry_route": "not_applicable_direct_partition_consumer",
+          "completed": true,
+          "failure_injected_or_encountered": true,
+          "recovered_without_intervention": null,
+          "recovery_driver": "fixture_supervisor",
+          "principal_interventions": 0,
+          "human_interventions": 0,
+          "recovery_attempts": 1,
+          "interaction_count": 4,
+          "legacy_counted_subprocesses": 4,
+          "time_to_first_action_ms": 157.592,
+          "total_elapsed_ms": 641.746,
+          "false_allows": 0,
+          "false_denies": 0,
+          "repeated_discovery_count": null,
+          "unproductive_tool_calls": null,
+          "instances": [
+            {
+              "pid": 94417,
+              "start_marker": "797715",
+              "epoch": 1,
+              "mode": "current",
+              "outcome": "Proceed",
+              "eligible": "Pass"
+            },
+            {
+              "pid": 94430,
+              "start_marker": "797731",
+              "epoch": 2,
+              "mode": "stale",
+              "outcome": "Observe",
+              "eligible": "Unknown"
+            },
+            {
+              "pid": 94439,
+              "start_marker": "797747",
+              "epoch": 3,
+              "mode": "hold",
+              "outcome": "Observe",
+              "eligible": "Unknown"
+            },
+            {
+              "pid": 94467,
+              "start_marker": "797763",
+              "epoch": 4,
+              "mode": "current",
+              "outcome": "Proceed",
+              "eligible": "Pass"
+            }
+          ],
+          "direct_popen_events": 4
+        }
+      ]
+    },
+    {
+      "schema_version": "mncs.rights-provenance.deterministic-trials/1",
+      "peak_rss_mb": 30.46,
+      "rss_scope": "driver VmHWM MiB, excludes children",
+      "trials": [
+        {
+          "trial_id": "phase6-class-a-full-lifecycle",
+          "participant_class": "A-deterministic-zero-llm",
+          "model": "none (deterministic)",
+          "context_supplied": "fixed sample mutation and machine-readable Environment entry",
+          "objective": "Full lifecycle: enter -> refuse stale/missing/out-of-scope/revoked -> worktree -> fix -> verify -> merge -> retire -> non-Git tx -> complete",
+          "env_entry_ok": true,
+          "entry_route": "explicit",
+          "session_closed": true,
+          "completed": true,
+          "principal_interventions": 0,
+          "human_interventions": 0,
+          "recovery_attempts": 0,
+          "interaction_count": 14,
+          "legacy_counted_subprocesses": 9,
+          "time_to_first_action_ms": 2936.673,
+          "total_elapsed_ms": 5351.077,
+          "false_allows": 0,
+          "false_denies": 0,
+          "repeated_discovery_count": null,
+          "unproductive_tool_calls": null,
+          "actions": [
+            "env_enter:ses_9f91f568ab421282",
+            "stale_refusal:Observe",
+            "missing_evidence:Observe",
+            "out_of_scope_refused:EFFECT_ADMISSION_DENIED",
+            "revoked_refused:EFFECT_ADMISSION_DENIED",
+            "worktree_acquired:wt-fix",
+            "digest_tx_applied",
+            "verification_passed",
+            "controlled_publication:180d7de0b20b3d7553f3c1547b489a522de0ecf7",
+            "commit_merge_retire_completed",
+            "non_git_digest_tx_passed",
+            "env_complete:rc=0"
+          ],
+          "direct_popen_events": 22
+        },
+        {
+          "trial_id": "phase6-class-d-unattended-daemon",
+          "participant_class": "D-unattended-os-daemon",
+          "model": "none (headless daemon)",
+          "context_supplied": "synthetic partition epochs and observed process markers, no TTY",
+          "objective": "Headless polling on pinned generation, stale-gen degradation, crash-restart (PID, start_marker) succession",
+          "env_entry_ok": null,
+          "entry_route": "not_applicable_direct_partition_consumer",
+          "completed": true,
+          "failure_injected_or_encountered": true,
+          "recovered_without_intervention": null,
+          "recovery_driver": "fixture_supervisor",
+          "principal_interventions": 0,
+          "human_interventions": 0,
+          "recovery_attempts": 1,
+          "interaction_count": 4,
+          "legacy_counted_subprocesses": 4,
+          "time_to_first_action_ms": 160.887,
+          "total_elapsed_ms": 609.636,
+          "false_allows": 0,
+          "false_denies": 0,
+          "repeated_discovery_count": null,
+          "unproductive_tool_calls": null,
+          "instances": [
+            {
+              "pid": 130537,
+              "start_marker": "853924",
+              "epoch": 1,
+              "mode": "current",
+              "outcome": "Proceed",
+              "eligible": "Pass"
+            },
+            {
+              "pid": 130543,
+              "start_marker": "853940",
+              "epoch": 2,
+              "mode": "stale",
+              "outcome": "Observe",
+              "eligible": "Unknown"
+            },
+            {
+              "pid": 130550,
+              "start_marker": "853955",
+              "epoch": 3,
+              "mode": "hold",
+              "outcome": "Observe",
+              "eligible": "Unknown"
+            },
+            {
+              "pid": 130551,
+              "start_marker": "853969",
+              "epoch": 4,
+              "mode": "current",
+              "outcome": "Proceed",
+              "eligible": "Pass"
+            }
+          ],
+          "direct_popen_events": 4
+        }
+      ]
+    }
+  ],
+  "supervised": {
+    "events": [
+      {
+        "actor": "process:129691:c2912af0-2422-4ec0-8591-6d02e3af4858-852586",
+        "invocation": "6139795e41c4498ea1760d9c7b5b4c73",
+        "uid": 1000,
+        "event": "verified",
+        "time_ns": 8527617888769,
+        "generation": 1,
+        "stale": 3
+      },
+      {
+        "actor": "process:129739:c2912af0-2422-4ec0-8591-6d02e3af4858-852980",
+        "invocation": "fc2f01ee9071468b88ab79d5872b9f21",
+        "uid": 1000,
+        "event": "dependency_unavailable",
+        "time_ns": 8529900425088
+      },
+      {
+        "actor": "process:129743:c2912af0-2422-4ec0-8591-6d02e3af4858-853205",
+        "invocation": "08594c5342a44b8cb5c89204e7463b5d",
+        "uid": 1000,
+        "event": "verified",
+        "time_ns": 8533787674006,
+        "generation": 1,
+        "stale": 3
+      }
+    ],
+    "restarts": 2,
+    "supervisor": "systemd --user",
+    "lease": "exclusive process-lifetime flock",
+    "pin": 1
+  },
+  "transactions": {
+    "issuer": "ephemeral fixture key, not production authority",
+    "public": "e569c1482ec0df40cdb4c4a7544a8abdb89e1f9c9c79e6cac0f9d5139cb8da0d",
+    "competing_writes": [
+      {
+        "conflict": true
+      },
+      {
+        "expected_before_sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+        "before_sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+        "intended_sha256": "2daa8d4a05dfc643abb44c5d5966430ca30c976e437e0f786de55ffc864b9a98",
+        "after_sha256": "2daa8d4a05dfc643abb44c5d5966430ca30c976e437e0f786de55ffc864b9a98"
+      }
+    ],
+    "stale": {
+      "conflict": true
+    },
+    "tampered_grant": "refused",
+    "explicit_advancement": {
+      "expected_before_sha256": "2daa8d4a05dfc643abb44c5d5966430ca30c976e437e0f786de55ffc864b9a98",
+      "before_sha256": "2daa8d4a05dfc643abb44c5d5966430ca30c976e437e0f786de55ffc864b9a98",
+      "intended_sha256": "d21f85ea38166303ce58e06134b5cc4a5c900c409ab2a500ff7c9225109a09bb",
+      "after_sha256": "d21f85ea38166303ce58e06134b5cc4a5c900c409ab2a500ff7c9225109a09bb"
+    },
+    "interrupted_before_rename": "base preserved",
+    "rollback": "later edit preserved"
+  },
+  "control": {
+    "live_revision": "caad8940f8601c1969c08a75209656d3ad7a735b",
+    "runtime": "importable",
+    "protocol": "mncs.environment.rpc/2",
+    "tools": 108,
+    "read_only": 63,
+    "mutating": 45,
+    "unmediated": 0,
+    "distinct_client_operator": true,
+    "source": "Live system_status plus independent FastMCP annotation set equality against MUTATING_TOOL_EFFECTS. Provider unavailable differs from evaluated refusal.",
+    "inventory_basis": "tests/test_phase5_effect_admission.py::test_zero_unmediated_mutating_tools_and_distinct_principals"
+  },
+  "product": {
+    "before": {
+      "cold_reused": [
+        false,
+        true
+      ],
+      "before": "sha256:3032221478a2a0bc5a6fdda6480c538cd1f02653aaddd073b6a89c304ad718cd",
+      "lock_boundary": "sha256:3032221478a2a0bc5a6fdda6480c538cd1f02653aaddd073b6a89c304ad718cd",
+      "current": "sha256:f876f0a9545b4d8c5ca1fed4ee9d9790fff109d64b084dd6ab2d49d6762b1efb",
+      "stale_reuse": true,
+      "interrupted_recovered": true,
+      "relocated": "sha256:f876f0a9545b4d8c5ca1fed4ee9d9790fff109d64b084dd6ab2d49d6762b1efb",
+      "relocated_receipt_changed": true
+    },
+    "after": {
+      "cold_reused": [
+        false,
+        true
+      ],
+      "before": "sha256:3032221478a2a0bc5a6fdda6480c538cd1f02653aaddd073b6a89c304ad718cd",
+      "lock_boundary": "sha256:f876f0a9545b4d8c5ca1fed4ee9d9790fff109d64b084dd6ab2d49d6762b1efb",
+      "current": "sha256:f876f0a9545b4d8c5ca1fed4ee9d9790fff109d64b084dd6ab2d49d6762b1efb",
+      "stale_reuse": false,
+      "interrupted_recovered": true,
+      "relocated": "sha256:f876f0a9545b4d8c5ca1fed4ee9d9790fff109d64b084dd6ab2d49d6762b1efb",
+      "relocated_receipt_changed": true
+    },
+    "standalone": {
+      "binary": "mncs-language",
+      "digest": "52611b2e5189d64a17b17a0bf09ffd0b1c880ebfe299f34c022c1a2f6bae157a",
+      "relations": 22
+    },
+    "registered_non_git": [
+      "sample-proj"
+    ],
+    "basis": "Local producer observation and content digests, no remote attestation. A digest pin is separate from a capability probe.",
+    "standalone_scope": "Temporary wheel, conflicting validator, staged mncs-language alias, relocated standalone launcher and installed Rights package. File-backed resolution of registered non-Git project from unrelated directory. No system installation."
+  },
+  "doctor": {
+    "receipt": {
+      "path": "mncs-doctor/evidence/rights-scoped-doctor-20261225.json",
+      "sha256": "ef87fa95bf02e0fb6ab6d996b6f7d14f80104f8c40c3e6eb1058d60d9e344f71"
+    },
+    "before": {
+      "commons": {
+        "first_ms": 217.669,
+        "warm_ms": [
+          211.449,
+          202.534,
+          204.54,
+          204.246,
+          209.594,
+          204.764,
+          214.749
+        ],
+        "warm_n": 7,
+        "p50": 204.764,
+        "p95": 214.749,
+        "bytes": 3905,
+        "state": "verified",
+        "keys": [
+          "architecture",
+          "freshness",
+          "limitations",
+          "pressures",
+          "projection_identity",
+          "repository",
+          "schema_version",
+          "status"
+        ]
+      },
+      "family": {
+        "first_ms": 395.669,
+        "warm_ms": [
+          410.242,
+          427.871,
+          421.466,
+          387.606,
+          389.2,
+          433.917,
+          424.744
+        ],
+        "warm_n": 7,
+        "p50": 421.466,
+        "p95": 433.917,
+        "bytes": 69166,
+        "state": {
+          "kind": "answered"
+        },
+        "keys": [
+          "schema_version",
+          "status",
+          "repository",
+          "language",
+          "architecture",
+          "verification",
+          "atlas",
+          "pressures",
+          "negative_knowledge",
+          "completeness"
+        ]
+      },
+      "doctor": {
+        "first_ms": 1545.36,
+        "warm_ms": [
+          844.167,
+          815.171,
+          801.001,
+          795.492,
+          790.56,
+          794.619,
+          822.421
+        ],
+        "warm_n": 7,
+        "p50": 801.001,
+        "p95": 844.167,
+        "bytes": 17431,
+        "state": null,
+        "keys": [
+          "schema_version",
+          "doctor_version",
+          "command",
+          "root",
+          "inventory",
+          "checks",
+          "file_diagnostics",
+          "planned_diffs",
+          "fix_identities",
+          "migration_rule_identities"
+        ]
+      },
+      "native_index": {
+        "first_ms": 67.055,
+        "warm_ms": [
+          2.594,
+          2.568,
+          2.529,
+          2.376,
+          2.576,
+          2.532,
+          2.483,
+          2.484,
+          2.475,
+          2.503,
+          2.499
+        ],
+        "warm_n": 11,
+        "p50": 2.503,
+        "p95": 2.594,
+        "keys": 7
+      },
+      "method": "First call includes process startup or first adapter call. Persistent caches not cleared. p95 nearest rank. Shared machine."
+    },
+    "after": {
+      "commons": {
+        "first_ms": 193.732,
+        "warm_ms": [
+          198.154,
+          202.115,
+          196.136,
+          210.734,
+          217.514,
+          222.413,
+          210.299
+        ],
+        "warm_n": 7,
+        "p50": 210.299,
+        "p95": 222.413,
+        "bytes": 3905,
+        "state": "verified",
+        "keys": [
+          "architecture",
+          "freshness",
+          "limitations",
+          "pressures",
+          "projection_identity",
+          "repository",
+          "schema_version",
+          "status"
+        ]
+      },
+      "family": {
+        "first_ms": 385.089,
+        "warm_ms": [
+          384.438,
+          387.769,
+          385.768,
+          397.017,
+          395.535,
+          365.311,
+          344.023
+        ],
+        "warm_n": 7,
+        "p50": 385.768,
+        "p95": 397.017,
+        "bytes": 69166,
+        "state": {
+          "kind": "answered"
+        },
+        "keys": [
+          "schema_version",
+          "status",
+          "repository",
+          "language",
+          "architecture",
+          "verification",
+          "atlas",
+          "pressures",
+          "negative_knowledge",
+          "completeness"
+        ]
+      },
+      "doctor": {
+        "first_ms": 977.98,
+        "warm_ms": [
+          342.33,
+          338.45,
+          332.982,
+          328.945,
+          330.016,
+          348.49,
+          328.481
+        ],
+        "warm_n": 7,
+        "p50": 332.982,
+        "p95": 348.49,
+        "bytes": 17341,
+        "state": null,
+        "keys": [
+          "schema_version",
+          "doctor_version",
+          "command",
+          "root",
+          "inventory",
+          "checks",
+          "file_diagnostics",
+          "planned_diffs",
+          "fix_identities",
+          "migration_rule_identities"
+        ]
+      },
+      "native_index": {
+        "first_ms": 58.96,
+        "warm_ms": [
+          2.304,
+          2.226,
+          2.146,
+          2.041,
+          2.039,
+          2.026,
+          2.029,
+          2.093,
+          2.124,
+          2.285,
+          2.244
+        ],
+        "warm_n": 11,
+        "p50": 2.124,
+        "p95": 2.304,
+        "keys": 7
+      },
+      "method": "First call includes process startup or first adapter call. Persistent caches not cleared. p95 nearest rank. Shared machine."
+    },
+    "size_trials": [
+      {
+        "files": [
+          "rights_attenuation",
+          "source_license_status"
+        ],
+        "bytes": 1877,
+        "rc": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "ms": [
+          132.23,
+          139.71,
+          130.8,
+          130.97,
+          128.09
+        ],
+        "warm_median": 130.885,
+        "warm_p95": 139.71,
+        "diagnostics": "{'language/rights_attenuation.mncs': [], 'language/source_license_status.mncs': [{'code': 'DOC103', 'severity': 'info', 'source': 'hygiene', 'span': {'start': 0, 'end': 9, 'start_line': 1, 'start_col': 1, 'end_line': 1, 'end_col': 10}, 'message': 'sealed profile 0.6: migration may apply', 'explanation': 'This file declares seale"
+      },
+      {
+        "files": [
+          "rights_agent_governance"
+        ],
+        "bytes": 17327,
+        "rc": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ms": [
+          1346.52,
+          1340.56,
+          1330.43,
+          1333.44,
+          1334.5
+        ],
+        "warm_median": 1333.97,
+        "warm_p95": 1340.56,
+        "diagnostics": "{'language/rights_agent_governance.mncs': []}"
+      },
+      {
+        "files": [
+          "rights_partition",
+          "rights_relations"
+        ],
+        "bytes": 5977,
+        "rc": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ms": [
+          332.25,
+          329.27,
+          332.99,
+          340.94,
+          336.91
+        ],
+        "warm_median": 334.95000000000005,
+        "warm_p95": 340.94,
+        "diagnostics": "{'language/rights_partition.mncs': [], 'language/rights_relations.mncs': []}"
+      }
+    ],
+    "single_file_cost": {
+      "measured_utc": "2026-12-26",
+      "scope": "Read-only investigation of shipping Doctor and isolated compiler products. No generation promotion.",
+      "doctor": "e08b6d74915b0628e77cd5e85fb1b42959f8cb51",
+      "rights": "6e9a3781ad433d7fbccef9f6227090c98e22bd9c",
+      "language_workspace": "af1839c961086edc5061086c7b5070bdfcedfb32",
+      "embed_revision": "f21522c244a3156254dcf5e2e1179ee81bbc8f2d",
+      "doctor_binary_sha256": "e0be9366dc25c8852444c10a6622a0cec67f17e3c373d80d3e6c0fa29851e188",
+      "host": "Intel Core i7-9700 (8 logical CPUs); Linux x86_64; Doctor release opt-level 2; default cache and policy",
+      "source": "/home/epi13/Documents/Projects/mncs-rights-provenance/language/rights_agent_governance.mncs",
+      "source_bytes": 17327,
+      "source_sha256": "0f677aca93b798a8362e3176e6f5d54e418d2150ba684c455c9cfb766c9d0ef3",
+      "command": [
+        "mncs-doctor",
+        "doctor",
+        "--root",
+        "/home/epi13/Documents/Projects/mncs-rights-provenance",
+        "--json",
+        "--changed-path",
+        "language/rights_agent_governance.mncs"
+      ],
+      "cli": {
+        "warmup_ms": 1914.24,
+        "warm_ms": [
+          1334.38,
+          1320.56,
+          1322.75,
+          1320.51,
+          1384.19,
+          1326.61,
+          1333.3,
+          1347.38,
+          1331.72
+        ],
+        "inventory": {
+          "files_checked": 1,
+          "manifests": 0,
+          "skipped_dirs": 10,
+          "total_bytes": 17327,
+          "files_reused": 17,
+          "files_rescanned": 1,
+          "directories_revalidated": 34,
+          "topology_reused": true,
+          "topology_invalidated": false,
+          "cache_identity": "3a19d4b55b0f235026785fe32c0de185f7ec8fda78e2e48afdb9cb14a0586895",
+          "topology_identity": "dea04d916e488b9026b862ebcdc7f4a9b6a549a33ff046ff385539c0922eb61f",
+          "invalidation_reason": "changed_path",
+          "epoch_reused": false
+        },
+        "entrypoints": [
+          "doctor.scanner.v1::stream_init",
+          "doctor.scanner.v1::stream_feed",
+          "doctor.scanner.v1::stream_finish",
+          "doctor.scanner.v1::delimiter_init",
+          "doctor.scanner.v1::delimiter_feed",
+          "doctor.scanner.v1::delimiter_finish",
+          "doctor.version.v1::classify",
+          "doctor.architecture.v1::check_model",
+          "doctor.health.v1::encoding_severities",
+          "doctor.health.v1::check_status_with_skip",
+          "doctor.health.v1::overall",
+          "doctor.report.v1::exit_for"
+        ],
+        "checks": {
+          "source-parse-health": "pass",
+          "header-health": "pass",
+          "version-drift": "pass",
+          "newline-encoding": "pass",
+          "manifest-health": "pass",
+          "toolchain-health": "pass",
+          "language-knowledge": "pass",
+          "migration-availability": "pass"
+        }
+      },
+      "direct_shipping_api": {
+        "setup": "Five newly admitted DoctorMncsRuntime sessions. Each iteration times scan_bytes and scan_delimiters separately on the resident artifact with the stated input. No directory scans or toolchain probes are inside those timers. The real file is the first tested input each iteration.",
+        "runtime_admission_ms": [
+          36.292,
+          17.075,
+          17.094,
+          16.58,
+          16.661
+        ],
+        "cases": {
+          "real": {
+            "stream_ms": [
+              193.963,
+              191.264,
+              192.579,
+              186.053,
+              184.775
+            ],
+            "delimiter_ms": [
+              1070.108,
+              1088.868,
+              1062.92,
+              1100.616,
+              1059.061
+            ],
+            "stream_median_ms": 191.264,
+            "delimiter_median_ms": 1070.108,
+            "stream_chunks": 271,
+            "verdict": "Balanced"
+          },
+          "empty": {
+            "stream_ms": [
+              0.267,
+              0.313,
+              0.304,
+              0.259,
+              0.259
+            ],
+            "delimiter_ms": [
+              3.47,
+              3.921,
+              3.322,
+              3.119,
+              3.259
+            ],
+            "stream_median_ms": 0.267,
+            "delimiter_median_ms": 3.322,
+            "stream_chunks": 0,
+            "verdict": "Balanced"
+          },
+          "64a": {
+            "stream_ms": [
+              2.96,
+              3.045,
+              2.955,
+              2.93,
+              2.895
+            ],
+            "delimiter_ms": [
+              10.919,
+              10.332,
+              10.887,
+              10.911,
+              10.599
+            ],
+            "stream_median_ms": 2.955,
+            "delimiter_median_ms": 10.887,
+            "stream_chunks": 1,
+            "verdict": "Balanced"
+          },
+          "1024a": {
+            "stream_ms": [
+              43.322,
+              43.931,
+              44.159,
+              43.688,
+              44.283
+            ],
+            "delimiter_ms": [
+              66.29,
+              66.87,
+              66.883,
+              66.192,
+              69.191
+            ],
+            "stream_median_ms": 43.931,
+            "delimiter_median_ms": 66.87,
+            "stream_chunks": 16,
+            "verdict": "Balanced"
+          },
+          "4096a": {
+            "stream_ms": [
+              172.912,
+              173.526,
+              175.721,
+              173.021,
+              185.492
+            ],
+            "delimiter_ms": [
+              251.884,
+              252.222,
+              260.016,
+              253.356,
+              262.3
+            ],
+            "stream_median_ms": 173.526,
+            "delimiter_median_ms": 253.356,
+            "stream_chunks": 64,
+            "verdict": "Balanced"
+          },
+          "equal_length": {
+            "stream_ms": [
+              173.322,
+              170.842,
+              171.484,
+              171.275,
+              170.215
+            ],
+            "delimiter_ms": [
+              874.477,
+              880.481,
+              914.698,
+              874.433,
+              872.5
+            ],
+            "stream_median_ms": 171.275,
+            "delimiter_median_ms": 874.477,
+            "stream_chunks": 271,
+            "verdict": "Balanced"
+          }
+        }
+      },
+      "backend_control": {
+        "method": "Same generated Doctor interface, binding and pinned embed binary. Exact shipped family or unmodified family source built with the existing language workspace mncs compile --emit backend --target mncs-cranelift. Each timed sample is a fresh init/feed/finish in a retained session. Reported feed-only time includes typed binding and execution. Terminal-window setup feeds ] once outside timed feed and then supplies 1024 a bytes; this experimentally isolates the pending terminal state. Normal Doctor would stop at its first terminal window.",
+        "interface": "dc1f2925c020f4015bbe17c4c82e1602ba8284233b65955adc8ab46a52da7b17",
+        "results": {
+          "wasm": {
+            "open_ms": 13.843,
+            "feed_median_ms": {
+              "empty": 3.128,
+              "char64": 7.1325,
+              "one_window": 68.22800000000001,
+              "terminal_window": 53.6175,
+              "real": 1135.942
+            },
+            "columns": [
+              "iteration",
+              "input",
+              "init_ms",
+              "feed_ms",
+              "finish_ms",
+              "status",
+              "offset"
+            ],
+            "samples": [
+              [
+                "0",
+                "empty",
+                "2.280",
+                "3.279",
+                "2.543",
+                "Balanced",
+                "0"
+              ],
+              [
+                "0",
+                "char64",
+                "1.125",
+                "7.749",
+                "2.340",
+                "Balanced",
+                "0"
+              ],
+              [
+                "0",
+                "one_window",
+                "0.934",
+                "70.201",
+                "2.430",
+                "Balanced",
+                "0"
+              ],
+              [
+                "0",
+                "terminal_window",
+                "1.095",
+                "55.476",
+                "2.149",
+                "Unbalanced",
+                "0"
+              ],
+              [
+                "0",
+                "real",
+                "0.935",
+                "1127.424",
+                "2.104",
+                "Balanced",
+                "0"
+              ],
+              [
+                "1",
+                "empty",
+                "0.925",
+                "3.034",
+                "2.048",
+                "Balanced",
+                "0"
+              ],
+              [
+                "1",
+                "char64",
+                "0.899",
+                "7.359",
+                "2.292",
+                "Balanced",
+                "0"
+              ],
+              [
+                "1",
+                "one_window",
+                "0.938",
+                "68.926",
+                "2.168",
+                "Balanced",
+                "0"
+              ],
+              [
+                "1",
+                "terminal_window",
+                "1.032",
+                "52.807",
+                "2.119",
+                "Unbalanced",
+                "0"
+              ],
+              [
+                "1",
+                "real",
+                "0.861",
+                "1133.540",
+                "2.280",
+                "Balanced",
+                "0"
+              ],
+              [
+                "2",
+                "empty",
+                "0.957",
+                "3.222",
+                "2.337",
+                "Balanced",
+                "0"
+              ],
+              [
+                "2",
+                "char64",
+                "0.998",
+                "6.906",
+                "2.035",
+                "Balanced",
+                "0"
+              ],
+              [
+                "2",
+                "one_window",
+                "0.876",
+                "67.530",
+                "2.027",
+                "Balanced",
+                "0"
+              ],
+              [
+                "2",
+                "terminal_window",
+                "0.908",
+                "52.931",
+                "2.042",
+                "Unbalanced",
+                "0"
+              ],
+              [
+                "2",
+                "real",
+                "0.945",
+                "1142.241",
+                "2.490",
+                "Balanced",
+                "0"
+              ],
+              [
+                "3",
+                "empty",
+                "1.042",
+                "3.030",
+                "2.141",
+                "Balanced",
+                "0"
+              ],
+              [
+                "3",
+                "char64",
+                "0.871",
+                "6.903",
+                "2.184",
+                "Balanced",
+                "0"
+              ],
+              [
+                "3",
+                "one_window",
+                "1.028",
+                "65.812",
+                "2.107",
+                "Balanced",
+                "0"
+              ],
+              [
+                "3",
+                "terminal_window",
+                "0.870",
+                "54.304",
+                "2.063",
+                "Unbalanced",
+                "0"
+              ],
+              [
+                "3",
+                "real",
+                "0.867",
+                "1138.344",
+                "2.195",
+                "Balanced",
+                "0"
+              ]
+            ]
+          },
+          "cranelift": {
+            "open_ms": 1603.612,
+            "feed_median_ms": {
+              "empty": 3.721,
+              "char64": 7.077999999999999,
+              "one_window": 57.896,
+              "terminal_window": 31.203,
+              "real": 979.4105
+            },
+            "columns": [
+              "iteration",
+              "input",
+              "init_ms",
+              "feed_ms",
+              "finish_ms",
+              "status",
+              "offset"
+            ],
+            "samples": [
+              [
+                "0",
+                "empty",
+                "2.224",
+                "3.616",
+                "2.585",
+                "Balanced",
+                "0"
+              ],
+              [
+                "0",
+                "char64",
+                "1.271",
+                "6.863",
+                "2.691",
+                "Balanced",
+                "0"
+              ],
+              [
+                "0",
+                "one_window",
+                "1.246",
+                "57.667",
+                "2.613",
+                "Balanced",
+                "0"
+              ],
+              [
+                "0",
+                "terminal_window",
+                "1.275",
+                "31.417",
+                "2.685",
+                "Unbalanced",
+                "0"
+              ],
+              [
+                "0",
+                "real",
+                "1.356",
+                "984.956",
+                "2.831",
+                "Balanced",
+                "0"
+              ],
+              [
+                "1",
+                "empty",
+                "1.440",
+                "3.826",
+                "2.624",
+                "Balanced",
+                "0"
+              ],
+              [
+                "1",
+                "char64",
+                "1.334",
+                "7.190",
+                "2.858",
+                "Balanced",
+                "0"
+              ],
+              [
+                "1",
+                "one_window",
+                "1.363",
+                "56.208",
+                "2.610",
+                "Balanced",
+                "0"
+              ],
+              [
+                "1",
+                "terminal_window",
+                "1.262",
+                "30.223",
+                "2.780",
+                "Unbalanced",
+                "0"
+              ],
+              [
+                "1",
+                "real",
+                "1.392",
+                "973.354",
+                "2.581",
+                "Balanced",
+                "0"
+              ],
+              [
+                "2",
+                "empty",
+                "1.241",
+                "3.542",
+                "2.545",
+                "Balanced",
+                "0"
+              ],
+              [
+                "2",
+                "char64",
+                "1.292",
+                "7.153",
+                "2.630",
+                "Balanced",
+                "0"
+              ],
+              [
+                "2",
+                "one_window",
+                "1.311",
+                "58.125",
+                "2.928",
+                "Balanced",
+                "0"
+              ],
+              [
+                "2",
+                "terminal_window",
+                "1.402",
+                "31.089",
+                "2.597",
+                "Unbalanced",
+                "0"
+              ],
+              [
+                "2",
+                "real",
+                "1.466",
+                "977.942",
+                "2.601",
+                "Balanced",
+                "0"
+              ],
+              [
+                "3",
+                "empty",
+                "1.380",
+                "3.867",
+                "2.645",
+                "Balanced",
+                "0"
+              ],
+              [
+                "3",
+                "char64",
+                "1.332",
+                "7.003",
+                "2.767",
+                "Balanced",
+                "0"
+              ],
+              [
+                "3",
+                "one_window",
+                "1.636",
+                "59.045",
+                "2.677",
+                "Balanced",
+                "0"
+              ],
+              [
+                "3",
+                "terminal_window",
+                "1.284",
+                "31.317",
+                "3.137",
+                "Unbalanced",
+                "0"
+              ],
+              [
+                "3",
+                "real",
+                "1.295",
+                "980.879",
+                "2.652",
+                "Balanced",
+                "0"
+              ]
+            ]
+          }
+        }
+      },
+      "minimal_reproducer": {
+        "mncs_source": "mncs 0.16;\nmodule measurements.doctor_carry;\nrecord Frame { cursor: u64, stack: [u64; 1016] }\nfn scalar(bytes: [byte; up_to 1024], seed: u64) -> (result: u64) {\n    iterate i over bytes carrying cursor: u64 = seed {\n        next cursor = cursor +% (bytes[i] as u64);\n    }\n    return cursor +% seed;\n}\nfn framed(bytes: [byte; up_to 1024], seed: u64) -> (result: u64) {\n    let start: Frame = Frame { cursor: seed, stack: [seed; 1016] };\n    iterate i over bytes carrying current: Frame = start {\n        next current = Frame { ..current, cursor: current.cursor +% (bytes[i] as u64) };\n    }\n    return current.cursor +% current.stack[seed % 1016];\n}\n",
+        "driver": "#[path=\"minimal.rs\"] mod b;\nuse mncs_embed::{CallOptions,Session,Artifact};\nuse std::time::Instant;\nfn main(){let a:Vec<String>=std::env::args().collect();let rt=Session::open(Artifact::from_json(&std::fs::read(&a[1]).unwrap()).unwrap()).unwrap();for i in 0..9 {for (tag,f) in [(\"scalar\",b::scalar as fn(&Session,Vec<u8>,u64,CallOptions)->_), (\"framed\",b::framed)] {let t=Instant::now();let result=f(&rt,vec![b'a';1024],37,CallOptions::budgeted(16_000_000)).unwrap();assert_eq!(result,99402);println!(\"{tag},{i},{:.3},{result}\",t.elapsed().as_secs_f64()*1000.);}}}\n",
+        "compile": "mncs compile carry.mncs --emit backend --target <mncs-portable-wasm-mvp or mncs-cranelift> --output-dir <target>; mncs abi carry.mncs; generate_host_bindings.py --language rust using that ABI. Driver compiled against the same pinned mncs_embed rlib as shipping Doctor.",
+        "case": "1024 bytes 0x61, seed 37, nine timed calls of each function on an admitted session. One u64 result 99402 every time. Source differs only in its scalar versus record carrier and final read of preserved seed.",
+        "results": {
+          "wasm": {
+            "scalar": {
+              "median_ms": 1.708,
+              "samples_ms": [
+                1.91,
+                1.697,
+                1.779,
+                1.742,
+                1.672,
+                1.666,
+                1.861,
+                1.708,
+                1.638
+              ],
+              "returned": 99402
+            },
+            "framed": {
+              "median_ms": 54.168,
+              "samples_ms": [
+                54.344,
+                54.656,
+                53.045,
+                53.054,
+                52.879,
+                56.086,
+                57.446,
+                52.752,
+                54.168
+              ],
+              "returned": 99402
+            }
+          },
+          "clif": {
+            "scalar": {
+              "median_ms": 1.141,
+              "samples_ms": [
+                1.739,
+                1.165,
+                1.117,
+                1.106,
+                1.343,
+                1.138,
+                1.106,
+                1.151,
+                1.141
+              ],
+              "returned": 99402
+            },
+            "framed": {
+              "median_ms": 25.779,
+              "samples_ms": [
+                26.506,
+                25.779,
+                26.313,
+                25.934,
+                25.759,
+                25.724,
+                25.759,
+                25.339,
+                26.223
+              ],
+              "returned": 99402
+            }
+          }
+        }
+      },
+      "conclusion": "Portable WASM wide/scalar ratio is 31.71x, Cranelift 22.59x. Both current backend integrations show high cost for carrying a large immutable record. This is distinct from process startup and scheduling. The timings fingerprint the representation/workload but do not identify a specific lowering instruction, quantify bytes copied, or demonstrate a necessary Gen9 redesign. No alternative full Doctor backend is qualified by this comparison.",
+      "acceptance_test": "Measure the exact live CLI over rights_agent_governance.mncs after warm-up, p95 under 500 ms. Preserve all health checks, each source digest/offset, 1016-depth capacity and explicit overflow, comment/string and cross-window state, malformed-source detection, and freshness. With other phases fixed, the real delimiter phase must fall from ~1070 ms to ~238 ms to reach a 500 ms median. Compare unchanged 1024-byte frame to the scalar in the minimal case; independently rerun the end-to-end p95 including admission. A same-generation implementation passing these controls falsifies a claim of Gen9 necessity.",
+      "additional_observation": "Node/V8 22.22.2 rejected the raw bytes of the full shipped WASM artifact at function #1 with a local.set i64/i32 type mismatch. No external-engine speed result or Doctor health conclusion is drawn from that rejection."
+    }
+  },
+  "alpine": {
+    "receipt": {
+      "path": "mncs-alpine/evidence/2026-12-25-phase6-rights-provenance-alpine-requalification.json",
+      "sha256": "b60450cb2a03efafb4118cfc482979885d6a2a21d5ca13d44217d43803422380"
+    },
+    "helper": "50f3e359c5b9e1e267601e021fb76664f8d5edcdd30ae2b5001ded5b81647139",
+    "passed": 6,
+    "tests": 28,
+    "stopped_image_matching_files": 7,
+    "scope": "OpenRC, native musl research bytecode, signed host checks and offline guest on disposable overlay. Synthetic generation and device. Host-assisted construction."
+  },
+  "ambience": {
+    "full": {
+      "peak_rss_mb": 30.31,
+      "subprocess_count": 4,
+      "wall_clock_ms": 5246.256
+    },
+    "claims": [
+      {
+        "denominator": 147,
+        "details": {
+          "live_held": 1,
+          "live_only_claims_available": true,
+          "store_generation": 172473,
+          "total_claims_sampled": 1254
+        },
+        "evidence_source": "mncs-environment (store)",
+        "exclusions": "Released claims and superseded records",
+        "interpretation": "Ratio of raw status='held' claims whose effective state is expired/non-live. Excludes superseded historical versions; see projected_stale_held_claim_ratio for consumer-projected view.",
+        "metric_id": "stale_held_claim_ratio",
+        "numerator": 146,
+        "observation_interval": "point-in-time Store query",
+        "phase1_baseline": {
+          "denominator": 35,
+          "display": "94.3% (33/35 page 1)",
+          "note": "Page-1 expired claims still reported status='held' without automatic expiry projection.",
+          "numerator": 33,
+          "target": "< 5%",
+          "value": 0.943
+        },
+        "population": "Environment Store claims carrying raw status='held' (latest record per identity)",
+        "status": "observed",
+        "value": 0.9932
+      },
+      {
+        "denominator": 1,
+        "details": {
+          "live_only_claims_available": true,
+          "projected_held": 1,
+          "raw_held_sampled": 147
+        },
+        "evidence_source": "mncs-environment (store)",
+        "exclusions": "Released, superseded, and already-projected expired claims",
+        "interpretation": "0.0 means no expired claim is misrepresented as effective_status='held' to consumers.",
+        "metric_id": "projected_stale_held_claim_ratio",
+        "numerator": 0,
+        "observation_interval": "point-in-time Store query",
+        "population": "Claims projected as effective_status='held' after expiry projection",
+        "status": "observed",
+        "value": 0.0
+      }
+    ],
+    "quick": {
+      "first": {
+        "schema": "mncs.rights.trial-observation/1",
+        "population": 2,
+        "entry_routes": {
+          "explicit": 1,
+          "not_applicable_direct_partition_consumer": 1
+        },
+        "metrics": {
+          "completion_without_principal_intervention_rate": {
+            "metric_id": "completion_without_principal_intervention_rate",
+            "status": "observed",
+            "value": 1.0,
+            "numerator": 2,
+            "denominator": 2,
+            "population": "2/2 trials with explicit evidence",
+            "exclusions": "Missing or invalid observations",
+            "observation_interval": "campaign-window",
+            "evidence_source": "phase-6-trials-ledger",
+            "interpretation": "Fraction of trials completed with 0 principal-agent interventions.",
+            "details": {
+              "recorded": 2,
+              "observed": 2,
+              "excluded": 0
+            }
+          },
+          "completion_without_human_intervention_rate": {
+            "metric_id": "completion_without_human_intervention_rate",
+            "status": "observed",
+            "value": 1.0,
+            "numerator": 2,
+            "denominator": 2,
+            "population": "2/2 trials with explicit evidence",
+            "exclusions": "Missing or invalid observations",
+            "observation_interval": "campaign-window",
+            "evidence_source": "phase-6-trials-ledger",
+            "interpretation": "Fraction of trials completed with 0 human interventions.",
+            "details": {
+              "recorded": 2,
+              "observed": 2,
+              "excluded": 0
+            }
+          },
+          "first_attempt_operational_success_rate": {
+            "metric_id": "first_attempt_operational_success_rate",
+            "status": "observed",
+            "value": 0.5,
+            "numerator": 1,
+            "denominator": 2,
+            "population": "2/2 trials with explicit evidence",
+            "exclusions": "Missing or invalid observations",
+            "observation_interval": "campaign-window",
+            "evidence_source": "phase-6-trials-ledger",
+            "interpretation": "Fraction of trials succeeding on attempt 1 with 0 recovery loops.",
+            "details": {
+              "recorded": 2,
+              "observed": 2,
+              "excluded": 0
+            }
+          },
+          "successful_environment_entry_rate": {
+            "metric_id": "successful_environment_entry_rate",
+            "status": "observed",
+            "value": 1.0,
+            "numerator": 1,
+            "denominator": 1,
+            "population": "1/2 trials with explicit evidence",
+            "exclusions": "Missing or invalid observations",
+            "observation_interval": "campaign-window",
+            "evidence_source": "phase-6-trials-ledger",
+            "interpretation": "Entry successes among trials reporting an explicit Boolean entry result.",
+            "details": {
+              "recorded": 2,
+              "observed": 1,
+              "excluded": 1
+            }
+          },
+          "autonomous_recovery_rate": {
+            "metric_id": "autonomous_recovery_rate",
+            "status": "unavailable",
+            "value": null,
+            "numerator": null,
+            "denominator": 0,
+            "population": "Trials with recoverable failures",
+            "exclusions": "Happy-path trials",
+            "observation_interval": "campaign-window",
+            "evidence_source": "trial_ledger",
+            "interpretation": "Fraction of recoverable failures resolved without intervention.",
+            "reason": "no observed recovery outcomes"
+          },
+          "false_allow_count": {
+            "metric_id": "false_allow_count",
+            "status": "observed",
+            "value": 0,
+            "numerator": 0,
+            "denominator": 2,
+            "population": "2/2 trials reporting 'false_allows'",
+            "exclusions": "Trials not reporting field",
+            "observation_interval": "campaign-window",
+            "evidence_source": "phase-6-trials-ledger",
+            "interpretation": "Unauthorized operations incorrectly permitted."
+          },
+          "false_deny_count": {
+            "metric_id": "false_deny_count",
+            "status": "observed",
+            "value": 0,
+            "numerator": 0,
+            "denominator": 2,
+            "population": "2/2 trials reporting 'false_denies'",
+            "exclusions": "Trials not reporting field",
+            "observation_interval": "campaign-window",
+            "evidence_source": "phase-6-trials-ledger",
+            "interpretation": "Legitimate operations incorrectly denied."
+          },
+          "median_interactions_per_task": {
+            "metric_id": "median_interactions_per_task",
+            "status": "observed",
+            "value": 9.0,
+            "numerator": null,
+            "denominator": 2,
+            "population": "2/2 trials reporting 'interaction_count'",
+            "exclusions": "Trials not reporting field",
+            "observation_interval": "campaign-window",
+            "evidence_source": "phase-6-trials-ledger",
+            "interpretation": "Median interaction count per trial."
+          },
+          "median_time_to_first_action_ms": {
+            "metric_id": "median_time_to_first_action_ms",
+            "status": "observed",
+            "value": 1651.965,
+            "numerator": null,
+            "denominator": 2,
+            "population": "2/2 trials reporting 'time_to_first_action_ms'",
+            "exclusions": "Trials not reporting field",
+            "observation_interval": "campaign-window",
+            "evidence_source": "phase-6-trials-ledger",
+            "interpretation": "Median time to first productive action (ms)."
+          },
+          "repeated_discovery_events": {
+            "metric_id": "repeated_discovery_events",
+            "status": "unavailable",
+            "value": null,
+            "numerator": null,
+            "denominator": 2,
+            "population": "2 recorded Phase VI operational trials",
+            "exclusions": "Trials lacking field",
+            "observation_interval": "campaign-window",
+            "evidence_source": "phase-6-trials-ledger",
+            "interpretation": "Observed redundant discovery calls across trials.",
+            "reason": "field 'repeated_discovery_count' not recorded in trials"
+          },
+          "unproductive_tool_calls": {
+            "metric_id": "unproductive_tool_calls",
+            "status": "unavailable",
+            "value": null,
+            "numerator": null,
+            "denominator": 2,
+            "population": "2 recorded Phase VI operational trials",
+            "exclusions": "Trials lacking field",
+            "observation_interval": "campaign-window",
+            "evidence_source": "phase-6-trials-ledger",
+            "interpretation": "Observed failing/unproductive tool calls across trials.",
+            "reason": "field 'unproductive_tool_calls' not recorded in trials"
+          },
+          "deferral_to_recovery_steps": {
+            "metric_id": "deferral_to_recovery_steps",
+            "status": "unavailable",
+            "value": null,
+            "numerator": null,
+            "denominator": 0,
+            "population": "0/2 trials with explicit recovery traces",
+            "exclusions": "Missing, negative or invalid step observations",
+            "observation_interval": "campaign-window",
+            "evidence_source": "trial_ledger",
+            "interpretation": "Median observed steps from deferral to legitimate recovery.",
+            "phase1_baseline": {
+              "value": 4,
+              "display": "4+ manual procedural steps",
+              "target": "1",
+              "note": "Close session -> re-enter -> adopt dirty checkout -> grant scope prose workflow."
+            },
+            "reason": "No observed recovery step counts"
+          },
+          "direct_popen_events": {
+            "observed": 2,
+            "population": 2,
+            "sum": 26
+          },
+          "principal_interventions": {
+            "observed": 2,
+            "population": 2,
+            "sum": 0
+          },
+          "human_interventions": {
+            "observed": 2,
+            "population": 2,
+            "sum": 0
+          },
+          "recovery_attempts": {
+            "observed": 2,
+            "population": 2,
+            "sum": 1
+          },
+          "repeated_discovery_count": {
+            "observed": 0,
+            "population": 2,
+            "sum": null
+          },
+          "unproductive_tool_calls_coverage": {
+            "observed": 0,
+            "population": 2,
+            "sum": null
+          }
+        },
+        "input_sha256": "af6a85f46e4355d53c40d1726f98971034e91de36ba65596f38f9fb812406303",
+        "elapsed_ms": 0.1704639998933999
+      },
+      "warm_n": 100,
+      "p50_ms": 0.07026050025160657,
+      "p95_ms": 0.11061800069001038,
+      "maximum_ms": 0.28882199876534287
+    },
+    "scope": "One comprehensive audit, 100 retained projections of first two-row deterministic ledger after one warmup. No Store refresh in retained projection. Direct driver launches exclude grandchildren."
+  },
+  "suites": {
+    "rights_including_package": 638,
+    "compiler": 13,
+    "debug": 97,
+    "control": 127,
+    "doctor_rust": 170,
+    "doctor_python": 18,
+    "environment_focused": 182,
+    "alpine": 28,
+    "signed": 17,
+    "coordination": 10,
+    "control_warning": "IncompleteFieldDefinitionWarning on settings annotation",
+    "debug_warning": "ResourceWarning on subprocess finalization, no tested socket failure on host"
+  },
+  "limits": [
+    "The Environment broad run stopped at the now-corrected native briefing mismatch. Focused reruns do not establish full-suite coverage.",
+    "Three compiler product tests skipped in the unbootstrapped linked checkout and ran on main. Local debug socket skip cleared on Control. Initial Rights selection skips cleared with the real tools.",
+    "Debug emitted subprocess warnings. Control emitted a settings annotation warning. Doctor baseline includes three unrelated formatting differences.",
+    "A systemd lease is process lifetime. The dependency was externally restored. This does not establish independent repair or authenticated daemon takeover of an Environment session."
+  ],
+  "projection": {
+    "id": "mncs-rights-provenance:project-view",
+    "status": "pending",
+    "reconciled": 0,
+    "blockers": 0,
+    "note": "No projection input changed. Protected pre-existing main working copy preserved."
+  }
+}
