@@ -32,6 +32,33 @@
         "--"
       ]
     },
+    "authorize-promote": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "run-app",
+        {
+          "relative": "../applications/promote_authority.json"
+        },
+        "--library",
+        {
+          "relative": "../../mncs-test",
+          "root_env": "MNCS_TEST_ROOT",
+          "suffix": "native"
+        },
+        "--library",
+        {
+          "relative": "../../mncs-stdlib",
+          "root_env": "MNCS_STDLIB_ROOT",
+          "suffix": "library"
+        },
+        "--grant-structured",
+        "records",
+        "--step-budget",
+        "128000000",
+        "--"
+      ]
+    },
     "test-relations": {
       "program": "@self",
       "skip": 1,
