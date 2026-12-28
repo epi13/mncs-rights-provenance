@@ -1,0 +1,180 @@
+mncs 0.19;
+module mncs.rights.relations_eval_tests;
+
+use mncs.test.assertions;
+use mncs.test.suite;
+use mncs.rights.relations_eval as rel;
+
+fn eff(res: [byte; up_to 128], rev: [byte; up_to 128], kind: [byte; up_to 64]) -> (result: rel.Effect) {
+    return rel.Effect { resource: res, revision: rev, kind: kind };
+}
+
+fn obs(
+    part: [byte; up_to 128],
+    intent: [byte; up_to 128],
+    e: rel.Effect,
+    dim: u64,
+    v: rel.Verdict
+) -> (result: rel.Observation) {
+    return rel.Observation {
+        participant: part,
+        intent: intent,
+        target: e,
+        dimension: dim,
+        verdict: v,
+        evidence: [101,118,58,49]
+    };
+}
+
+fn full_pass_obs(part: [byte; up_to 128], intent: [byte; up_to 128], e: rel.Effect) -> (result: [rel.Observation; up_to 128]) {
+    return [
+        obs(part, intent, e, 0, rel.Verdict.Pass),
+        obs(part, intent, e, 1, rel.Verdict.Pass),
+        obs(part, intent, e, 2, rel.Verdict.Pass),
+        obs(part, intent, e, 3, rel.Verdict.Pass),
+        obs(part, intent, e, 4, rel.Verdict.Pass),
+        obs(part, intent, e, 5, rel.Verdict.Pass),
+        obs(part, intent, e, 6, rel.Verdict.Pass)
+    ];
+}
+
+fn base_snap(observations: [rel.Observation; up_to 128]) -> (result: rel.Snapshot) {
+    return rel.Snapshot {
+        policy: [112,111,108,45,49],
+        generation: 1,
+        start: 100,
+        end: 200,
+        digest: [100,105,103,45,49],
+        observations: observations
+    };
+}
+
+test all_seven_dimensions_proceed_and_each_failure_or_missing() -> (result: TestResult) {
+    let p: [byte; up_to 128] = [97,103,101,110,116,45,49];
+    let intent: [byte; up_to 128] = [116,114,97,105,110];
+    let e: rel.Effect = eff([100,115,45,49], [114,101,118,45,49], [108,101,97,114,110]);
+    let req: rel.Request = rel.Request { participant: p, intent: intent, effects: [e] };
+    let dig: [byte; up_to 128] = [100,105,103,45,49];
+
+    let ok_dec: rel.Decision = rel.evaluate(base_snap(full_pass_obs(p, intent, e)), req, 150, dig);
+
+    let coord_obs: [rel.Observation; up_to 128] = [
+        obs(p, intent, e, 0, rel.Verdict.Pass),
+        obs(p, intent, e, 1, rel.Verdict.Pass),
+        obs(p, intent, e, 2, rel.Verdict.Pass),
+        obs(p, intent, e, 3, rel.Verdict.Pass),
+        obs(p, intent, e, 4, rel.Verdict.Pass),
+        obs(p, intent, e, 5, rel.Verdict.Pass),
+        obs(p, intent, e, 6, rel.Verdict.Fail)
+    ];
+    let coord_dec: rel.Decision = rel.evaluate(base_snap(coord_obs), req, 150, dig);
+
+    let miss_obs: [rel.Observation; up_to 128] = [
+        obs(p, intent, e, 0, rel.Verdict.Pass),
+        obs(p, intent, e, 1, rel.Verdict.Pass),
+        obs(p, intent, e, 2, rel.Verdict.Pass),
+        obs(p, intent, e, 4, rel.Verdict.Pass),
+        obs(p, intent, e, 5, rel.Verdict.Pass),
+        obs(p, intent, e, 6, rel.Verdict.Pass)
+    ];
+    let miss_dec: rel.Decision = rel.evaluate(base_snap(miss_obs), req, 150, dig);
+
+    let conf_obs: [rel.Observation; up_to 128] = [
+        obs(p, intent, e, 0, rel.Verdict.Pass),
+        obs(p, intent, e, 0, rel.Verdict.Fail),
+        obs(p, intent, e, 1, rel.Verdict.Pass),
+        obs(p, intent, e, 2, rel.Verdict.Pass),
+        obs(p, intent, e, 3, rel.Verdict.Pass),
+        obs(p, intent, e, 4, rel.Verdict.Pass),
+        obs(p, intent, e, 5, rel.Verdict.Pass),
+        obs(p, intent, e, 6, rel.Verdict.Pass)
+    ];
+    let conf_dec: rel.Decision = rel.evaluate(base_snap(conf_obs), req, 150, dig);
+
+    return from_assertion(equals_bool(true,
+        ok_dec.valid && rel.response_code(ok_dec.outcome) == 0 && rel.verdict_code(ok_dec.freshness) == 0 &&
+        coord_dec.valid && rel.response_code(coord_dec.outcome) == 2 && rel.verdict_code(coord_dec.eligible) == 0 && rel.verdict_code(coord_dec.coordination) == 1 &&
+        miss_dec.valid && rel.response_code(miss_dec.outcome) == 1 && rel.verdict_code(miss_dec.eligible) == 2 &&
+        conf_dec.valid && rel.response_code(conf_dec.outcome) == 3 && rel.verdict_code(conf_dec.eligible) == 1, 1001));
+}
+
+test stale_snapshot_expired_and_replacement_semantics() -> (result: TestResult) {
+    let p: [byte; up_to 128] = [97,103,101,110,116,45,49];
+    let intent: [byte; up_to 128] = [116,114,97,105,110];
+    let e: rel.Effect = eff([100,115,45,49], [114,101,118,45,49], [108,101,97,114,110]);
+    let req: rel.Request = rel.Request { participant: p, intent: intent, effects: [e] };
+    let dig1: [byte; up_to 128] = [100,105,103,45,49];
+    let dig2: [byte; up_to 128] = [100,105,103,45,50];
+
+    let snap: rel.Snapshot = base_snap(full_pass_obs(p, intent, e));
+    let exp_dec: rel.Decision = rel.evaluate(snap, req, 200, dig1);
+    let rep_dec: rel.Decision = rel.evaluate(snap, req, 150, dig2);
+    let fail_obs: [rel.Observation; up_to 128] = [
+        obs(p, intent, e, 0, rel.Verdict.Pass),
+        obs(p, intent, e, 1, rel.Verdict.Pass),
+        obs(p, intent, e, 2, rel.Verdict.Pass),
+        obs(p, intent, e, 3, rel.Verdict.Pass),
+        obs(p, intent, e, 4, rel.Verdict.Fail),
+        obs(p, intent, e, 5, rel.Verdict.Pass),
+        obs(p, intent, e, 6, rel.Verdict.Pass)
+    ];
+    let stale_fail: rel.Decision = rel.evaluate(base_snap(fail_obs), req, 250, dig2);
+
+    return from_assertion(equals_bool(true,
+        exp_dec.valid && rel.response_code(exp_dec.outcome) == 1 && rel.verdict_code(exp_dec.freshness) == 2 &&
+        rep_dec.valid && rel.response_code(rep_dec.outcome) == 1 && rel.verdict_code(rep_dec.freshness) == 2 &&
+        stale_fail.valid && rel.response_code(stale_fail.outcome) == 3 && rel.verdict_code(stale_fail.freshness) == 2, 1002));
+}
+
+test exact_matching_no_read_to_learn_and_no_wildcards() -> (result: TestResult) {
+    let p: [byte; up_to 128] = [97,103,101,110,116,45,49];
+    let other_p: [byte; up_to 128] = [97,103,101,110,116,45,50];
+    let intent: [byte; up_to 128] = [116,114,97,105,110];
+    let e_read: rel.Effect = eff([100,115,45,49], [114,101,118,45,49], [114,101,97,100]);
+    let e_learn: rel.Effect = eff([100,115,45,49], [114,101,118,45,49], [108,101,97,114,110]);
+    let e_wild: rel.Effect = eff([100,115,45,42], [114,101,118,45,49], [108,101,97,114,110]);
+    let dig: [byte; up_to 128] = [100,105,103,45,49];
+
+    let snap_read: rel.Snapshot = base_snap(full_pass_obs(p, intent, e_read));
+    let dec_learn: rel.Decision = rel.evaluate(snap_read, rel.Request { participant: p, intent: intent, effects: [e_learn] }, 150, dig);
+    let dec_other: rel.Decision = rel.evaluate(snap_read, rel.Request { participant: other_p, intent: intent, effects: [e_read] }, 150, dig);
+    let dec_wild: rel.Decision = rel.evaluate(snap_read, rel.Request { participant: p, intent: intent, effects: [e_wild] }, 150, dig);
+
+    return from_assertion(equals_bool(true,
+        dec_learn.valid && rel.response_code(dec_learn.outcome) == 1 &&
+        dec_other.valid && rel.response_code(dec_other.outcome) == 1 &&
+        !dec_wild.valid && dec_wild.reason == 1, 1003));
+}
+
+fn make_n_effects(n: u64) -> (result: [rel.Effect; up_to 65]) {
+    let blank: rel.Effect = eff([101,48], [114,49], [107]);
+    let full: [rel.Effect; 65] = [blank; 65];
+    iterate i up_to 65 carrying arr: [rel.Effect; 65] = full {
+        let hi: byte = (48 + (i / 10)) as byte;
+        let lo: byte = (48 + (i % 10)) as byte;
+        let name: [byte; up_to 128] = [114, 45, hi, lo];
+        next arr = replace(arr, i, eff(name, [114,49], [107]));
+    }
+    return arr[0..n];
+}
+
+test boundaries_empty_duplicate_1_64_and_65_effects() -> (result: TestResult) {
+    let p: [byte; up_to 128] = [97,103,101,110,116,45,49];
+    let intent: [byte; up_to 128] = [116,114,97,105,110];
+    let dig: [byte; up_to 128] = [100,105,103,45,49];
+    let snap: rel.Snapshot = base_snap([]);
+
+    let d0: rel.Decision = rel.evaluate(snap, rel.Request { participant: p, intent: intent, effects: [] }, 150, dig);
+    let e1: rel.Effect = eff([114,45,48,48], [114,49], [107]);
+    let ddup: rel.Decision = rel.evaluate(snap, rel.Request { participant: p, intent: intent, effects: [e1, e1] }, 150, dig);
+    let d1: rel.Decision = rel.evaluate(snap, rel.Request { participant: p, intent: intent, effects: make_n_effects(1) }, 150, dig);
+    let d64: rel.Decision = rel.evaluate(snap, rel.Request { participant: p, intent: intent, effects: make_n_effects(64) }, 150, dig);
+    let d65: rel.Decision = rel.evaluate(snap, rel.Request { participant: p, intent: intent, effects: make_n_effects(65) }, 150, dig);
+
+    return from_assertion(equals_bool(true,
+        !d0.valid && d0.reason == 1 &&
+        !ddup.valid && ddup.reason == 3 &&
+        d1.valid && d1.evaluated_effects == 1 && rel.response_code(d1.outcome) == 1 &&
+        d64.valid && d64.evaluated_effects == 64 && rel.response_code(d64.outcome) == 1 &&
+        !d65.valid && d65.reason == 4, 1004));
+}

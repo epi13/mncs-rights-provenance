@@ -1,0 +1,66 @@
+#!/usr/bin/env -S mncs-gen10 run-launcher
+{
+  "schema_version": "mncs.launcher/1",
+  "descriptor": "../applications/launcher.json",
+  "step_budget": 2000000,
+  "inspect_arguments": 1,
+  "routes": {
+    "authorize": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "run-app",
+        {
+          "relative": "../applications/authority.json"
+        },
+        "--library",
+        {
+          "relative": "../../mncs-test",
+          "root_env": "MNCS_TEST_ROOT",
+          "suffix": "native"
+        },
+        "--library",
+        {
+          "relative": "../../mncs-stdlib",
+          "root_env": "MNCS_STDLIB_ROOT",
+          "suffix": "library"
+        },
+        "--grant-structured",
+        "records",
+        "--step-budget",
+        "128000000",
+        "--"
+      ]
+    },
+    "test-relations": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "test",
+        {
+          "relative": "../tests/native/relations_eval_tests.mncs"
+        },
+        "--library",
+        {
+          "relative": "../native"
+        },
+        "--library",
+        {
+          "relative": "../../mncs-test",
+          "root_env": "MNCS_TEST_ROOT",
+          "suffix": "native"
+        },
+        "--library",
+        {
+          "relative": "../../mncs-stdlib",
+          "root_env": "MNCS_STDLIB_ROOT",
+          "suffix": "library"
+        },
+        "--step-budget",
+        "10000000",
+        "--format",
+        "text"
+      ]
+    }
+  }
+}

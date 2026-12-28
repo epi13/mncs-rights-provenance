@@ -1,0 +1,15 @@
+{
+  "schema_version": "mncs.native-application/1",
+  "application_identity": "mncs.rights.authority_app",
+  "source": "../native/mncs/rights/authority_app.mncs",
+  "module": "mncs.rights.authority_app",
+  "entry_function": "main",
+  "profile": "0.19",
+  "libraries": [
+    "../native"
+  ],
+  "environment_keys": [],
+  "required_capabilities": [
+    "records"
+  ]
+}

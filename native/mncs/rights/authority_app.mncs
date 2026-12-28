@@ -1,0 +1,276 @@
+mncs 0.19;
+module mncs.rights.authority_app;
+
+use mncs.std.application.v1 as app;
+use mncs.test.identity_pages as ids;
+use mncs.rights.relations_eval as rel;
+
+record PagedApplicationExit {
+    stdout: [[byte; up_to 4096]; up_to 1024],
+    stderr: [byte; up_to 1024],
+    exit_code: i64
+}
+
+fn refused(msg: [byte; up_to 1024]) -> (result: PagedApplicationExit) {
+    return PagedApplicationExit { stdout: [], stderr: msg, exit_code: 1 };
+}
+
+record AuthObs {
+    participant: [byte; up_to 128],
+    intent: [byte; up_to 128],
+    resource: [byte; up_to 128],
+    revision: [byte; up_to 128],
+    kind: [byte; up_to 64],
+    dimension: u64,
+    verdict_code: u64,
+    evidence: [byte; up_to 128]
+}
+
+record SourceReceipt {
+    receipt_id: [byte; up_to 256],
+    observation_id: [byte; up_to 256],
+    claim_id: [byte; up_to 256],
+    claim_version: i64,
+    stale: bool,
+    uncertain: bool,
+    superseded: bool,
+    conflicting: bool
+}
+
+record AuthoritySnapshot {
+    schema_version: [byte; up_to 64],
+    provider_id: [byte; up_to 256],
+    policy_id: [byte; up_to 128],
+    generation: i64,
+    start: i64,
+    end: i64,
+    snapshot_digest: [byte; up_to 128],
+    grant_id: [byte; up_to 256],
+    permitted_use: [byte; up_to 64],
+    grant_active: bool,
+    grant_expired: bool,
+    dataset_digest: [byte; up_to 1024],
+    observations: [AuthObs; up_to 128],
+    memory_receipts: [SourceReceipt; up_to 16]
+}
+
+record RowBinding {
+    row_index: u64,
+    observation_id: [byte; up_to 256],
+    receipt_id: [byte; up_to 256],
+    claim_id: [byte; up_to 256],
+    claim_version: i64,
+    label_source: [byte; up_to 64]
+}
+
+record LearnEvidenceRequest {
+    schema_version: [byte; up_to 64],
+    participant: [byte; up_to 128],
+    intent: [byte; up_to 128],
+    dataset_digest: [byte; up_to 1024],
+    dataset_revision: [byte; up_to 128],
+    feature_names: [[byte; up_to 256]; up_to 3],
+    coverage_policy: [byte; up_to 64],
+    bindings: [RowBinding; up_to 16]
+}
+
+record EvidenceSourceOut {
+    schema_version: [byte; up_to 64],
+    source_id: [byte; up_to 256],
+    policy_id: [byte; up_to 128],
+    snapshot_digest: [byte; up_to 128],
+    participant: [byte; up_to 128],
+    grant_id: [byte; up_to 256],
+    permitted_use: [byte; up_to 64],
+    grant_active: bool,
+    grant_expired: bool,
+    valid_from: i64,
+    valid_until: i64,
+    dataset_digest: [byte; up_to 1024],
+    receipts: [SourceReceipt; up_to 16]
+}
+
+record AuthorityPinOut {
+    schema_version: [byte; up_to 64],
+    provider_id: [byte; up_to 256],
+    policy_id: [byte; up_to 128],
+    snapshot_digest: [byte; up_to 128],
+    decision_digest: [byte; up_to 128],
+    source_sha256: [byte; up_to 128],
+    outcome: [byte; up_to 32],
+    eligible: [byte; up_to 32],
+    coordination: [byte; up_to 32],
+    freshness: [byte; up_to 32],
+    participant: [byte; up_to 128],
+    permitted_use: [byte; up_to 64],
+    dataset_digest: [byte; up_to 1024],
+    observed_at: i64,
+    valid_from: i64,
+    valid_until: i64
+}
+
+fn code_to_verdict(c: u64) -> (result: rel.Verdict) {
+    if c == 0 { return rel.Verdict.Pass; }
+    if c == 1 { return rel.Verdict.Fail; }
+    return rel.Verdict.Unknown;
+}
+
+fn verdict_text(v: rel.Verdict) -> (result: [byte; up_to 32]) {
+    return match v {
+        rel.Verdict.Pass => [80,97,115,115],
+        rel.Verdict.Fail => [70,97,105,108],
+        rel.Verdict.Unknown => [85,110,107,110,111,119,110],
+    };
+}
+
+fn response_text(r: rel.Response) -> (result: [byte; up_to 32]) {
+    return match r {
+        rel.Response.Proceed => [80,114,111,99,101,101,100],
+        rel.Response.Observe => [79,98,115,101,114,118,101],
+        rel.Response.Coordinate => [67,111,111,114,100,105,110,97,116,101],
+        rel.Response.Decline => [68,101,99,108,105,110,101],
+    };
+}
+
+fn convert_obs(raw: [AuthObs; up_to 128]) -> (result: [rel.Observation; up_to 128]) {
+    let blank_e: rel.Effect = rel.Effect { resource: [120], revision: [49], kind: [107] };
+    let blank_o: rel.Observation = rel.Observation {
+        participant: [120], intent: [120], target: blank_e, dimension: 0, verdict: rel.Verdict.Unknown, evidence: [120]
+    };
+    let full: [rel.Observation; 128] = [blank_o; 128];
+    iterate i over raw carrying out: [rel.Observation; 128] = full {
+        let a: AuthObs = raw[i];
+        let o: rel.Observation = rel.Observation {
+            participant: a.participant,
+            intent: a.intent,
+            target: rel.Effect { resource: a.resource, revision: a.revision, kind: a.kind },
+            dimension: a.dimension,
+            verdict: code_to_verdict(a.verdict_code),
+            evidence: a.evidence
+        };
+        next out = replace(out, i, o);
+    }
+    return out[0..raw.len];
+}
+
+fn receipt_matches(receipts: [SourceReceipt; up_to 16], b: RowBinding) -> (result: bool) {
+    iterate i over receipts carrying matched: bool = false {
+        let r: SourceReceipt = receipts[i];
+        let hit: bool = r.receipt_id == b.receipt_id &&
+            r.observation_id == b.observation_id &&
+            r.claim_id == b.claim_id &&
+            r.claim_version == b.claim_version &&
+            !r.stale && !r.uncertain && !r.superseded && !r.conflicting;
+        next matched = matched || hit;
+    }
+    return matched;
+}
+
+fn main(ctx: ApplicationContext) -> (result: PagedApplicationExit)
+    capability records
+    effect structured_read authorized_by records
+    effect structured_write authorized_by records
+    effect sha256_digest authorized_by records
+{
+    if ctx.argv_count != 6 {
+        return refused([101,120,112,101,99,116,101,100,32,54,32,97,114,103,115]);
+    }
+    let snap_path: [byte; up_to 1024] = ctx.argv[0];
+    let req_path: [byte; up_to 1024] = ctx.argv[1];
+    let now_arg: [byte; up_to 1024] = ctx.argv[2];
+    let cur_dig_arg: [byte; up_to 1024] = ctx.argv[3];
+    let out_src_path: [byte; up_to 1024] = ctx.argv[4];
+    let out_pin_path: [byte; up_to 1024] = ctx.argv[5];
+
+    if cur_dig_arg.len == 0 || cur_dig_arg.len > 128 { return refused([105,110,118,97,108,105,100,32,100,105,103,101,115,116]); }
+    let cur_dig: [byte; up_to 128] = cur_dig_arg[0..cur_dig_arg.len];
+    let now_pages: [[byte; up_to 4096]; up_to 1024] = [now_arg];
+    let now: i64 = structured_decode(now_pages, []);
+
+    let auth: AuthoritySnapshot = structured_read(snap_path, [109,110,99,115,46,114,105,103,104,116,115,46,97,117,116,104,111,114,105,116,121,45,115,110,97,112,115,104,111,116,47,49]);
+    let req: LearnEvidenceRequest = structured_read(req_path, [109,110,99,115,46,108,101,97,114,110,46,101,118,105,100,101,110,99,101,45,98,117,110,100,108,101,47,49]);
+
+    if auth.provider_id.len == 0 || auth.grant_id.len == 0 || req.dataset_digest.len == 0 || req.dataset_digest.len > 128 {
+        return refused([105,110,118,97,108,105,100,32,97,117,116,104,111,114,105,116,121,32,111,114,32,114,101,113,117,101,115,116]);
+    }
+    let res_id: [byte; up_to 128] = req.dataset_digest[0..req.dataset_digest.len];
+    let learn_eff: rel.Effect = rel.Effect { resource: res_id, revision: req.dataset_revision, kind: [108,101,97,114,110] };
+    let rel_req: rel.Request = rel.Request { participant: req.participant, intent: req.intent, effects: [learn_eff] };
+    let rel_snap: rel.Snapshot = rel.Snapshot {
+        policy: auth.policy_id,
+        generation: auth.generation,
+        start: auth.start,
+        end: auth.end,
+        digest: auth.snapshot_digest,
+        observations: convert_obs(auth.observations)
+    };
+    let dec: rel.Decision = rel.evaluate(rel_snap, rel_req, now, cur_dig);
+    if !dec.valid {
+        return refused([105,110,118,97,108,105,100,32,114,101,108,97,116,105,111,110,115,32,101,118,97,108,117,97,116,105,111,110]);
+    }
+    if rel.response_code(dec.outcome) != 0 {
+        return refused(response_text(dec.outcome));
+    }
+    if !auth.grant_active || auth.grant_expired || auth.permitted_use != [108,101,97,114,110] || auth.dataset_digest != req.dataset_digest {
+        return refused([103,114,97,110,116,32,100,101,110,105,101,100]);
+    }
+    if req.bindings.len == 0 {
+        return refused([101,109,112,116,121,32,98,105,110,100,105,110,103,115]);
+    }
+    iterate bi over req.bindings carrying all_ok: bool = true {
+        let b: RowBinding = req.bindings[bi];
+        let ok_b: bool = b.label_source == [105,110,100,101,112,101,110,100,101,110,116,95,108,97,98,101,108] &&
+            receipt_matches(auth.memory_receipts, b);
+        next all_ok = all_ok && ok_b;
+    }
+    if !all_ok {
+        return refused([114,101,99,101,105,112,116,32,108,105,110,101,97,103,101,32,102,97,105,108,101,100]);
+    }
+
+    let src_out: EvidenceSourceOut = EvidenceSourceOut {
+        schema_version: [109,110,99,115,46,108,101,97,114,110,46,101,118,105,100,101,110,99,101,45,115,111,117,114,99,101,47,49],
+        source_id: auth.provider_id,
+        policy_id: auth.policy_id,
+        snapshot_digest: auth.snapshot_digest,
+        participant: req.participant,
+        grant_id: auth.grant_id,
+        permitted_use: auth.permitted_use,
+        grant_active: auth.grant_active,
+        grant_expired: auth.grant_expired,
+        valid_from: auth.start,
+        valid_until: auth.end,
+        dataset_digest: auth.dataset_digest,
+        receipts: auth.memory_receipts
+    };
+    let src_pages: [[byte; up_to 4096]; up_to 1024] = structured_encode(src_out);
+    let src_sha: [byte; up_to 64] = ids.hex(sha256_pages(src_pages));
+    if structured_publish(out_src_path, src_out.schema_version, src_pages, []) == 0 {
+        return refused([115,111,117,114,99,101,32,112,117,98,108,105,115,104,32,102,97,105,108,101,100]);
+    }
+
+    let pin_seed: AuthorityPinOut = AuthorityPinOut {
+        schema_version: [109,110,99,115,46,114,105,103,104,116,115,46,97,117,116,104,111,114,105,116,121,45,112,105,110,47,49],
+        provider_id: auth.provider_id,
+        policy_id: auth.policy_id,
+        snapshot_digest: auth.snapshot_digest,
+        decision_digest: src_sha,
+        source_sha256: src_sha,
+        outcome: response_text(dec.outcome),
+        eligible: verdict_text(dec.eligible),
+        coordination: verdict_text(dec.coordination),
+        freshness: verdict_text(dec.freshness),
+        participant: req.participant,
+        permitted_use: auth.permitted_use,
+        dataset_digest: auth.dataset_digest,
+        observed_at: now,
+        valid_from: auth.start,
+        valid_until: auth.end
+    };
+    let dec_sha: [byte; up_to 64] = ids.hex(sha256_pages(structured_encode(pin_seed)));
+    let pin_out: AuthorityPinOut = AuthorityPinOut { ..pin_seed, decision_digest: dec_sha };
+    let pin_pages: [[byte; up_to 4096]; up_to 1024] = structured_encode(pin_out);
+    if structured_publish(out_pin_path, pin_out.schema_version, pin_pages, []) == 0 {
+        return refused([112,105,110,32,112,117,98,108,105,115,104,32,102,97,105,108,101,100]);
+    }
+    return PagedApplicationExit { stdout: pin_pages, stderr: [], exit_code: 0 };
+}
