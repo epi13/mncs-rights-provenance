@@ -6,6 +6,7 @@ module mncs.rights.relations_eval;
 //   0=right, 1=constraint, 2=responsibility, 3=obligation,
 //   4=provenance, 5=integrity, 6=coordination.
 // No prefix matching, no wildcard expansion, no role fallback, no inherited scope.
+// Capacity: up to 64 distinct effects and up to 512 observations (64 * 7 = 448 full coverage).
 
 enum Verdict { Pass, Fail, Unknown }
 enum Response { Proceed, Observe, Coordinate, Decline }
@@ -38,10 +39,11 @@ record Snapshot {
     start: i64,
     end: i64,
     digest: [byte; up_to 128],
-    observations: [Observation; up_to 128]
+    observations: [Observation; up_to 512]
 }
 
-// reason: 0 ok, 1 invalid_request, 2 invalid_snapshot, 3 duplicate_effect, 4 over_effect_limit
+// reason: 0 ok, 1 invalid_request, 2 invalid_snapshot, 3 duplicate_effect,
+//         4 over_effect_limit, 5 malformed_observation
 record Decision {
     valid: bool,
     reason: u64,
@@ -126,6 +128,14 @@ fn effect_valid(e: Effect) -> (result: bool) {
     return valid_id128(e.resource) && valid_id128(e.revision) && valid_id64(e.kind);
 }
 
+fn observation_valid(o: Observation) -> (result: bool) {
+    return valid_id128(o.participant) &&
+        valid_id128(o.intent) &&
+        effect_valid(o.target) &&
+        o.dimension <= 6 &&
+        valid_id128(o.evidence);
+}
+
 fn effect_eq(a: Effect, b: Effect) -> (result: bool) {
     return a.resource == b.resource && a.revision == b.revision && a.kind == b.kind;
 }
@@ -154,27 +164,32 @@ fn invalid_decision(reason: u64) -> (result: Decision) {
 
 record DimFold { found: bool, verdict: Verdict }
 
-fn eval_dimension(
+fn eval_effect_once(
     snap: Snapshot,
     participant: [byte; up_to 128],
     intent: [byte; up_to 128],
-    eff: Effect,
-    dim: u64
-) -> (result: Verdict) {
-    let seed: DimFold = DimFold { found: false, verdict: Verdict.Unknown };
-    iterate i over snap.observations carrying acc: DimFold = seed {
-        let obs: Observation = snap.observations[i];
-        let matched: bool = obs.dimension == dim &&
-            obs.participant == participant &&
-            obs.intent == intent &&
-            effect_eq(obs.target, eff);
-        let merged: Verdict = select(acc.found, combine_verdict(acc.verdict, obs.verdict), obs.verdict);
-        next acc = DimFold {
-            found: acc.found || matched,
-            verdict: select(matched, merged, acc.verdict)
-        };
+    eff: Effect
+) -> (result: [DimFold; 7]) {
+    let empty_d: DimFold = DimFold { found: false, verdict: Verdict.Unknown };
+    let seed: [DimFold; 7] = [empty_d; 7];
+    iterate i over snap.observations carrying dims: [DimFold; 7] = seed {
+        next dims = fold_obs_into_dims(dims, snap.observations[i], participant, intent, eff);
     }
-    return acc.verdict;
+    return dims;
+}
+
+fn fold_obs_into_dims(
+    dims: [DimFold; 7],
+    obs: Observation,
+    participant: [byte; up_to 128],
+    intent: [byte; up_to 128],
+    eff: Effect
+) -> (result: [DimFold; 7]) {
+    if obs.dimension > 6 { return dims; }
+    if obs.participant != participant || obs.intent != intent || !effect_eq(obs.target, eff) { return dims; }
+    let cur: DimFold = dims[obs.dimension];
+    let merged: Verdict = select(cur.found, combine_verdict(cur.verdict, obs.verdict), obs.verdict);
+    return replace(dims, obs.dimension, DimFold { found: true, verdict: merged });
 }
 
 record EffectFold { eligible: Verdict, coordination: Verdict }
@@ -196,23 +211,26 @@ fn evaluate(
     if !valid_id128(snap.policy) || !valid_id128(snap.digest) || !valid_id128(current_digest) { return invalid_decision(2); }
     if snap.generation < 0 || snap.start < 0 || snap.start >= snap.end || now < 0 { return invalid_decision(2); }
 
+    // Validate every observation (non-empty bounded evidence, valid IDs, dimension 0..6).
+    // Missing or malformed evidence can never support Proceed.
+    iterate oi over snap.observations carrying obs_ok: bool = true {
+        next obs_ok = obs_ok && observation_valid(snap.observations[oi]);
+    }
+    if !obs_ok { return invalid_decision(5); }
+
     let is_fresh: bool = snap.start <= now && now < snap.end && snap.digest == current_digest;
     let fresh: Verdict = select(is_fresh, Verdict.Pass, Verdict.Unknown);
     let seed: EffectFold = EffectFold { eligible: fresh, coordination: Verdict.Pass };
 
     iterate k over req.effects carrying acc: EffectFold = seed {
-        let e: Effect = req.effects[k];
-        let d0: Verdict = eval_dimension(snap, req.participant, req.intent, e, 0);
-        let d1: Verdict = eval_dimension(snap, req.participant, req.intent, e, 1);
-        let d2: Verdict = eval_dimension(snap, req.participant, req.intent, e, 2);
-        let d3: Verdict = eval_dimension(snap, req.participant, req.intent, e, 3);
-        let d4: Verdict = eval_dimension(snap, req.participant, req.intent, e, 4);
-        let d5: Verdict = eval_dimension(snap, req.participant, req.intent, e, 5);
-        let d6: Verdict = eval_dimension(snap, req.participant, req.intent, e, 6);
-        let eff_elig: Verdict = eligibility(d0, d1, d2, d3, d4, d5);
+        let dims: [DimFold; 7] = eval_effect_once(snap, req.participant, req.intent, req.effects[k]);
+        let eff_elig: Verdict = eligibility(
+            dims[0].verdict, dims[1].verdict, dims[2].verdict,
+            dims[3].verdict, dims[4].verdict, dims[5].verdict
+        );
         next acc = EffectFold {
             eligible: combine_verdict(acc.eligible, eff_elig),
-            coordination: combine_verdict(acc.coordination, d6)
+            coordination: combine_verdict(acc.coordination, dims[6].verdict)
         };
     }
 

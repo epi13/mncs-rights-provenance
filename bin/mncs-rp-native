@@ -57,7 +57,7 @@
           "suffix": "library"
         },
         "--step-budget",
-        "10000000",
+        "128000000",
         "--format",
         "text"
       ]

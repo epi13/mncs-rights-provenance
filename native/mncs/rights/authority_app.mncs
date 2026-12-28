@@ -50,7 +50,7 @@ record AuthoritySnapshot {
     grant_active: bool,
     grant_expired: bool,
     dataset_digest: [byte; up_to 1024],
-    observations: [AuthObs; up_to 128],
+    observations: [AuthObs; up_to 512],
     memory_receipts: [SourceReceipt; up_to 16]
 }
 
@@ -132,13 +132,13 @@ fn response_text(r: rel.Response) -> (result: [byte; up_to 32]) {
     };
 }
 
-fn convert_obs(raw: [AuthObs; up_to 128]) -> (result: [rel.Observation; up_to 128]) {
+fn convert_obs(raw: [AuthObs; up_to 512]) -> (result: [rel.Observation; up_to 512]) {
     let blank_e: rel.Effect = rel.Effect { resource: [120], revision: [49], kind: [107] };
     let blank_o: rel.Observation = rel.Observation {
         participant: [120], intent: [120], target: blank_e, dimension: 0, verdict: rel.Verdict.Unknown, evidence: [120]
     };
-    let full: [rel.Observation; 128] = [blank_o; 128];
-    iterate i over raw carrying out: [rel.Observation; 128] = full {
+    let full: [rel.Observation; 512] = [blank_o; 512];
+    iterate i over raw carrying out: [rel.Observation; 512] = full {
         let a: AuthObs = raw[i];
         let o: rel.Observation = rel.Observation {
             participant: a.participant,

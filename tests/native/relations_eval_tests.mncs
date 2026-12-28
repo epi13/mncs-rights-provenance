@@ -9,12 +9,13 @@ fn eff(res: [byte; up_to 128], rev: [byte; up_to 128], kind: [byte; up_to 64]) -
     return rel.Effect { resource: res, revision: rev, kind: kind };
 }
 
-fn obs(
+fn obs_ev(
     part: [byte; up_to 128],
     intent: [byte; up_to 128],
     e: rel.Effect,
     dim: u64,
-    v: rel.Verdict
+    v: rel.Verdict,
+    ev: [byte; up_to 128]
 ) -> (result: rel.Observation) {
     return rel.Observation {
         participant: part,
@@ -22,11 +23,21 @@ fn obs(
         target: e,
         dimension: dim,
         verdict: v,
-        evidence: [101,118,58,49]
+        evidence: ev
     };
 }
 
-fn full_pass_obs(part: [byte; up_to 128], intent: [byte; up_to 128], e: rel.Effect) -> (result: [rel.Observation; up_to 128]) {
+fn obs(
+    part: [byte; up_to 128],
+    intent: [byte; up_to 128],
+    e: rel.Effect,
+    dim: u64,
+    v: rel.Verdict
+) -> (result: rel.Observation) {
+    return obs_ev(part, intent, e, dim, v, [101,118,58,49]);
+}
+
+fn full_pass_obs(part: [byte; up_to 128], intent: [byte; up_to 128], e: rel.Effect) -> (result: [rel.Observation; up_to 512]) {
     return [
         obs(part, intent, e, 0, rel.Verdict.Pass),
         obs(part, intent, e, 1, rel.Verdict.Pass),
@@ -38,7 +49,7 @@ fn full_pass_obs(part: [byte; up_to 128], intent: [byte; up_to 128], e: rel.Effe
     ];
 }
 
-fn base_snap(observations: [rel.Observation; up_to 128]) -> (result: rel.Snapshot) {
+fn base_snap(observations: [rel.Observation; up_to 512]) -> (result: rel.Snapshot) {
     return rel.Snapshot {
         policy: [112,111,108,45,49],
         generation: 1,
@@ -58,7 +69,7 @@ test all_seven_dimensions_proceed_and_each_failure_or_missing() -> (result: Test
 
     let ok_dec: rel.Decision = rel.evaluate(base_snap(full_pass_obs(p, intent, e)), req, 150, dig);
 
-    let coord_obs: [rel.Observation; up_to 128] = [
+    let coord_obs: [rel.Observation; up_to 512] = [
         obs(p, intent, e, 0, rel.Verdict.Pass),
         obs(p, intent, e, 1, rel.Verdict.Pass),
         obs(p, intent, e, 2, rel.Verdict.Pass),
@@ -69,7 +80,7 @@ test all_seven_dimensions_proceed_and_each_failure_or_missing() -> (result: Test
     ];
     let coord_dec: rel.Decision = rel.evaluate(base_snap(coord_obs), req, 150, dig);
 
-    let miss_obs: [rel.Observation; up_to 128] = [
+    let miss_obs: [rel.Observation; up_to 512] = [
         obs(p, intent, e, 0, rel.Verdict.Pass),
         obs(p, intent, e, 1, rel.Verdict.Pass),
         obs(p, intent, e, 2, rel.Verdict.Pass),
@@ -79,7 +90,7 @@ test all_seven_dimensions_proceed_and_each_failure_or_missing() -> (result: Test
     ];
     let miss_dec: rel.Decision = rel.evaluate(base_snap(miss_obs), req, 150, dig);
 
-    let conf_obs: [rel.Observation; up_to 128] = [
+    let conf_obs: [rel.Observation; up_to 512] = [
         obs(p, intent, e, 0, rel.Verdict.Pass),
         obs(p, intent, e, 0, rel.Verdict.Fail),
         obs(p, intent, e, 1, rel.Verdict.Pass),
@@ -98,6 +109,49 @@ test all_seven_dimensions_proceed_and_each_failure_or_missing() -> (result: Test
         conf_dec.valid && rel.response_code(conf_dec.outcome) == 3 && rel.verdict_code(conf_dec.eligible) == 1, 1001));
 }
 
+test empty_or_malformed_evidence_never_supports_proceed() -> (result: TestResult) {
+    let p: [byte; up_to 128] = [97,103,101,110,116,45,49];
+    let intent: [byte; up_to 128] = [116,114,97,105,110];
+    let e: rel.Effect = eff([100,115,45,49], [114,101,118,45,49], [108,101,97,114,110]);
+    let req: rel.Request = rel.Request { participant: p, intent: intent, effects: [e] };
+    let dig: [byte; up_to 128] = [100,105,103,45,49];
+
+    // Regression: empty evidence [] on all 7 rows MUST be rejected (reason 5), NEVER Proceed!
+    let empty_ev_obs: [rel.Observation; up_to 512] = [
+        obs_ev(p, intent, e, 0, rel.Verdict.Pass, []),
+        obs_ev(p, intent, e, 1, rel.Verdict.Pass, []),
+        obs_ev(p, intent, e, 2, rel.Verdict.Pass, []),
+        obs_ev(p, intent, e, 3, rel.Verdict.Pass, []),
+        obs_ev(p, intent, e, 4, rel.Verdict.Pass, []),
+        obs_ev(p, intent, e, 5, rel.Verdict.Pass, []),
+        obs_ev(p, intent, e, 6, rel.Verdict.Pass, [])
+    ];
+    let dec_empty: rel.Decision = rel.evaluate(base_snap(empty_ev_obs), req, 150, dig);
+
+    // Wildcard '*' in evidence reference -> rejected (reason 5)
+    let wild_ev_obs: [rel.Observation; up_to 512] = [
+        obs_ev(p, intent, e, 0, rel.Verdict.Pass, [101,118,58,42]),
+        obs(p, intent, e, 1, rel.Verdict.Pass),
+        obs(p, intent, e, 2, rel.Verdict.Pass),
+        obs(p, intent, e, 3, rel.Verdict.Pass),
+        obs(p, intent, e, 4, rel.Verdict.Pass),
+        obs(p, intent, e, 5, rel.Verdict.Pass),
+        obs(p, intent, e, 6, rel.Verdict.Pass)
+    ];
+    let dec_wild: rel.Decision = rel.evaluate(base_snap(wild_ev_obs), req, 150, dig);
+
+    // Out-of-range dimension 7 -> rejected (reason 5)
+    let bad_dim_obs: [rel.Observation; up_to 512] = [
+        obs(p, intent, e, 7, rel.Verdict.Pass)
+    ];
+    let dec_dim: rel.Decision = rel.evaluate(base_snap(bad_dim_obs), req, 150, dig);
+
+    return from_assertion(equals_bool(true,
+        !dec_empty.valid && dec_empty.reason == 5 && rel.response_code(dec_empty.outcome) == 3 &&
+        !dec_wild.valid && dec_wild.reason == 5 &&
+        !dec_dim.valid && dec_dim.reason == 5, 1005));
+}
+
 test stale_snapshot_expired_and_replacement_semantics() -> (result: TestResult) {
     let p: [byte; up_to 128] = [97,103,101,110,116,45,49];
     let intent: [byte; up_to 128] = [116,114,97,105,110];
@@ -109,7 +163,7 @@ test stale_snapshot_expired_and_replacement_semantics() -> (result: TestResult) 
     let snap: rel.Snapshot = base_snap(full_pass_obs(p, intent, e));
     let exp_dec: rel.Decision = rel.evaluate(snap, req, 200, dig1);
     let rep_dec: rel.Decision = rel.evaluate(snap, req, 150, dig2);
-    let fail_obs: [rel.Observation; up_to 128] = [
+    let fail_obs: [rel.Observation; up_to 512] = [
         obs(p, intent, e, 0, rel.Verdict.Pass),
         obs(p, intent, e, 1, rel.Verdict.Pass),
         obs(p, intent, e, 2, rel.Verdict.Pass),
@@ -158,23 +212,64 @@ fn make_n_effects(n: u64) -> (result: [rel.Effect; up_to 65]) {
     return arr[0..n];
 }
 
-test boundaries_empty_duplicate_1_64_and_65_effects() -> (result: TestResult) {
+fn set_obs_slot(
+    arr: [rel.Observation; 512],
+    part: [byte; up_to 128],
+    intent: [byte; up_to 128],
+    idx: u64,
+    total: u64
+) -> (result: [rel.Observation; 512]) {
+    if idx >= total { return arr; }
+    let ei: u64 = idx / 7;
+    let dim: u64 = idx % 7;
+    let hi: byte = (48 + (ei / 10)) as byte;
+    let lo: byte = (48 + (ei % 10)) as byte;
+    let name: [byte; up_to 128] = [114, 45, hi, lo];
+    return replace(arr, idx, obs(part, intent, eff(name, [114,49], [107]), dim, rel.Verdict.Pass));
+}
+
+fn make_full_obs(part: [byte; up_to 128], intent: [byte; up_to 128], n_effects: u64) -> (result: [rel.Observation; up_to 512]) {
+    let blank_e: rel.Effect = eff([114,45,48,48], [114,49], [107]);
+    let blank_o: rel.Observation = obs(part, intent, blank_e, 0, rel.Verdict.Pass);
+    let full: [rel.Observation; 512] = [blank_o; 512];
+    let total: u64 = n_effects * 7;
+    iterate idx up_to 512 carrying arr: [rel.Observation; 512] = full {
+        next arr = set_obs_slot(arr, part, intent, idx, total);
+    }
+    return arr[0..total];
+}
+
+test boundaries_and_full_coverage_18_19_64_effects() -> (result: TestResult) {
     let p: [byte; up_to 128] = [97,103,101,110,116,45,49];
     let intent: [byte; up_to 128] = [116,114,97,105,110];
     let dig: [byte; up_to 128] = [100,105,103,45,49];
-    let snap: rel.Snapshot = base_snap([]);
+    let empty_snap: rel.Snapshot = base_snap([]);
 
-    let d0: rel.Decision = rel.evaluate(snap, rel.Request { participant: p, intent: intent, effects: [] }, 150, dig);
+    let d0: rel.Decision = rel.evaluate(empty_snap, rel.Request { participant: p, intent: intent, effects: [] }, 150, dig);
     let e1: rel.Effect = eff([114,45,48,48], [114,49], [107]);
-    let ddup: rel.Decision = rel.evaluate(snap, rel.Request { participant: p, intent: intent, effects: [e1, e1] }, 150, dig);
-    let d1: rel.Decision = rel.evaluate(snap, rel.Request { participant: p, intent: intent, effects: make_n_effects(1) }, 150, dig);
-    let d64: rel.Decision = rel.evaluate(snap, rel.Request { participant: p, intent: intent, effects: make_n_effects(64) }, 150, dig);
-    let d65: rel.Decision = rel.evaluate(snap, rel.Request { participant: p, intent: intent, effects: make_n_effects(65) }, 150, dig);
+    let ddup: rel.Decision = rel.evaluate(empty_snap, rel.Request { participant: p, intent: intent, effects: [e1, e1] }, 150, dig);
+    let d65: rel.Decision = rel.evaluate(empty_snap, rel.Request { participant: p, intent: intent, effects: make_n_effects(65) }, 150, dig);
+
+    // Fully evidenced 18 effects (126 rows), 19 effects (133 rows), and 64 effects (448 rows) -> ALL Proceed!
+    let obs18: [rel.Observation; up_to 512] = make_full_obs(p, intent, 18);
+    let d18: rel.Decision = rel.evaluate(base_snap(obs18), rel.Request { participant: p, intent: intent, effects: make_n_effects(18) }, 150, dig);
+
+    let obs19: [rel.Observation; up_to 512] = make_full_obs(p, intent, 19);
+    let d19: rel.Decision = rel.evaluate(base_snap(obs19), rel.Request { participant: p, intent: intent, effects: make_n_effects(19) }, 150, dig);
+
+    let obs64: [rel.Observation; up_to 512] = make_full_obs(p, intent, 64);
+    let d64: rel.Decision = rel.evaluate(base_snap(obs64), rel.Request { participant: p, intent: intent, effects: make_n_effects(64) }, 150, dig);
+
+    // Missing 1 row out of 448 (447 rows) -> Observe (NEVER Proceed!)
+    let obs64_miss: [rel.Observation; up_to 512] = obs64[0..447];
+    let d64_miss: rel.Decision = rel.evaluate(base_snap(obs64_miss), rel.Request { participant: p, intent: intent, effects: make_n_effects(64) }, 150, dig);
 
     return from_assertion(equals_bool(true,
         !d0.valid && d0.reason == 1 &&
         !ddup.valid && ddup.reason == 3 &&
-        d1.valid && d1.evaluated_effects == 1 && rel.response_code(d1.outcome) == 1 &&
-        d64.valid && d64.evaluated_effects == 64 && rel.response_code(d64.outcome) == 1 &&
-        !d65.valid && d65.reason == 4, 1004));
+        !d65.valid && d65.reason == 4 &&
+        d18.valid && d18.evaluated_effects == 18 && rel.response_code(d18.outcome) == 0 &&
+        d19.valid && d19.evaluated_effects == 19 && rel.response_code(d19.outcome) == 0 &&
+        d64.valid && d64.evaluated_effects == 64 && rel.response_code(d64.outcome) == 0 &&
+        d64_miss.valid && d64_miss.evaluated_effects == 64 && rel.response_code(d64_miss.outcome) == 1, 1004));
 }
