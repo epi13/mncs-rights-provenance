@@ -6,6 +6,17 @@ stated precisely enough to be fixed independently. Findings were produced
 against mncs-language commit `ad2e89e` ("feat: portable WASM realizes the full
 executable envelope"), branch `feat/backend-family-expansion`.
 
+## Gen-10 follow-up for LF-2 and LF-3
+
+The backend agreement suite uses `language/gen10/rights_policy.mncs` with
+compiler `d3a650d` and profile 0.19. The Review branch of combine preserves
+Blocking explicitly. FindingCap preserves None explicitly. Both use a final
+finite default for the remaining cases. Nine named i32 constants encode
+the existing wire values. The 32 lattice cases exhaust both 4×4 tables,
+and the 40 gate and evaluation cases use unchanged expected values.
+The findings below describe earlier toolchains. The pinned Gen 8 source
+and its qualification digests remain unchanged.
+
 ## LF-1 portable-wasm loses finite-type identity inside returned records
 
 - **Severity:** high for cross-backend agreement testing.

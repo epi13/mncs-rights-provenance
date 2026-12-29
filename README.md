@@ -32,7 +32,7 @@ evaluation, and SPDX interoperability.
 
 | Component | Path | What it is |
 |---|---|---|
-| Normative policy core | `language/rights_policy.mncs` | The release-policy decision engine written in **MNCS-language** (Profile 0.6). Gate severities, enforcement ceilings, and outcome derivation are defined once here. |
+| Normative policy core | `language/rights_policy.mncs` | Pinned Gen 8 input (profile 0.6). The backend suite runs its checked Gen-10 equivalent in `language/gen10/rights_policy.mncs` (profile 0.19). |
 | Normative pressure core | `language/pressure_provenance.mncs` | Tri-state verdicts for distributed pressure (`combine_verdict`, `promotion_combined`, `authority_verdict`, `lineage_verdict`) in **MNCS-language** (module `mncs.rights.pressure.v01`). Returns bare enums so the full corpus runs on `research-bytecode` **and** `portable-wasm` with agreement. |
 | Normative check projection | `language/check_projection.mncs` | Pure Outcome -> check-verdict projection plus binding-failure downgrade in **MNCS-language** (module `mncs.rights.check_projection.v01`); compiled clean, arms pinned by `tests/test_check_projection.py`. |
 | Normative claims core | `language/rights_claims.mncs` | Per-claim rights status, temporal/evidence state, mechanical compatibility, attribution duty, signed-assertion layering, and supersession-link validity in **MNCS-language** (module `mncs.rights.claims.v01`). Claims stay distinct from legal facts; missing evidence is `Unknown`, conflicts are reported never resolved. 50-case corpus passes on `research-bytecode` **and** `portable-wasm` with agreement. |
@@ -139,10 +139,17 @@ The dogfood lineage record binds the five sibling pressure PRs
 work into one reconstructable ChangeSet, with explicit UNKNOWNs wherever
 evidence is genuinely absent.
 
-## Policy evaluationGate semantics live in `language/rights_policy.mncs`; see
+## Policy evaluation
+
+Gate semantics live in `language/rights_policy.mncs`; see
 `specs/policy-core.md` for the encoding contract, gate table, enforcement
 ceilings, and outcome derivation. Host implementations are tested against
-golden vectors generated from that core:
+the checked-in golden vectors. Set `MNCS_BIN` to a Gen-10 CLI built from
+mncs-compiler `d3a650d` or a compatible successor before running the backend
+suite. The policy uses nine module constants and two nested finite defaults.
+`tests/test_gen10_policy.py` expands those constructs and compares every
+remaining token against the Gen 8 input. Keep the two profiles in separate
+compilations since both export the same module.
 
 ```bash
 python3 language/tools/gen_corpus.py        # regenerate corpora + vectors
@@ -175,10 +182,9 @@ python scripts/dogfood_generate.py          # regenerate dogfood manifests
 
 ## Maturity and limitations
 
-- The MNCS-language core runs its full corpus on the `research-bytecode`
-  backend and its evaluate/lattice corpora on `portable-wasm`; scalar backends
-  refuse records at present. Backend gaps and other language findings are
-  documented precisely in `docs/language-findings.md`.
+- Gen-10 runs all 72 policy cases on research bytecode, portable Wasm, C11,
+  LLVM IR and Cranelift. The remaining corpora run on bytecode and Wasm.
+  Historical findings are recorded in `docs/language-findings.md`.
 - Attestation signatures have an extension point (ed25519 detached block);
   signature *verification* lives with consumers' trust policy (see
   `mncs-validator-rs attestation/trust`), not in this format layer.

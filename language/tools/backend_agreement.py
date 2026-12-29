@@ -1,15 +1,15 @@
 """Run isolated native experiments and check complete, exact corpus agreement."""
 import json
 import os
-from pathlib import Path
 import subprocess
 import tempfile
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CORPORA = (
-    ('rights_policy', 'policy-evaluation'),
-    ('rights_policy', 'severity-combine'),
-    ('rights_policy', 'gate-severities'),
+    ('gen10/rights_policy', 'policy-evaluation'),
+    ('gen10/rights_policy', 'severity-combine'),
+    ('gen10/rights_policy', 'gate-severities'),
     ('pressure_provenance', 'pressure-verdict'),
     ('rights_claims', 'claims'),
     ('rights_license_actions', 'license-action-guidance'),
@@ -40,7 +40,8 @@ def outcomes(expected, cases):
 
 def main():
     from mncs_rights_provenance.license_action_runtime import (
-        _language_binary_on_path, _selected_binary,
+        _language_binary_on_path,
+        _selected_binary,
     )
     binary = (_selected_binary()[0] if os.getenv("MNCS_BIN") or os.getenv("MNCS")
               else _language_binary_on_path())
@@ -49,7 +50,7 @@ def main():
         expected = [c["id"] for c in json.loads(corpus.read_text())["cases"]]
         reference = None
         backends = BACKENDS
-        if name == "gate-severities":
+        if program == "gen10/rights_policy":
             backends += ("c11", "llvm-ir", "cranelift")
         for backend in backends:
             print(f"== {backend} / {name}", flush=True)
