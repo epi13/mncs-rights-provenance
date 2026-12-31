@@ -1,0 +1,1014 @@
+{
+  "schema_version": "0.1",
+  "name": "report-coherence",
+  "cases": [
+    {
+      "id": "Pass-0",
+      "request": {
+        "schema_version": "0.1",
+        "target": {
+          "module": "mncs.rights.report_coherence.v1",
+          "function": "refusal"
+        },
+        "arguments": [
+          {
+            "integer": {
+              "value": 0,
+              "type": {
+                "bits": 64,
+                "signed": false
+              }
+            }
+          },
+          {
+            "integer": {
+              "value": 0,
+              "type": {
+                "bits": 64,
+                "signed": false
+              }
+            }
+          }
+        ],
+        "step_budget": 1024
+      },
+      "expected": [
+        {
+          "integer": {
+            "type": {
+              "bits": 64,
+              "signed": false
+            },
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "Pass-1",
+      "request": {
+        "schema_version": "0.1",
+        "target": {
+          "module": "mncs.rights.report_coherence.v1",
+          "function": "refusal"
+        },
+        "arguments": [
+          {
+            "integer": {
+              "value": 0,
+              "type": {
+                "bits": 64,
+                "signed": false
+              }
+            }
+          },
+          {
+            "integer": {
+              "value": 1,
+              "type": {
+                "bits": 64,
+                "signed": false
+              }
+            }
+          }
+        ],
+        "step_budget": 1024
+      },
+      "expected": [
+        {
+          "integer": {
+            "type": {
+              "bits": 64,
+              "signed": false
+            },
+            "value": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "Pass-2",
+      "request": {
+        "schema_version": "0.1",
+        "target": {
+          "module": "mncs.rights.report_coherence.v1",
+          "function": "refusal"
+        },
+        "arguments": [
+          {
+            "integer": {
+              "value": 0,
+              "type": {
+                "bits": 64,
+                "signed": false
+              }
+            }
+          },
+          {
+            "integer": {
+              "value": 2,
+              "type": {
+                "bits": 64,
+                "signed": false
+              }
+            }
+          }
+        ],
+        "step_budget": 1024
+      },
+      "expected": [
+        {
+          "integer": {
+            "type": {
+              "bits": 64,
+              "signed": false
+            },
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "PassWithFindings-0",
+      "request": {
+        "schema_version": "0.1",
+        "target": {
+          "module": "mncs.rights.report_coherence.v1",
+          "function": "refusal"
+        },
+        "arguments": [
+          {
+            "integer": {
+              "value": 1,
+              "type": {
+                "bits": 64,
+                "signed": false
+              }
+            }
+          },
+          {
+            "integer": {
+              "value": 0,
+              "type": {
+                "bits": 64,
+                "signed": false
+              }
+            }
+          }
+        ],
+        "step_budget": 1024
+      },
+      "expected": [
+        {
+          "integer": {
+            "type": {
+              "bits": 64,
+              "signed": false
+            },
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "PassWithFindings-1",
+      "request": {
+        "schema_version": "0.1",
+        "target": {
+          "module": "mncs.rights.report_coherence.v1",
+          "function": "refusal"
+        },
+        "arguments": [
+          {
+            "integer": {
+              "value": 1,
+              "type": {
+                "bits": 64,
+                "signed": false
+              }
+            }
+          },
+          {
+            "integer": {
+              "value": 1,
+              "type": {
+                "bits": 64,
+                "signed": false
+              }
+            }
+          }
+        ],
+        "step_budget": 1024
+      },
+      "expected": [
+        {
+          "integer": {
+            "type": {
+              "bits": 64,
+              "signed": false
+            },
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "PassWithFindings-2",
+      "request": {
+        "schema_version": "0.1",
+        "target": {
+          "module": "mncs.rights.report_coherence.v1",
+          "function": "refusal"
+        },
+        "arguments": [
+          {
+            "integer": {
+              "value": 1,
+              "type": {
+                "bits": 64,
+                "signed": false
+              }
+            }
+          },
+          {
+            "integer": {
+              "value": 2,
+              "type": {
+                "bits": 64,
+                "signed": false
+              }
+            }
+          }
+        ],
+        "step_budget": 1024
+      },
+      "expected": [
+        {
+          "integer": {
+            "type": {
+              "bits": 64,
+              "signed": false
+            },
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "ReviewRequired-0",
+      "request": {
+        "schema_version": "0.1",
+        "target": {
+          "module": "mncs.rights.report_coherence.v1",
+          "function": "refusal"
+        },
+        "arguments": [
+          {
+            "integer": {
+              "value": 2,
+              "type": {
+                "bits": 64,
+                "signed": false
+              }
+            }
+          },
+          {
+            "integer": {
+              "value": 0,
+              "type": {
+                "bits": 64,
+                "signed": false
+              }
+            }
+          }
+        ],
+        "step_budget": 1024
+      },
+      "expected": [
+        {
+          "integer": {
+            "type": {
+              "bits": 64,
+              "signed": false
+            },
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "ReviewRequired-1",
+      "request": {
+        "schema_version": "0.1",
+        "target": {
+          "module": "mncs.rights.report_coherence.v1",
+          "function": "refusal"
+        },
+        "arguments": [
+          {
+            "integer": {
+              "value": 2,
+              "type": {
+                "bits": 64,
+                "signed": false
+              }
+            }
+          },
+          {
+            "integer": {
+              "value": 1,
+              "type": {
+                "bits": 64,
+                "signed": false
+              }
+            }
+          }
+        ],
+        "step_budget": 1024
+      },
+      "expected": [
+        {
+          "integer": {
+            "type": {
+              "bits": 64,
+              "signed": false
+            },
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "ReviewRequired-2",
+      "request": {
+        "schema_version": "0.1",
+        "target": {
+          "module": "mncs.rights.report_coherence.v1",
+          "function": "refusal"
+        },
+        "arguments": [
+          {
+            "integer": {
+              "value": 2,
+              "type": {
+                "bits": 64,
+                "signed": false
+              }
+            }
+          },
+          {
+            "integer": {
+              "value": 2,
+              "type": {
+                "bits": 64,
+                "signed": false
+              }
+            }
+          }
+        ],
+        "step_budget": 1024
+      },
+      "expected": [
+        {
+          "integer": {
+            "type": {
+              "bits": 64,
+              "signed": false
+            },
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "Blocked-0",
+      "request": {
+        "schema_version": "0.1",
+        "target": {
+          "module": "mncs.rights.report_coherence.v1",
+          "function": "refusal"
+        },
+        "arguments": [
+          {
+            "integer": {
+              "value": 3,
+              "type": {
+                "bits": 64,
+                "signed": false
+              }
+            }
+          },
+          {
+            "integer": {
+              "value": 0,
+              "type": {
+                "bits": 64,
+                "signed": false
+              }
+            }
+          }
+        ],
+        "step_budget": 1024
+      },
+      "expected": [
+        {
+          "integer": {
+            "type": {
+              "bits": 64,
+              "signed": false
+            },
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "Blocked-1",
+      "request": {
+        "schema_version": "0.1",
+        "target": {
+          "module": "mncs.rights.report_coherence.v1",
+          "function": "refusal"
+        },
+        "arguments": [
+          {
+            "integer": {
+              "value": 3,
+              "type": {
+                "bits": 64,
+                "signed": false
+              }
+            }
+          },
+          {
+            "integer": {
+              "value": 1,
+              "type": {
+                "bits": 64,
+                "signed": false
+              }
+            }
+          }
+        ],
+        "step_budget": 1024
+      },
+      "expected": [
+        {
+          "integer": {
+            "type": {
+              "bits": 64,
+              "signed": false
+            },
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "Blocked-2",
+      "request": {
+        "schema_version": "0.1",
+        "target": {
+          "module": "mncs.rights.report_coherence.v1",
+          "function": "refusal"
+        },
+        "arguments": [
+          {
+            "integer": {
+              "value": 3,
+              "type": {
+                "bits": 64,
+                "signed": false
+              }
+            }
+          },
+          {
+            "integer": {
+              "value": 2,
+              "type": {
+                "bits": 64,
+                "signed": false
+              }
+            }
+          }
+        ],
+        "step_budget": 1024
+      },
+      "expected": [
+        {
+          "integer": {
+            "type": {
+              "bits": 64,
+              "signed": false
+            },
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "Invalid-0",
+      "request": {
+        "schema_version": "0.1",
+        "target": {
+          "module": "mncs.rights.report_coherence.v1",
+          "function": "refusal"
+        },
+        "arguments": [
+          {
+            "integer": {
+              "value": 4,
+              "type": {
+                "bits": 64,
+                "signed": false
+              }
+            }
+          },
+          {
+            "integer": {
+              "value": 0,
+              "type": {
+                "bits": 64,
+                "signed": false
+              }
+            }
+          }
+        ],
+        "step_budget": 1024
+      },
+      "expected": [
+        {
+          "integer": {
+            "type": {
+              "bits": 64,
+              "signed": false
+            },
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "Invalid-1",
+      "request": {
+        "schema_version": "0.1",
+        "target": {
+          "module": "mncs.rights.report_coherence.v1",
+          "function": "refusal"
+        },
+        "arguments": [
+          {
+            "integer": {
+              "value": 4,
+              "type": {
+                "bits": 64,
+                "signed": false
+              }
+            }
+          },
+          {
+            "integer": {
+              "value": 1,
+              "type": {
+                "bits": 64,
+                "signed": false
+              }
+            }
+          }
+        ],
+        "step_budget": 1024
+      },
+      "expected": [
+        {
+          "integer": {
+            "type": {
+              "bits": 64,
+              "signed": false
+            },
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "Invalid-2",
+      "request": {
+        "schema_version": "0.1",
+        "target": {
+          "module": "mncs.rights.report_coherence.v1",
+          "function": "refusal"
+        },
+        "arguments": [
+          {
+            "integer": {
+              "value": 4,
+              "type": {
+                "bits": 64,
+                "signed": false
+              }
+            }
+          },
+          {
+            "integer": {
+              "value": 2,
+              "type": {
+                "bits": 64,
+                "signed": false
+              }
+            }
+          }
+        ],
+        "step_budget": 1024
+      },
+      "expected": [
+        {
+          "integer": {
+            "type": {
+              "bits": 64,
+              "signed": false
+            },
+            "value": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "Unknown-0",
+      "request": {
+        "schema_version": "0.1",
+        "target": {
+          "module": "mncs.rights.report_coherence.v1",
+          "function": "refusal"
+        },
+        "arguments": [
+          {
+            "integer": {
+              "value": 5,
+              "type": {
+                "bits": 64,
+                "signed": false
+              }
+            }
+          },
+          {
+            "integer": {
+              "value": 0,
+              "type": {
+                "bits": 64,
+                "signed": false
+              }
+            }
+          }
+        ],
+        "step_budget": 1024
+      },
+      "expected": [
+        {
+          "integer": {
+            "type": {
+              "bits": 64,
+              "signed": false
+            },
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "Unknown-1",
+      "request": {
+        "schema_version": "0.1",
+        "target": {
+          "module": "mncs.rights.report_coherence.v1",
+          "function": "refusal"
+        },
+        "arguments": [
+          {
+            "integer": {
+              "value": 5,
+              "type": {
+                "bits": 64,
+                "signed": false
+              }
+            }
+          },
+          {
+            "integer": {
+              "value": 1,
+              "type": {
+                "bits": 64,
+                "signed": false
+              }
+            }
+          }
+        ],
+        "step_budget": 1024
+      },
+      "expected": [
+        {
+          "integer": {
+            "type": {
+              "bits": 64,
+              "signed": false
+            },
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "Unknown-2",
+      "request": {
+        "schema_version": "0.1",
+        "target": {
+          "module": "mncs.rights.report_coherence.v1",
+          "function": "refusal"
+        },
+        "arguments": [
+          {
+            "integer": {
+              "value": 5,
+              "type": {
+                "bits": 64,
+                "signed": false
+              }
+            }
+          },
+          {
+            "integer": {
+              "value": 2,
+              "type": {
+                "bits": 64,
+                "signed": false
+              }
+            }
+          }
+        ],
+        "step_budget": 1024
+      },
+      "expected": [
+        {
+          "integer": {
+            "type": {
+              "bits": 64,
+              "signed": false
+            },
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "Unrecognized-0",
+      "request": {
+        "schema_version": "0.1",
+        "target": {
+          "module": "mncs.rights.report_coherence.v1",
+          "function": "refusal"
+        },
+        "arguments": [
+          {
+            "integer": {
+              "value": 6,
+              "type": {
+                "bits": 64,
+                "signed": false
+              }
+            }
+          },
+          {
+            "integer": {
+              "value": 0,
+              "type": {
+                "bits": 64,
+                "signed": false
+              }
+            }
+          }
+        ],
+        "step_budget": 1024
+      },
+      "expected": [
+        {
+          "integer": {
+            "type": {
+              "bits": 64,
+              "signed": false
+            },
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "Unrecognized-1",
+      "request": {
+        "schema_version": "0.1",
+        "target": {
+          "module": "mncs.rights.report_coherence.v1",
+          "function": "refusal"
+        },
+        "arguments": [
+          {
+            "integer": {
+              "value": 6,
+              "type": {
+                "bits": 64,
+                "signed": false
+              }
+            }
+          },
+          {
+            "integer": {
+              "value": 1,
+              "type": {
+                "bits": 64,
+                "signed": false
+              }
+            }
+          }
+        ],
+        "step_budget": 1024
+      },
+      "expected": [
+        {
+          "integer": {
+            "type": {
+              "bits": 64,
+              "signed": false
+            },
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "Unrecognized-2",
+      "request": {
+        "schema_version": "0.1",
+        "target": {
+          "module": "mncs.rights.report_coherence.v1",
+          "function": "refusal"
+        },
+        "arguments": [
+          {
+            "integer": {
+              "value": 6,
+              "type": {
+                "bits": 64,
+                "signed": false
+              }
+            }
+          },
+          {
+            "integer": {
+              "value": 2,
+              "type": {
+                "bits": 64,
+                "signed": false
+              }
+            }
+          }
+        ],
+        "step_budget": 1024
+      },
+      "expected": [
+        {
+          "integer": {
+            "type": {
+              "bits": 64,
+              "signed": false
+            },
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "Missing-0",
+      "request": {
+        "schema_version": "0.1",
+        "target": {
+          "module": "mncs.rights.report_coherence.v1",
+          "function": "refusal"
+        },
+        "arguments": [
+          {
+            "integer": {
+              "value": 7,
+              "type": {
+                "bits": 64,
+                "signed": false
+              }
+            }
+          },
+          {
+            "integer": {
+              "value": 0,
+              "type": {
+                "bits": 64,
+                "signed": false
+              }
+            }
+          }
+        ],
+        "step_budget": 1024
+      },
+      "expected": [
+        {
+          "integer": {
+            "type": {
+              "bits": 64,
+              "signed": false
+            },
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "Missing-1",
+      "request": {
+        "schema_version": "0.1",
+        "target": {
+          "module": "mncs.rights.report_coherence.v1",
+          "function": "refusal"
+        },
+        "arguments": [
+          {
+            "integer": {
+              "value": 7,
+              "type": {
+                "bits": 64,
+                "signed": false
+              }
+            }
+          },
+          {
+            "integer": {
+              "value": 1,
+              "type": {
+                "bits": 64,
+                "signed": false
+              }
+            }
+          }
+        ],
+        "step_budget": 1024
+      },
+      "expected": [
+        {
+          "integer": {
+            "type": {
+              "bits": 64,
+              "signed": false
+            },
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "Missing-2",
+      "request": {
+        "schema_version": "0.1",
+        "target": {
+          "module": "mncs.rights.report_coherence.v1",
+          "function": "refusal"
+        },
+        "arguments": [
+          {
+            "integer": {
+              "value": 7,
+              "type": {
+                "bits": 64,
+                "signed": false
+              }
+            }
+          },
+          {
+            "integer": {
+              "value": 2,
+              "type": {
+                "bits": 64,
+                "signed": false
+              }
+            }
+          }
+        ],
+        "step_budget": 1024
+      },
+      "expected": [
+        {
+          "integer": {
+            "type": {
+              "bits": 64,
+              "signed": false
+            },
+            "value": 1
+          }
+        }
+      ]
+    }
+  ]
+}

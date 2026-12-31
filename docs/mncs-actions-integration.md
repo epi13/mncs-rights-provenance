@@ -62,6 +62,12 @@ never silent. The projection is mirrored in MNCS by
 by `mncs-actions` (`adapters/rights_adapter.py` mirrors the same table;
 this repository owns the meaning).
 
+The Gen-10 core in `language/gen10/report_coherence.mncs` decides which
+normalized reports establish no claim before the pinned verdict projection.
+Run `python3 language/tools/gen_report_coherence.py` to regenerate the offline
+table and the 24-case corpus. Missing structural evidence is distinct from
+explicit false. Only JSON booleans supply a structural assertion.
+
 ### Source-rights policy diagnostics
 
 When the native report contains recognized

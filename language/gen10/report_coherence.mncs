@@ -1,0 +1,13 @@
+mncs 0.19;
+module mncs.rights.report_coherence.v1;
+
+// Outcomes 0..6 follow check_projection.Outcome. Slot 7 is missing or
+// malformed. Structural evidence is absent (0), false (1), or true (2).
+// Zero admits the report to projection. All other codes establish no claim.
+// Unrecognized nonempty outcomes still reach the Unknown projection.
+fn refusal(outcome: u64, structural: u64) -> (result: u64) {
+    if outcome >= 7 || structural > 2 { return 1; }
+    if outcome == 0 && structural == 1 { return 2; }
+    if outcome == 4 && structural == 2 { return 3; }
+    return 0;
+}

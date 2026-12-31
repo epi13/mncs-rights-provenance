@@ -39,6 +39,7 @@ import json
 from typing import Any
 
 from ._finite import lookup, truth
+from ._gen10_coherence import REFUSALS
 from .policy_diagnostics import (
     POLICY_DIAGNOSTIC_GATE_BY_CODE,
     POLICY_DIAGNOSTIC_SCHEMA_VERSION,
@@ -249,16 +250,18 @@ def classify_report(report: Any) -> tuple[str | None, list[str], str | None]:
     if not isinstance(report, dict):
         return None, [], "rights report must be a JSON object"
     outcome = report.get("outcome")
-    if not isinstance(outcome, str) or not outcome.strip():
-        return None, [], "rights report has no outcome (malformed report)"
-    normalized = outcome.strip().lower()
+    normalized = outcome.strip().lower() if isinstance(outcome, str) else ""
+    variant = _OUTCOME_NAMES.get(normalized, "Unrecognized") if normalized else "Missing"
     structural_valid = report.get("structural_valid")
+    structural = 1 if structural_valid is False else 2 if structural_valid is True else 0
+    refusal = REFUSALS[variant][structural]
+    if refusal:
+        return None, [], {
+            1: "rights report has no outcome (malformed report)",
+            2: "rights report claims pass for a structurally invalid manifest",
+            3: "rights report claims invalid for a structurally valid manifest",
+        }[refusal]
     identity_matches = report.get("manifest_identity_matches")
-    if normalized == "pass" and structural_valid is False:
-        return None, [], "rights report claims pass for a structurally invalid manifest"
-    if normalized == "invalid" and structural_valid is True:
-        return None, [], "rights report claims invalid for a structurally valid manifest"
-    variant = _OUTCOME_NAMES.get(normalized, "Unrecognized")
     claim = lookup("check_projection.project_outcome", variant)
     verdict = lookup("check_projection.apply_binding", claim, truth(identity_matches is not False))
     if variant == "Unrecognized":

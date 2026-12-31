@@ -7,6 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CORPORA = (
+    ('gen10/report_coherence', 'report-coherence'),
     ('gen10/rights_policy', 'policy-evaluation'),
     ('gen10/rights_policy', 'severity-combine'),
     ('gen10/rights_policy', 'gate-severities'),

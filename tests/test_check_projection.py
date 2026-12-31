@@ -621,3 +621,24 @@ def test_provider_ids_match_declared_boundary():
     # project-tests (backend agreement). Absence is declared, never PASS.
     assert "mncs-validation" not in required
     assert "mncs-command" not in text
+
+
+def test_report_coherence_table_and_corpus_match_projection():
+    from mncs_rights_provenance._gen10_coherence import REFUSALS
+
+    cases = json.loads((ROOT / "language/corpora/report-coherence-corpus.json").read_text())["cases"]
+    labels = ("pass", "pass-with-findings", "review-required", "blocked",
+              "invalid", "unknown", "future", "")
+    assert len(cases) == len(labels) * 3
+    for index, case in enumerate(cases):
+        outcome, structural = divmod(index, 3)
+        name, slot = case["id"].split("-")
+        assert int(slot) == structural
+        assert [v["integer"]["value"] for v in case["request"]["arguments"]] == [outcome, structural]
+        code = case["expected"][0]["integer"]["value"]
+        assert REFUSALS[name][structural] == code
+        report = {"outcome": labels[outcome], "structural_valid": (None, False, True)[structural]}
+        verdict, _, error = classify_report(report)
+        assert (error is not None) == (verdict is None) == (code != 0)
+    for value in (0, 1, "false"):
+        assert classify_report({"outcome": "pass", "structural_valid": value})[0] == "PASS"
